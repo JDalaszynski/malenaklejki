@@ -188,9 +188,9 @@ const USE_CASES: {
   {
     icon: PawPrint,
     title: "Portret pupila",
-    text: "Fotonaklejka z psem lub kotem wycięta po obrysie sylwetki to hit wśród właścicieli zwierząt - na laptop, bidon czy jako pamiątka.",
-    href: "/blog/naklejka-ze-zdjecia-jak-przeniesc-wspomnienia-na-naklejke",
-    linkLabel: "Naklejka ze zdjęcia krok po kroku",
+    text: "Fotonaklejka z psem lub kotem wycięta po obrysie sylwetki to hit wśród właścicieli zwierząt - na laptop, bidon czy jako pamiątka. Arkusz ze zdjęciami jej kota to też gotowy prezent dla miłośniczki kotów.",
+    href: "/prezent-dla-kociary",
+    linkLabel: "Prezent dla kociary",
   },
   {
     icon: Camera,

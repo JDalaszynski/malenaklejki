@@ -6,6 +6,23 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+
+## 2026-11-28 - /prezent-dla-kociary: nowy landing (polecenie Jakuba)
+
+**Co się zmieniło:** nowy landing `/prezent-dla-kociary` (P1, MOFU). H1 „Prezent dla kociary: naklejki ze zdjęciem jej kota”, title 58 znaków, opis meta 149. Pierwszy ekran przy 375 px: odpowiedź z ceną (59,00 zł brutto za arkusz A4), schemat zdjęcie kota → naklejka po sylwetce (HTML/CSS, bez grafik), przycisk „Wgraj zdjęcie kota” z trzema obawami. Sekcje: osobisty prezent (odpowiedź ok. 50 słów, link do `/fotonaklejki`), porównanie prezentów ze zdjęciem kota (naklejki, kubek, poduszka, pluszak, portret - jakościowo, bez cen i terminów innych sprzedawców), urodziny (6 pomysłów w H3, w tym dla dziewczynki i kot w wersji rysunkowej z zewnętrznych generatorów AI; pamiątka po kocie z linkiem do `/naklejki-na-znicze`, tylko znicz bez płomienia z płaską ścianką), święta i Dzień Kota (17.02; „zamów z zapasem”, bez daty granicznej), jakie zdjęcie kota (5 wskazówek, H3 o zdjęciach na niespodziankę), cena (z dostawą 78,99 zł, cena za sztukę orientacyjnie 59,00 / 9,83 / 4,92 / 2,95 zł, parametry), 4 kroki zamówienia, kiedy to zły prezent (dla kota, zmywarka, tkanina), FAQ 11 pytań, w tym 3 pytania AI. JSON-LD: BreadcrumbList, Product z Offer (bez `transitTime` - czasu doręczenia nie deklarujemy), FAQPage, WebPage. Strona działa bez zdjęć; folder `public/landing/prezent-dla-kociary/` czeka na grafiki.
+
+**Decyzja:** analiza z 28.11 nie zalecała osobnej strony o kotach („naklejki ze zdjęciem kota” < 10 wyszukiwań). Jakub zlecił ją mimo to („Mimo to napisz kompleksowo wpis/lp o prezencie dla kociary… Wypchnij na produkcję”) - także wyjątek od harmonogramu świąt (29.11-24.12 bez nowych stron). Landing, nie wpis, bo na „prezent dla kociary” Google pokazuje strony kategorii sklepów. Fraza główna „prezent dla kociary” (Planer 1-10 tys.); wspierające: prezent dla kociarza, prezent dla miłośniczki kotów (po 100-1 tys.), naklejki ze zdjęciem kota, prezent ze zdjęciem kota, prezent dla kociary na urodziny, prezent dla kociary na święta (10-100).
+
+**Kolejka:** pozycja `prezent-z-psem-lub-kotem` (kolejność 11, od 28.12) zmienia się z wpisu o psie i kocie na landing `/prezent-dla-psiary` (fraza główna „prezent dla psiary”, 100-1 tys.), żeby koty nie miały dwóch stron; id bez zmian. Teza wymaga własnych treści, nie kopii strony o kotach. Zadanie na `/naklejki-na-znicze` (kolejność 10) dostało link do strony o kociarze.
+
+**Linki przychodzące (3):** `/fotonaklejki` (kafel „Portret pupila”; wcześniej prowadził do wpisu o naklejce ze zdjęciem, który ma na tej stronie drugi link w sekcji „Czym są”), wpis o naklejce ze zdjęciem (portrety zwierząt), hub `etykiety-na-prezenty` (akapit o prezentach dla gracza). `zmieniono` sąsiadów bez zmian.
+
+**Baza fraz:** 5 fraz kocich przeniesionych z pozycji psiej na landing, +7 nowych (3 pytania AI, urodziny, święta, gadżety dla kociary, prezent dla kociary dziewczynki); pytania AI pozycji psiej przepisane na psa. Razem 517 fraz.
+
+**Sprawdzone:** `npm run build`, `tresci:frazy -- --sprawdz` (wszystkie frazy strony na miejscach, bez braków i kolizji), `tresci:sprawdz`, `tsc`, przeglądarka 375 i 1280 px (bez poziomego przewijania, przycisk w pierwszym ekranie), JSON-LD w HTML. Ok. 2000 słów razem z FAQ.
+
+**Kiedy ocenić:** indeks i pierwsze wyświetlenia przed Dniem Kota (ok. 2027-02-10); pozycja na „prezent dla kociary” i warianty po 60-90 dniach (od 2027-01-27).
+
 ## 2026-11-28 - Analiza niszy: naklejki z psem i kotem (prośba Jakuba)
 
 **Pytanie:** landingi albo wpisy „naklejki personalizowane z Twoim psem” i „naklejki z własnym nadrukiem z Twoim kotem”.

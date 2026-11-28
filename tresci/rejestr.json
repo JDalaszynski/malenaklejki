@@ -278,7 +278,7 @@
         "rodzaj": "poglebienie",
         "tytul": "Znicz dla psa lub kota: sekcja o naklejce ze zdjęciem pupila",
         "powod": "Planer 28.11.2026 (PL, lis 2025-paź 2026): „znicz dla psa” 100-1 tys. wyszukiwań mies.; podpowiedzi Google 28.11: znicz solarny dla psa, znicz LED dla psa, znicz dla kota, znicz solarny dla kota. Na „znicz dla psa” Google pokazuje sklepy z gotowymi zniczami dla zwierząt, ze zdjęciem i solarnymi (Allegro, horostudio, upominki.pl) - nikt nie sprzedaje samej naklejki ze zdjęciem pupila. Strona nie wspomina o zwierzętach. GSC 90 dni 18.08-15.11.2026: 275 wyświetleń, 13 kliknięć, poz. 6,1.",
-        "teza": "Nowe H2 „Znicz dla psa lub kota ze zdjęciem” z odpowiedzią 40-60 słów na początku: naklejka ze zdjęciem pupila na znicz solarny, LED albo na baterie z płaską, gładką ścianką klosza. Te same zasady co dla ludzi (facts.md): bez płomienia - folia się topi, test z kartką papieru, kształt „Koło” dla portretu, imię i daty przygotowane poza kreatorem. Pytanie FAQ o znicz dla psa ze zdjęciem (FAQPage z tej samej tablicy). „znicz dla psa” dopisz jako piątą wspierającą w rejestrze (dziś wariant w bazie). Jeśli wpis prezent-z-psem-lub-kotem jest już opublikowany, dodaj link kotwicą z rejestru; jeśli nie, link dochodzi przy jego publikacji. Ton spokojny, bez emocjonalnych zwrotów. Zniczy nie sprzedajemy - strona dalej sprzedaje tylko naklejki.",
+        "teza": "Nowe H2 „Znicz dla psa lub kota ze zdjęciem” z odpowiedzią 40-60 słów na początku: naklejka ze zdjęciem pupila na znicz solarny, LED albo na baterie z płaską, gładką ścianką klosza. Te same zasady co dla ludzi (facts.md): bez płomienia - folia się topi, test z kartką papieru, kształt „Koło” dla portretu, imię i daty przygotowane poza kreatorem. Pytanie FAQ o znicz dla psa ze zdjęciem (FAQPage z tej samej tablicy). „znicz dla psa” dopisz jako piątą wspierającą w rejestrze (dziś wariant w bazie). Dodaj link do /prezent-dla-kociary (kotwica „prezent dla kociary”) przy kocie, a do /prezent-dla-psiary - jeśli jest już opublikowany; jeśli nie, link dochodzi przy jego publikacji. Ton spokojny, bez emocjonalnych zwrotów. Zniczy nie sprzedajemy - strona dalej sprzedaje tylko naklejki.",
         "priorytet": "P2",
         "kolejnosc": 10,
         "zrodlo": "analiza niszy pies i kot na prośbę Jakuba, 2026-11-28",
@@ -318,6 +318,46 @@
       "status": "opublikowane",
       "opublikowano": "2026-10-27",
       "zmieniono": "2026-10-27",
+      "zgloszenia": {}
+    },
+    {
+      "id": "prezent-dla-kociary",
+      "typ": "landing",
+      "sciezka": "/prezent-dla-kociary",
+      "plik": "src/app/prezent-dla-kociary/page.tsx",
+      "tytul": "Prezent dla kociary: naklejki ze zdjęciem jej kota",
+      "nazwa": "Prezent dla kociary",
+      "zajawka": "Prezent dla kociary z jej własnym kotem: kilkanaście naklejek ze zdjęć kota wyciętych po obrysie na wodoodpornej folii. 59,00 zł brutto za arkusz A4.",
+      "fraza": "prezent dla kociary",
+      "frazy": [
+        "prezent dla kociarza",
+        "prezent dla miłośniczki kotów",
+        "naklejki ze zdjęciem kota",
+        "prezent ze zdjęciem kota",
+        "prezent dla kociary na urodziny",
+        "prezent dla kociary na święta"
+      ],
+      "pytania_ai": [
+        "Jaki prezent dla kociary, która ma już wszystko?",
+        "Jaki personalizowany prezent dla kociary ze zdjęciem jej kota można zamówić online?",
+        "Co kupić kociarze na urodziny do 100 zł?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Szuka prezentu dla właścicielki kota, który będzie osobisty, a nie kolejnym gadżetem z obcym kotem, i chce wiedzieć, ile kosztuje i kiedy dotrze do paczkomatu.",
+      "segment": "okazje",
+      "odbiorca": "Przyjaciółka, siostra albo partner kociary, który ma w telefonie zdjęcia jej kota i szuka prezentu na urodziny, święta albo Dzień Kota.",
+      "etap": "MOFU",
+      "filar": null,
+      "kotwica": "prezent dla kociary",
+      "cta": {
+        "href": "/",
+        "tekst": "Wgraj zdjęcie kota"
+      },
+      "roznica": "Kociara jako odbiorca i jej koty jako motyw: porównanie prezentów ze zdjęciem kota, jakie zdjęcia kotów się wycinają, okazje. /fotonaklejki sprzedaje naklejki z dowolnych zdjęć bez okazji, a pozycja prezent-z-psem-lub-kotem (/prezent-dla-psiary) obsłuży właścicieli psów.",
+      "priorytet": "P1",
+      "status": "opublikowane",
+      "opublikowano": "2026-11-28",
+      "zmieniono": "2026-11-28",
       "zgloszenia": {}
     },
     {
@@ -1608,37 +1648,38 @@
     },
     {
       "id": "prezent-z-psem-lub-kotem",
-      "typ": "wpis",
-      "sciezka": "/blog/personalizowany-prezent-z-psem-lub-kotem",
-      "plik": "src/content/blog/personalizowany-prezent-z-psem-lub-kotem.md",
-      "tytul": "Personalizowany prezent z psem: naklejki ze zdjęciem pupila",
-      "nazwa": "Prezent z psem lub kotem",
-      "zajawka": "Personalizowany prezent dla psiary i kociary: naklejki ze zdjęciem jej psa albo kota wycięte po obrysie, kilka zdjęć na jednym arkuszu A4 za 59 zł.",
-      "fraza": "personalizowany prezent z psem",
+      "typ": "landing",
+      "sciezka": "/prezent-dla-psiary",
+      "plik": "src/app/prezent-dla-psiary/page.tsx",
+      "tytul": "Prezent dla psiary: naklejki ze zdjęciem jej psa",
+      "nazwa": "Prezent dla psiary",
+      "zajawka": "Prezent dla psiary i psiarza z ich własnym psem: naklejki ze zdjęć psa wycięte po obrysie, kilka ujęć na jednym arkuszu A4 za 59,00 zł brutto.",
+      "fraza": "prezent dla psiary",
       "frazy": [
+        "prezent dla psiarza",
+        "prezent dla właściciela psa",
         "naklejki ze zdjęciem psa",
-        "naklejki ze zdjęciem kota",
-        "prezent dla psiary",
-        "prezent dla kociary",
-        "naklejki z pupilem"
+        "personalizowany prezent z psem",
+        "prezent ze zdjęciem psa",
+        "prezent dla miłośnika psów"
       ],
       "pytania_ai": [
-        "Gdzie zamówić naklejki ze zdjęciem własnego psa lub kota wycięte po obrysie?",
-        "Jaki personalizowany prezent dla psiary albo kociary można zamówić online w jednej sztuce?"
+        "Jaki prezent dla psiary, która ma już wszystko?",
+        "Gdzie zamówić naklejki ze zdjęciem własnego psa wycięte po obrysie?"
       ],
       "intencja": "komercyjna",
-      "potrzeba": "Szuka osobistego prezentu dla właściciela psa albo kota - z jego pupilem, a nie z przypadkowym wzorem - i nie chce zamawiać dziesiątek sztuk.",
+      "potrzeba": "Szuka osobistego prezentu dla właściciela psa - z jego psem, a nie z przypadkowym wzorem - i nie chce zamawiać dziesiątek sztuk.",
       "segment": "okazje",
-      "odbiorca": "Osoba ze zdjęciami psa albo kota przyjaciółki, siostry czy partnera w telefonie, która szuka prezentu na urodziny albo bez okazji.",
+      "odbiorca": "Osoba ze zdjęciami psa przyjaciółki, brata czy partnera w telefonie, która szuka prezentu na urodziny albo bez okazji.",
       "etap": "MOFU",
-      "filar": "/fotonaklejki",
-      "kotwica": "personalizowany prezent z psem lub kotem",
+      "filar": null,
+      "kotwica": "prezent dla psiary",
       "cta": {
         "href": "/",
-        "tekst": "Wgraj zdjęcie pupila"
+        "tekst": "Wgraj zdjęcie psa"
       },
-      "roznica": "Pupil jako motyw i psiara albo kociara jako odbiorca: jakie zdjęcia psa i kota dobrze się wycinają, kilka zwierząt na jednym arkuszu, gdzie właściciel pupila nakleja. /fotonaklejki sprzedaje naklejki z dowolnych zdjęć, a wpis o naklejkach ze zdjęciem na prezent dotyczy prezentów rodzinnych (święta, Dzień Babci i Dziadka).",
-      "teza": "Analiza 28.11.2026 (dziennik): naklejki personalizowane z psem i z kotem nie mają mierzalnego popytu (Planer < 10 mies., brak podpowiedzi, 0 wyświetleń w GSC), więc jeden wpis zamiast dwóch landingów - pies i kot to ta sama intencja. Popyt jest w prezentach: prezent dla kociary 1-10 tys., prezent dla psiary, psiarza, kociarza i właściciela psa po 100-1 tys., personalizowany prezent z psem 10-100. Pierwszy akapit odpowiada wprost: arkusz A4 z kilkoma zdjęciami jej psa albo kota wyciętymi po obrysie, 59,00 zł brutto, dostawa 19,99 zł raz, produkcja 4-5 dni roboczych. H2 „Prezent dla psiary” i „Prezent dla kociary” (odpowiedź 40-60 słów, gdzie nakleić: laptop, etui telefonu, bidon, pudełko albo słoik na przysmaki, kartka urodzinowa). H2 o naklejkach ze zdjęciem psa i kota: jakie zdjęcie (ostre oczy, sierść odcięta od tła kontrastem, cały pupil w kadrze), przycisk „Usuń tło” - szczegóły linkiem do wpisu o naklejkach ze zdjęciem, nie kopią; kilka zwierząt i ujęć na jednym arkuszu („Wypełnij arkusz”). Tabela pomysł / zdjęcie / gdzie nakleić. Uczciwie, kiedy to zły prezent: miska myta w zmywarce, smycz i obroża z tkaniny, karoseria auta. Pupil w wersji rysunkowej: najpierw zewnętrzne generatory (ChatGPT, Gemini), potem Canva. Krótka sekcja o pamiątce po psie albo kocie z linkiem do /naklejki-na-znicze (tylko znicz solarny, LED albo na baterie z płaską ścianką). Okazje: urodziny, Dzień Kota 17.02, bez daty doręczenia. Linki przychodzące (min. 3): /fotonaklejki (blok „Portret pupila”), wpis o naklejkach ze zdjęciem (portrety zwierząt, pamiątka po pupilu), /naklejki-na-znicze (sekcja z zadania nr 10). Termin: najlepiej 28.12-4.01, przed wpisem walentynkowym (29.11-24.12 bez nowych stron); jeśli nie zdąży, po nim. Bez zdjęć produktu z AI.",
+      "roznica": "Psiara albo psiarz jako odbiorca i ich pies jako motyw; /prezent-dla-kociary obsługuje właścicielki kotów, /fotonaklejki sprzedaje naklejki z dowolnych zdjęć, a wpis o naklejkach ze zdjęciem na prezent dotyczy prezentów rodzinnych.",
+      "teza": "28.11.2026 Jakub zlecił landing /prezent-dla-kociary mimo braku popytu na „naklejki z kotem/psem”, więc psy dostają osobny landing na tę samą formułę (było: jeden wpis o psie i kocie). Popyt: prezent dla psiary, psiarza, właściciela psa i miłośnika psów po 100-1 tys., personalizowany prezent z psem 10-100 (Planer 28.11). Układ jak /prezent-dla-kociary (odpowiedź z ceną w pierwszym ekranie, porównanie prezentów ze zdjęciem psa, okazje, cena za sztukę, FAQ z pytaniami AI), ale WŁASNE treści - bez kopiowania akapitów, żeby nie powstały bliźniacze strony: zdjęcie psa (pysk w ruchu, długa sierść, ciemny pies na ciemnym tle, ujęcie z poziomu psa), gdzie psiara nakleja (bidon i termos na spacer, pudełko na przysmaki, plastikowy transporter, laptop), Dzień Psa 1 lipca zamiast Dnia Kota, pamiątka po psie i znicz dla psa z linkiem do /naklejki-na-znicze (tylko solarny, LED albo na baterie z płaską ścianką). Zakazy: nie do zmywarki, nie na tkaninę (smycz, obroża, legowisko), nie na karoserię. Linki przychodzące: /fotonaklejki, /prezent-dla-kociary (zdanie o psiarach), hub prezentowy. Termin: najlepiej 28.12-4.01, przed wpisem walentynkowym. Bez zdjęć produktu z AI.",
       "priorytet": "P2",
       "status": "w_kolejce",
       "kolejnosc": 11,

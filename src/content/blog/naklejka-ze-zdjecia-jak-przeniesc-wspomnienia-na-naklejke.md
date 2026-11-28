@@ -22,7 +22,7 @@ Ten poradnik prowadzi od zdjęcia w telefonie do wydruku: które zdjęcia dają 
 Praktycznie wszystko, co masz w galerii telefonu albo w pamięci aparatu:
 
 - **Zdjęcia rodzinne i wakacyjne** - portret rodziny, selfie z przyjaciółmi, kadr z wyjątkowego wyjazdu.
-- **Portrety zwierząt** - wlepka z wizerunkiem kota albo psa to częsty wybór właścicieli pupili.
+- **Portrety zwierząt** - wlepka z wizerunkiem kota albo psa to częsty wybór właścicieli pupili. Arkusz ze zdjęciami jej kota to także trafiony [prezent dla kociary](/prezent-dla-kociary).
 - **Rysunki i ilustracje** - prace dzieci, własne szkice, grafiki malowane akwarelą (wystarczy zdjęcie kartki).
 - **Loga i własne grafiki** - logotyp firmy, ilustracja twórcy internetowego, grafika do merchu.
 
