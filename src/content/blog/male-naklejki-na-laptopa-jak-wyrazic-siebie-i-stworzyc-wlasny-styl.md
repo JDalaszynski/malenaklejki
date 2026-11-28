@@ -9,7 +9,7 @@ role: "supporting"
 cta_text: "Stwórz swoje naklejki"
 ---
 
-Wyróżnij swój sprzęt z tłumu i nadaj mu unikalny charakter. **Małe naklejki na laptopa** to najszybszy i najbardziej efektowny sposób na personalizację, niezależnie od tego, czy jesteś programistą, grafikiem, graczem czy studentem. W naszym kreatorze online wgrasz dowolną grafikę z telefonu, a my wydrukujemy ją na trwałej folii i precyzyjnie dotniemy do wybranego kształtu - wszystko to bez minimalnego nakładu i ukrytych kosztów przygotowalni. 
+Wyróżnij swój sprzęt z tłumu i nadaj mu unikalny charakter. **Małe naklejki na laptopa** to najszybszy i najbardziej efektowny sposób na personalizację, niezależnie od tego, czy jesteś programistą, grafikiem, graczem czy studentem. W naszym kreatorze online wgrasz dowolną grafikę z telefonu, a my wydrukujemy ją na trwałej folii i precyzyjnie dotniemy do wybranego kształtu - wszystko to bez minimalnego nakładu i ukrytych kosztów przygotowalni. Na pokrywie laptopa najlepiej wyglądają [naklejki cięte po obrysie](/naklejki-die-cut), bo nie mają prostokątnego tła wokół grafiki. 
 
 ## Naklejki na laptop - wyraź siebie i zmień sprzęt w unikalne dzieło sztuki
 

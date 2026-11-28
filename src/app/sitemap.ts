@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/naklejki-dla-firm", lastModified: "2026-11-19" },
     { path: "/naklejki-foliowe", lastModified: "2026-11-19" },
     { path: "/fotonaklejki", lastModified: "2026-11-19" },
-    { path: "/naklejki-die-cut", lastModified: "2026-07-29" },
+    { path: "/naklejki-die-cut", lastModified: "2026-11-28" },
     { path: "/slownik-naklejek", lastModified: "2026-10-05" },
     { path: "/etykiety-na-sloiki", lastModified: "2026-11-19" },
     { path: "/wlepki-na-zamowienie", lastModified: "2026-11-19" },

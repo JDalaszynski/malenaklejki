@@ -10,7 +10,7 @@ role: "supporting"
 slug: "naklejki-z-wlasnym-napisem-jak-przygotowac-plik-i-zamowic-online"
 ---
 
-Naklejki z własnym napisem zamówisz w MałeNaklejki od 1 sztuki, bez minimalnego nakładu i za stałą cenę 59,00 zł za arkusz A4. Wystarczy wygenerować grafikę w AI (ChatGPT, Midjourney, Gemini) lub przygotować plik z tekstem w darmowym programie (np. Canva lub Word), zapisać go jako PNG lub PDF i wgrać do naszego kreatora. My zajmiemy się drukiem i wycinaniem.
+Naklejki z własnym napisem zamówisz w MałeNaklejki od 1 sztuki, bez minimalnego nakładu i za stałą cenę 59,00 zł za arkusz A4. Wystarczy wygenerować grafikę w AI (ChatGPT, Midjourney, Gemini) lub przygotować plik z tekstem w darmowym programie (np. Canva lub Word), zapisać go jako PNG lub PDF i wgrać do naszego kreatora. My zajmiemy się drukiem i wycinaniem. Napis zapisany jako PNG z przezroczystym tłem zamówisz jako [naklejki cięte po obrysie](/naklejki-die-cut), bez prostokątnego tła wokół tekstu.
 
 Jeśli jeszcze nie zamawiałeś naklejek na zamówienie, zajrzyj najpierw do naszego przewodnika: [jak zamówić idealne naklejki na zamówienie z własnym nadrukiem](/blog/jak-zamowic-idealne-naklejki-na-zamowienie-z-wlasnym-nadrukiem) - znajdziesz tam odpowiedzi na pytania o materiały, kształty i opcje cięcia.
 

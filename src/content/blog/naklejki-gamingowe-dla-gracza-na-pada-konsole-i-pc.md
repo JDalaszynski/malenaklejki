@@ -11,7 +11,7 @@ role: "supporting"
 cta_text: "Stwórz naklejki gamingowe"
 ---
 
-Naklejki gamingowe z własnym nickiem, logo klanu albo ulubioną grafiką zamówisz w MałeNaklejki już od jednego arkusza A4 za 59,00 zł brutto. Płacisz za arkusz, nie za liczbę wzorów, więc na jednej kartce zmieścisz orientacyjnie ok. 24-40 małych naklejek 3-5 cm na pada i słuchawki albo 6-12 większych, 7-10 cm, na obudowę komputera. Arkusz drukujemy w Polsce na [folii winylowej](/naklejki-foliowe) odpornej na wodę i promienie UV, produkcja trwa 4-5 dni robocze, a paczka jedzie do paczkomatu za 19,99 zł. Działa to tak samo jak wszystkie nasze [naklejki na zamówienie](/blog/jak-zamowic-idealne-naklejki-na-zamowienie-z-wlasnym-nadrukiem) - poniżej pokazujemy, jak wykorzystać je na sprzęcie gracza.
+Naklejki gamingowe z własnym nickiem, logo klanu albo ulubioną grafiką zamówisz w MałeNaklejki już od jednego arkusza A4 za 59,00 zł brutto. Płacisz za arkusz, nie za liczbę wzorów, więc na jednej kartce zmieścisz orientacyjnie ok. 24-40 małych naklejek 3-5 cm na pada i słuchawki albo 6-12 większych, 7-10 cm, na obudowę komputera. Logo klanu albo postać z gry zamówisz jako [naklejki cięte po obrysie](/naklejki-die-cut), bez białego prostokąta wokół grafiki. Arkusz drukujemy w Polsce na [folii winylowej](/naklejki-foliowe) odpornej na wodę i promienie UV, produkcja trwa 4-5 dni robocze, a paczka jedzie do paczkomatu za 19,99 zł. Działa to tak samo jak wszystkie nasze [naklejki na zamówienie](/blog/jak-zamowic-idealne-naklejki-na-zamowienie-z-wlasnym-nadrukiem) - poniżej pokazujemy, jak wykorzystać je na sprzęcie gracza.
 
 ## Jakie naklejki gamingowe możesz zamówić od 1 sztuki
 

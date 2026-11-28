@@ -9,12 +9,13 @@ import {
   Shapes,
   Sparkles,
   Droplets,
-  Printer,
+  Receipt,
   Layers,
   Truck,
   ShieldCheck,
   Clock,
   ArrowRight,
+  Check,
   Sticker,
   Laptop,
   Car,
@@ -63,47 +64,110 @@ export const metadata: Metadata = {
  * Pytania i odpowiedzi trzymamy w jednej tablicy, żeby widoczny FAQ i schemat
  * FAQPage (JSON-LD) były ZAWSZE identyczne. Odpowiedzi to czysty tekst - ten
  * sam string zasila render i schemat, więc nie da się ich rozjechać.
+ *
+ * Różnicę die-cut a kiss-cut tłumaczy wpis co-to-jest-die-cut-i-kiss-cut -
+ * tutaj tylko odsyłamy do niego linkiem.
  */
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Co to są naklejki die-cut?",
-    a: "Naklejki die-cut to naklejki wycięte dokładnie po obrysie grafiki, bez marginesu i bez prostokątnego tła. Ploter tnie folię wzdłuż konturu Twojego motywu, więc naklejka przybiera kształt sylwetki kota, logo czy napisu, a nie standardowego kwadratu. Efekt wygląda jak profesjonalny merch dopasowany na miarę do projektu.",
+    a: "Naklejki die-cut to naklejki wycięte po obrysie grafiki, bez prostokątnego tła wokół motywu. Linia cięcia biegnie wzdłuż konturu logo, ilustracji, napisu albo sylwetki ze zdjęcia, a każda naklejka jest osobną sztuką. W MałeNaklejki drukujemy je na folii winylowej, za 59,00 zł brutto za arkusz A4.",
   },
   {
-    q: "Ile kosztują naklejki die-cut?",
-    a: "Obowiązuje stała cena 59,00 zł brutto za arkusz A4, niezależnie od kształtu i liczby naklejek. Cięcie po obrysie nie jest droższe niż cięcie prostokątne - płacisz za powierzchnię arkusza, a nie za typ wycięcia. Nie ma minimalnego nakładu ani opłat za przygotowanie pliku, więc drukujemy już od 1 arkusza.",
+    q: "Gdzie zamówić naklejki die-cut cięte po obrysie od jednej sztuki?",
+    a: "W MałeNaklejki, bez minimalnego nakładu. Wgrywasz grafikę do kreatora arkusza na stronie głównej, wybierasz linię cięcia „Kontur” i formę „Pojedyncze sztuki”, a płacisz 59,00 zł brutto za arkusz A4 - także wtedy, gdy jest na nim jedna naklejka. Na tym samym arkuszu zmieścisz kilka różnych wzorów, każdy z własną linią cięcia.",
   },
   {
-    q: "Czym różnią się naklejki die-cut od kiss-cut?",
-    a: "Die-cut oznacza, że naklejka i podkład są wycięte po obrysie grafiki - dostajesz pojedyncze naklejki w kształcie motywu. Kiss-cut to cięcie tylko przez folię, które zostawia naklejki na całym prostokątnym arkuszu podkładowym, wygodne do masowego odklejania. Oba warianty ustawisz w kreatorze w tej samej cenie 59,00 zł za arkusz A4.",
+    q: "Czy cięcie po obrysie kosztuje więcej niż koło albo prostokąt?",
+    a: "Nie. Arkusz A4 kosztuje 59,00 zł brutto bez względu na linię cięcia („Kontur”, „Koło” czy „Prostokąt”) i liczbę wzorów - płacisz za arkusz, a nie za kształt. Rabatu hurtowego nie ma: każdy kolejny arkusz kosztuje tyle samo, a dostawę do paczkomatu (19,99 zł) liczymy raz za całe zamówienie.",
+  },
+  {
+    q: "Jak zamówić naklejki die-cut jako pojedyncze sztuki?",
+    a: "W kreatorze, w karcie „Forma zestawu naklejek”, wybierz „Pojedyncze sztuki”. Każdą naklejkę docinamy wtedy osobno do jej kształtu i wysyłamy luzem. Domyślnie zaznaczona jest forma „Pozostawione na arkuszu”, więc zmień ją przed dodaniem do koszyka. Cena się nie zmienia: 59,00 zł brutto za arkusz A4.",
   },
   {
     q: "Czy mogę zamówić naklejki w dowolnym kształcie?",
-    a: "Tak, na tym polega cięcie die-cut. Naklejka może mieć dowolny kształt dopasowany do konturu grafiki - nieregularny obrys ilustracji, sylwetkę zwierzaka, zarys logo. Do wyboru masz też cięcie w koło lub prostokąt, jeśli wolisz klasyczny format.",
+    a: "Tak. Linia cięcia „Kontur” biegnie wzdłuż obrysu grafiki, więc naklejka może mieć kształt logo, zwierzaka, postaci albo napisu. Jeśli wolisz klasyczny format, w kreatorze wybierzesz „Koło” albo „Prostokąt”. Każdy wzór na arkuszu może mieć inną linię cięcia.",
   },
   {
-    q: "Jaki plik przygotować do cięcia po obrysie?",
-    a: "Najlepiej sprawdza się plik PNG z przezroczystym tłem (kanał alfa) - kreator sam rozpozna kontur i wygeneruje ścieżkę cięcia. Zadziała też zdjęcie JPG lub plik PDF: system automatycznie usunie tło i wytnie naklejkę po sylwetce głównego motywu. Dla małych naklejek warto zadbać o rozdzielczość 300 DPI, żeby krawędzie były ostre.",
+    q: "Czy kreator wytnie po obrysie zdjęcie z tłem?",
+    a: "Tak. Po wgraniu zdjęcia kliknij „Usuń tło” - kreator zostawi główny motyw, a linia cięcia „Kontur” pójdzie wzdłuż jego sylwetki. Najczystszy obrys daje zdjęcie, na którym motyw wyraźnie odcina się od tła. Grafika w PNG z przezroczystym tłem nie wymaga usuwania tła.",
   },
   {
     q: "Czy naklejki die-cut są wodoodporne?",
-    a: "Tak. Naklejki die-cut drukujemy na trwałej folii winylowej odpornej na wodę i promieniowanie UV, a nie na papierze. Dzięki temu sprawdzą się na laptopie, bidonie, kasku czy ramie roweru i nie rozmiękną od zachlapania.",
+    a: "Tak. Naklejki die-cut drukujemy na folii winylowej odpornej na wodę i promieniowanie UV, a nie na papierze, więc nie rozmiękną od zachlapania na laptopie, bidonie czy ramie roweru. Nie nadają się do zmywarki - przedmioty z naklejką myj ręcznie.",
   },
   {
-    q: "Ile różnych kształtów zmieszczę na jednym arkuszu A4?",
-    a: "Na arkuszu A4 ułożysz kilkanaście różnych wzorów o odmiennych kształtach - zdjęcie, cytat, logo i rysunkowy motyw obok siebie. Każdy element zostanie wycięty osobno, dokładnie po swoim obrysie, a całość kosztuje stałe 59,00 zł brutto. Kreator pilnuje, aby naklejki na siebie nie nachodziły.",
+    q: "Ile naklejek die-cut zmieszczę na arkuszu A4?",
+    a: "Jedną dużą naklejkę do 19 cm w najdłuższym wymiarze albo orientacyjnie kilkadziesiąt małych. Dokładna liczba zależy od rozmiaru, kształtu i odstępów - widzisz ją od razu na podglądzie arkusza w kreatorze. Cały arkusz kosztuje 59,00 zł brutto, więc im mniejsze naklejki, tym niższy koszt sztuki.",
   },
   {
-    q: "Jaki jest minimalny nakład naklejek die-cut?",
-    a: "Nie ma minimalnego nakładu. Zamówisz nawet pojedynczy arkusz A4 z jedną naklejką albo z kilkunastoma różnymi wzorami - zawsze za tę samą cenę 59,00 zł brutto. To dobre rozwiązanie na próbny wydruk, pojedyncze wlepki dla twórcy czy mały nakład dla firmy.",
+    q: "Ile trwa realizacja naklejek die-cut?",
+    a: "Produkcja trwa 4-5 dni robocze od zaksięgowania wpłaty. Potem wysyłamy paczkę do paczkomatu, za 19,99 zł raz za całe zamówienie. Płacisz BLIK-iem albo przez Przelewy24, a całe zamówienie - od wgrania pliku po płatność - załatwiasz online.",
   },
   {
-    q: "Jak duża może być jedna naklejka die-cut?",
-    a: "Jedna naklejka die-cut może mieć do 19 cm w najdłuższym wymiarze i zajmować sporą część arkusza A4. Możesz też zdecydować się na kilkadziesiąt małych naklejek na jednym arkuszu - w tej samej cenie. Im mniejsza pojedyncza naklejka, tym niższy koszt sztuki.",
+    q: "Czy do naklejek die-cut dostanę fakturę VAT?",
+    a: "Tak, wystawiamy fakturę VAT na NIP. Naklejki z logo na paczki i produkty zamówisz na firmę od 1 arkusza A4, za te same 59,00 zł brutto co klient indywidualny, a kilka różnych arkuszy wyślemy w jednej paczce.",
+  },
+];
+
+/** Obawy rozbrajane przy każdym przycisku do kreatora (blog-agent/facts.md). */
+const CTA_REASSURANCE = [
+  "Linię cięcia wyznacza kreator",
+  "59,00 zł brutto za cały arkusz A4",
+  "Różne kształty na jednym arkuszu",
+];
+
+function KreatorCta({ label }: { label: string }) {
+  return (
+    <div className="bg-white dark:bg-[#003a3b] rounded-2xl border border-border/40 p-5 shadow-sm space-y-3">
+      <Link
+        href="/"
+        className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#02af7a] hover:bg-[#029668] text-white text-sm sm:text-base font-black tracking-wide uppercase rounded-2xl shadow-[0_4px_14px_0_rgba(2,175,122,0.4)] hover:shadow-[0_6px_20px_0_rgba(2,175,122,0.6)] transform hover:-translate-y-0.5 transition-all duration-300"
+      >
+        {label}
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      </Link>
+      <ul className="grid gap-1.5 sm:grid-cols-3 sm:gap-3">
+        {CTA_REASSURANCE.map((item) => (
+          <li
+            key={item}
+            className="flex items-start gap-1.5 text-xs font-bold text-foreground/80"
+          >
+            <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-primary" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Cena za sztukę = 59,00 zł brutto za arkusz A4 podzielone przez liczbę
+ * naklejek (blog-agent/facts.md). Liczba naklejek to przykład, a nie
+ * gwarancja - zależy od rozmiaru, kształtu i odstępów.
+ */
+const PRICE_ROWS: { count: string; unit: string }[] = [
+  { count: "1 duża naklejka", unit: "59,00 zł" },
+  { count: "5 naklejek", unit: "11,80 zł" },
+  { count: "10 naklejek", unit: "5,90 zł" },
+  { count: "20 naklejek", unit: "2,95 zł" },
+  { count: "30 naklejek", unit: "ok. 1,97 zł" },
+];
+
+const ORDER_STEPS: { title: string; text: string }[] = [
+  {
+    title: "Wgraj grafikę albo zdjęcie",
+    text: "Wgraj do kreatora plik PNG, JPG, WEBP albo PDF - na przykład eksport z Canvy. Zdjęcie z tłem? Kliknij „Usuń tło”, a kreator zostawi sam motyw. Rysunek na papierze możesz sfotografować telefonem.",
   },
   {
-    q: "Jak szybko zrealizujecie zamówienie naklejek die-cut?",
-    a: "Naklejki die-cut produkujemy w 4-5 dni robocze od opłacenia zamówienia i wysyłamy z odbiorem w paczkomacie. Całość - od wgrania pliku po płatność BLIK lub Przelewy24 - załatwiasz online, bez kontaktu z grafikiem.",
+    title: "Ustaw cięcie po obrysie i ułóż arkusz",
+    text: "Kliknij naklejkę na arkuszu i wybierz linię cięcia „Kontur” - pójdzie wzdłuż obrysu grafiki. Ustaw rozmiar, dołóż kolejne wzory (każdy dostanie własną linię cięcia), a w karcie „Forma zestawu naklejek” wybierz „Pojedyncze sztuki”.",
+  },
+  {
+    title: "Sprawdź podgląd 3D i zapłać",
+    text: "Obejrzyj arkusz na podglądzie 3D, dodaj go do koszyka i zapłać BLIK-iem albo przez Przelewy24. Naklejki die-cut produkujemy w 4-5 dni robocze i wysyłamy do paczkomatu.",
   },
 ];
 
@@ -167,12 +231,12 @@ const ADVANTAGES: { icon: React.ElementType; title: string; text: string }[] = [
   {
     icon: Shapes,
     title: "Dowolny kształt na jednym arkuszu",
-    text: "Zestaw kilkanaście różnych wzorów o odmiennych kształtach na jednym A4 - każdy zostanie wycięty osobno po swoim obrysie, w tej samej cenie.",
+    text: "Zestaw różne wzory o odmiennych kształtach na jednym A4 - każdy zostanie wycięty osobno po swoim obrysie, w tej samej cenie.",
   },
   {
     icon: Sparkles,
     title: "Kreator sam wyznacza linię cięcia",
-    text: "Po wgraniu pliku kreator automatycznie wykrywa kontur grafiki lub usuwa tło ze zdjęcia i wyznacza precyzyjną ścieżkę cięcia - bez Photoshopa.",
+    text: "Po wgraniu pliku kreator wyznacza linię cięcia wzdłuż konturu grafiki, a tło ze zdjęcia usuwasz przyciskiem „Usuń tło” - bez Photoshopa.",
   },
   {
     icon: Droplets,
@@ -180,9 +244,9 @@ const ADVANTAGES: { icon: React.ElementType; title: string; text: string }[] = [
     text: "Drukujemy na trwałej folii winylowej odpornej na wodę i UV. Naklejka die-cut wytrzyma na laptopie, bidonie czy ramie roweru.",
   },
   {
-    icon: Printer,
-    title: "Druk 300 DPI w pełnym kolorze",
-    text: "Rozdzielczość 300 DPI oddaje ostre krawędzie i nasycone kolory nawet przy precyzyjnym cięciu wzdłuż drobnego konturu.",
+    icon: Receipt,
+    title: "Od 1 arkusza, z fakturą VAT",
+    text: "Bez minimalnego nakładu: zamówisz jeden arkusz z jedną naklejką albo kilka arkuszy w jednej paczce. Firmom wystawiamy fakturę VAT na NIP.",
   },
   {
     icon: Truck,
@@ -192,24 +256,35 @@ const ADVANTAGES: { icon: React.ElementType; title: string; text: string }[] = [
 ];
 
 const SPECS: { label: string; value: string }[] = [
-  { label: "Rodzaj cięcia", value: "Po obrysie (die-cut), koło lub prostokąt" },
+  {
+    label: "Linia cięcia",
+    value: "„Kontur” (po obrysie), „Koło” lub „Prostokąt”",
+  },
+  {
+    label: "Forma zestawu",
+    value: "Pojedyncze sztuki (die-cut) albo na arkuszu A4",
+  },
   { label: "Kształt", value: "Dowolny, dopasowany do konturu grafiki" },
-  { label: "Źródło grafiki", value: "Gotowy plik PNG, JPG, PDF lub zdjęcie" },
   {
     label: "Wyznaczanie konturu",
-    value: "Automatyczne w kreatorze, bez Photoshopa",
+    value: "Automatycznie w kreatorze; tło ze zdjęcia usuwa przycisk „Usuń tło”",
   },
-  { label: "Materiał", value: "Trwała folia winylowa z mocnym klejem" },
+  {
+    label: "Pliki",
+    value: "PNG, JPG, WEBP, PDF; zalecane 300 DPI (bez SVG, AI, EPS)",
+  },
+  {
+    label: "Materiał",
+    value: "Folia winylowa z mocnym klejem, bez śladów przy odklejaniu",
+  },
   { label: "Powierzchnia", value: "Subtelny połysk" },
-  { label: "Odporność", value: "Woda, promieniowanie UV" },
-  { label: "Druk", value: "300 DPI, pełny kolor" },
+  {
+    label: "Odporność",
+    value: "Woda, promieniowanie UV; nie nadaje się do zmywarki",
+  },
   {
     label: "Rozmiar",
-    value: "Jedna duża do 19 cm lub kilkadziesiąt małych na arkuszu A4",
-  },
-  {
-    label: "Wykończenie",
-    value: "Na arkuszu A4 lub pojedyncze docięte sztuki",
+    value: "Jedna duża do 19 cm albo orientacyjnie kilkadziesiąt małych na A4",
   },
   {
     label: "Cena",
@@ -217,10 +292,14 @@ const SPECS: { label: string; value: string }[] = [
   },
   { label: "Produkcja", value: "4-5 dni robocze" },
   {
-    label: "Wysyłka i płatność",
-    value: "Paczkomat 19,99 zł; BLIK, Przelewy24, przelew",
+    label: "Dostawa i płatność",
+    value: "Paczkomat 19,99 zł raz za zamówienie; BLIK, Przelewy24",
   },
+  { label: "Faktura", value: "Faktura VAT na NIP" },
 ];
+
+const linkClass =
+  "text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors";
 
 export default function NaklejkiDieCutPage() {
   return (
@@ -250,7 +329,7 @@ export default function NaklejkiDieCutPage() {
           "@type": "Product",
           name: "Naklejki die-cut cięte po obrysie",
           description:
-            "Naklejki die-cut wycięte dokładnie po obrysie grafiki na trwałej folii winylowej: dowolny kształt, automatyczne wyznaczanie konturu w kreatorze, druk 300 DPI. Stała cena 59,00 zł brutto za arkusz A4, bez minimalnego nakładu, z odbiorem w paczkomacie.",
+            "Naklejki die-cut wycięte dokładnie po obrysie grafiki na trwałej folii winylowej odpornej na wodę i UV: dowolny kształt, linię cięcia wyznacza kreator, pojedyncze sztuki albo arkusz. Stała cena 59,00 zł brutto za arkusz A4, bez minimalnego nakładu, z odbiorem w paczkomacie.",
           image: "https://www.malenaklejki.pl/images/logo/favicon.png",
           brand: { "@type": "Brand", name: "MałeNaklejki" },
           category: "Naklejki die-cut - cięcie po obrysie",
@@ -325,7 +404,7 @@ export default function NaklejkiDieCutPage() {
           name: "Naklejki die-cut cięte po obrysie",
           url: PAGE_URL,
           isPartOf: { "@id": "https://www.malenaklejki.pl/#website" },
-          dateModified: "2026-11-02T00:00:00+01:00",
+          dateModified: "2026-11-28T00:00:00+01:00",
         }}
       />
 
@@ -355,50 +434,54 @@ export default function NaklejkiDieCutPage() {
           </ol>
         </nav>
 
-        {/* Hero */}
-        <section className="bg-white dark:bg-[#003a3b] rounded-3xl border border-border/40 p-6 sm:p-10 md:p-12 shadow-sm space-y-5">
+        {/* Hero: akapit-odpowiedź (pytanie AI strony) i przycisk do kreatora
+            mieszczą się w pierwszym ekranie przy 375 px. */}
+        <section className="bg-white dark:bg-[#003a3b] rounded-3xl border border-border/40 p-5 sm:p-10 md:p-12 shadow-sm space-y-4 sm:space-y-5">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-black tracking-wide uppercase">
             <Scissors className="w-4 h-4" />
             Cięcie po obrysie
           </span>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight text-foreground font-heading">
+          <h1 className="text-[28px] sm:text-4xl md:text-5xl font-black leading-tight tracking-tight text-foreground font-heading">
             Naklejki die-cut - cięte po obrysie
           </h1>
 
           <p className="text-sm sm:text-lg text-foreground/90 font-semibold leading-relaxed">
-            <strong>Naklejki die-cut</strong> mają dokładnie taki kształt jak
-            Twoja grafika - logo marki, ilustracja, napis czy sylwetka ze
-            zdjęcia nie są zamknięte w białym kwadracie, tylko wycięte razem z
-            podkładem wzdłuż własnego konturu. Nie musisz rysować linii cięcia w
-            programie graficznym, a na{" "}
-            <strong>jednym arkuszu A4 za stałe 59,00 zł brutto</strong> możesz
-            zestawić kilkanaście zupełnie różnych kształtów i rozmiarów, już od
-            1 arkusza. Nie wiesz, które wykończenie lepiej sprawdzi się u
-            Ciebie?{" "}
-            <Link
-              href="/blog/co-to-jest-die-cut-i-kiss-cut-roznice-w-wyleciach-naklejek-reklamowych"
-              className="text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors"
-            >
-              Porównaj die-cut i kiss-cut
-            </Link>
-            .
+            <strong>Naklejki die-cut</strong> cięte po obrysie zamówisz w
+            MałeNaklejki od 1 sztuki: wgrywasz grafikę do kreatora arkusza,
+            który sam wyznacza linię cięcia wzdłuż konturu, i wybierasz formę
+            „Pojedyncze sztuki”. Arkusz A4 kosztuje{" "}
+            <strong>59,00 zł brutto</strong> bez względu na kształt i liczbę
+            wzorów, a produkcja na folii winylowej trwa 4-5 dni robocze.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <Link
-              href="/"
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#02af7a] hover:bg-[#029668] text-white text-sm sm:text-base font-black tracking-wide uppercase rounded-2xl shadow-[0_4px_14px_0_rgba(2,175,122,0.4)] hover:shadow-[0_6px_20px_0_rgba(2,175,122,0.6)] transform hover:-translate-y-0.5 transition-all duration-300"
-            >
-              Zamów naklejki die-cut
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/blog/co-to-jest-die-cut-i-kiss-cut-roznice-w-wyleciach-naklejek-reklamowych"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-border text-foreground text-sm sm:text-base font-bold rounded-2xl hover:border-primary hover:text-primary transition-all duration-300"
-            >
-              Die-cut czy kiss-cut?
-            </Link>
+          <div id="first-article-banner" className="space-y-3 pt-1">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#02af7a] hover:bg-[#029668] text-white text-sm sm:text-base font-black tracking-wide uppercase rounded-2xl shadow-[0_4px_14px_0_rgba(2,175,122,0.4)] hover:shadow-[0_6px_20px_0_rgba(2,175,122,0.6)] transform hover:-translate-y-0.5 transition-all duration-300"
+              >
+                Zamów naklejki po obrysie
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                href="/blog/co-to-jest-die-cut-i-kiss-cut-roznice-w-wyleciach-naklejek-reklamowych"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-border text-foreground text-sm sm:text-base font-bold rounded-2xl hover:border-primary hover:text-primary transition-all duration-300"
+              >
+                Die-cut czy kiss-cut?
+              </Link>
+            </div>
+            <ul className="grid gap-1.5 sm:grid-cols-3 sm:gap-3">
+              {CTA_REASSURANCE.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-1.5 text-xs font-bold text-foreground/80"
+                >
+                  <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
@@ -406,7 +489,7 @@ export default function NaklejkiDieCutPage() {
               <ShieldCheck className="w-3.5 h-3.5" /> W 100% polska produkcja
             </span>
             <span className="text-xs font-bold text-muted-foreground/60 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> Ostatnia aktualizacja: 2
+              <Clock className="w-3.5 h-3.5" /> Ostatnia aktualizacja: 28
               listopada 2026
             </span>
           </div>
@@ -418,7 +501,7 @@ export default function NaklejkiDieCutPage() {
             { value: "59 zł", label: "Brutto za arkusz A4" },
             { value: "Dowolny", label: "Kształt po obrysie" },
             { value: "od 1 szt.", label: "Bez min. nakładu" },
-            { value: "300 DPI", label: "Druk pełny kolor" },
+            { value: "4-5 dni", label: "Produkcja (dni robocze)" },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -432,6 +515,186 @@ export default function NaklejkiDieCutPage() {
               </span>
             </div>
           ))}
+        </section>
+
+        {/* Cena */}
+        <section className="mt-12 space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
+            Ile kosztują naklejki die-cut?
+          </h2>
+          <p className="text-sm sm:text-base text-foreground/90 font-semibold leading-relaxed">
+            Naklejki die-cut w MałeNaklejki kosztują 59,00 zł brutto za arkusz
+            A4, bez względu na kształt, linię cięcia i liczbę wzorów. Cena za
+            sztukę zależy więc od tego, ile naklejek ułożysz na arkuszu: jedna
+            duża kosztuje 59,00 zł, a przy 30 małych wychodzi ok. 1,97 zł za
+            sztukę. Dostawa do paczkomatu to 19,99 zł za zamówienie.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-border/60 shadow-sm">
+            <table className="w-full border-collapse bg-white dark:bg-[#003a3b]/40 text-sm">
+              <caption className="sr-only">
+                Cena naklejek die-cut za sztukę przy różnej liczbie naklejek
+                na arkuszu A4
+              </caption>
+              <thead>
+                <tr className="bg-[#edf6f2]/60 dark:bg-[#002c2e]/40">
+                  <th
+                    scope="col"
+                    className="p-3 sm:p-4 border-b border-border/60 text-left font-black text-foreground"
+                  >
+                    Naklejki na arkuszu A4
+                  </th>
+                  <th
+                    scope="col"
+                    className="p-3 sm:p-4 border-b border-border/60 text-left font-black text-foreground"
+                  >
+                    Cena arkusza
+                  </th>
+                  <th
+                    scope="col"
+                    className="p-3 sm:p-4 border-b border-border/60 text-left font-black text-foreground"
+                  >
+                    Cena za sztukę
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICE_ROWS.map((row, i) => (
+                  <tr
+                    key={row.count}
+                    className={
+                      i % 2 === 1 ? "bg-[#edf6f2]/30 dark:bg-[#002c2e]/20" : ""
+                    }
+                  >
+                    <th
+                      scope="row"
+                      className="p-3 sm:p-4 border-b border-border/60 text-left font-bold text-foreground align-top"
+                    >
+                      {row.count}
+                    </th>
+                    <td className="p-3 sm:p-4 border-b border-border/60 text-foreground/80 dark:text-[#a0d4c8] font-semibold align-top whitespace-nowrap">
+                      59,00 zł
+                    </td>
+                    <td className="p-3 sm:p-4 border-b border-border/60 text-foreground font-black align-top whitespace-nowrap">
+                      {row.unit}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
+            Liczba naklejek to przykład: ile zmieścisz, zależy od rozmiaru,
+            kształtu i odstępów. Ceny brutto, bez dostawy.
+          </p>
+          <h3 className="text-lg sm:text-xl font-black text-foreground">
+            Kiedy naklejki die-cut się nie opłacają
+          </h3>
+          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+            Jeśli potrzebujesz jednej małej naklejki, płacisz za cały arkusz -
+            dołóż wtedy na wolne miejsce inne wzory albo kopie przyciskiem
+            „Wypełnij arkusz”. Przy setkach identycznych naklejek nie dostaniesz
+            rabatu hurtowego: każdy kolejny arkusz kosztuje 59,00 zł. A gdy
+            grafika ma tło, które ma zostać (kod QR, zdjęcie w kadrze), wybierz
+            „Prostokąt” zamiast cięcia po obrysie.
+          </p>
+          <KreatorCta label="Ułóż arkusz naklejek die-cut" />
+        </section>
+
+        {/* Jak zamówić */}
+        <section className="mt-12 space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
+            Jak zamówić naklejki cięte po obrysie?
+          </h2>
+          <p className="text-sm sm:text-base text-foreground/90 font-semibold leading-relaxed">
+            Naklejki cięte po obrysie zamówisz w kreatorze arkusza w trzech
+            krokach: wgrywasz grafikę, ustawiasz linię cięcia „Kontur” i formę
+            „Pojedyncze sztuki”, a potem płacisz za arkusz A4. Nie rysujesz
+            ścieżki cięcia w programie graficznym - kreator wyznacza ją sam
+            wzdłuż konturu motywu, a na podglądzie 3D widzisz arkusz przed
+            zamówieniem.
+          </p>
+          <ol className="space-y-4">
+            {ORDER_STEPS.map((step, i) => (
+              <li
+                key={step.title}
+                className="flex gap-4 bg-white dark:bg-[#003a3b] rounded-2xl border border-border/40 p-5 shadow-sm"
+              >
+                <span className="shrink-0 w-9 h-9 rounded-full bg-[#02af7a] text-white flex items-center justify-center font-black">
+                  {i + 1}
+                </span>
+                <div className="space-y-1">
+                  <h3 className="text-base font-black text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-medium leading-relaxed">
+                    {step.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
+            Chcesz przenieść na naklejkę własne zdjęcie wycięte po sylwetce?
+            Zrób z niego{" "}
+            <Link href="/fotonaklejki" className={linkClass}>
+              fotonaklejkę ze zdjęcia
+            </Link>
+            . Naklejki die-cut drukujemy na tej samej{" "}
+            <Link href="/naklejki-foliowe" className={linkClass}>
+              wodoodpornej folii winylowej
+            </Link>
+            , co pozostałe nasze naklejki.
+          </p>
+        </section>
+
+        {/* Plik */}
+        <section className="mt-12 space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
+            Jaki plik przygotować na naklejki po obrysie?
+          </h2>
+          <p className="text-sm sm:text-base text-foreground/90 font-semibold leading-relaxed">
+            Na naklejki po obrysie najlepiej przygotować plik PNG z
+            przezroczystym tłem w rozdzielczości 300 DPI - kreator poprowadzi
+            wtedy linię cięcia dokładnie wzdłuż motywu. Przyjmuje też JPG, WEBP
+            i PDF, a tło ze zdjęcia usuniesz przyciskiem „Usuń tło”. Plików
+            SVG, AI, EPS, CDR i PSD kreator nie przyjmuje - wyeksportuj je do
+            PNG albo PDF.
+          </p>
+          <ul className="space-y-3">
+            <li className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+              <Check className="w-4 h-4 mt-1 shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">Skąd wziąć grafikę:</strong>{" "}
+                wygenerujesz ją w ChatGPT, Gemini albo Midjourney, a napis czy
+                prosty układ przygotujesz w Canvie lub Wordzie. Kreator nie ma
+                edytora tekstu, więc napis dodaj w pliku przed wgraniem - jak to
+                zrobić, pokazujemy w poradniku o{" "}
+                <Link
+                  href="/blog/naklejki-z-wlasnym-napisem-jak-przygotowac-plik-i-zamowic-online"
+                  className={linkClass}
+                >
+                  naklejkach z własnym napisem
+                </Link>
+                .
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+              <Check className="w-4 h-4 mt-1 shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">PDF:</strong> każda strona
+                to osobna naklejka (naraz do 10 stron, plik bez hasła, do 50
+                MB). Puste marginesy strony kreator przycina.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+              <Check className="w-4 h-4 mt-1 shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">Małe naklejki:</strong> przy
+                drobnych wzorach i cienkich liniach przyda się plik w
+                rozdzielczości wyższej niż 300 DPI, żeby krawędzie były ostre.
+              </span>
+            </li>
+          </ul>
         </section>
 
         {/* Czym są */}
@@ -469,81 +732,37 @@ export default function NaklejkiDieCutPage() {
             piszemy w poradniku o{" "}
             <Link
               href="/blog/naklejki-okragle-z-wlasnym-nadrukiem"
-              className="text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors"
+              className={linkClass}
             >
               okrągłych naklejkach z własnym nadrukiem
             </Link>
             .
           </p>
           <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
-            Cały proces przygotowania konturu dzieje się w kreatorze. Wgrywasz
-            gotowy plik - najlepiej PNG z przezroczystym tłem - a kreator
-            automatycznie wykrywa kontur grafiki lub usuwa tło ze zdjęcia i
-            wyznacza precyzyjną ścieżkę cięcia. Nie potrzebujesz Photoshopa ani
-            umiejętności graficznych. Każdą naklejkę drukujemy w rozdzielczości
-            300 DPI na folii winylowej odpornej na wodę i promieniowanie
-            UV.
-          </p>
-          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
-            Die-cut to nie to samo co kiss-cut. Przy die-cut naklejka i podkład
-            są wycięte po obrysie, więc dostajesz pojedyncze naklejki w
-            kształcie motywu. Kiss-cut tnie tylko folię i zostawia naklejki na
-            całym prostokątnym arkuszu - wygodne przy masowym odklejaniu. Jeśli
-            wahasz się między wariantami, sprawdź szczegółowe{" "}
+            Kontur przygotowuje kreator: wgrywasz plik, a linia cięcia sama
+            układa się wzdłuż motywu. Nie potrzebujesz Photoshopa ani
+            umiejętności graficznych. Na czym polega{" "}
             <Link
               href="/blog/co-to-jest-die-cut-i-kiss-cut-roznice-w-wyleciach-naklejek-reklamowych"
-              className="text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors"
+              className={linkClass}
             >
-              różnice między die-cut a kiss-cut
-            </Link>
-            .
+              różnica między die-cut a kiss-cut
+            </Link>{" "}
+            i kiedy wybrać który wykrój, wyjaśniamy w osobnym poradniku.
           </p>
-        </section>
-
-        {/* Specyfikacja */}
-        <section className="mt-12 space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
-            Specyfikacja naklejek die-cut
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
-            Parametry cięcia, materiału i warunki zamówienia w jednym miejscu -
-            zanim wgrasz plik i zamówisz naklejki cięte po obrysie.
-          </p>
-          <div className="overflow-x-auto rounded-2xl border border-border/60 shadow-sm">
-            <table className="w-full border-collapse bg-white dark:bg-[#003a3b]/40 text-sm">
-              <tbody>
-                {SPECS.map((row, i) => (
-                  <tr
-                    key={row.label}
-                    className={
-                      i % 2 === 1 ? "bg-[#edf6f2]/30 dark:bg-[#002c2e]/20" : ""
-                    }
-                  >
-                    <th
-                      scope="row"
-                      className="p-3 sm:p-4 border-b border-border/60 text-left font-black text-foreground align-top w-2/5"
-                    >
-                      {row.label}
-                    </th>
-                    <td className="p-3 sm:p-4 border-b border-border/60 text-foreground/80 dark:text-[#a0d4c8] font-semibold align-top">
-                      {row.value}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </section>
 
         {/* Zastosowania */}
         <section className="mt-12 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
-            Gdzie sprawdzają się naklejki die-cut
+            Gdzie nakleić naklejki die-cut?
           </h2>
-          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
-            Cięcie po obrysie sprawdza się wszędzie tam, gdzie kształt naklejki
-            ma podkreślać grafikę - od wlepek dla twórców po brandowanie
-            produktów. Oto najczęstsze pomysły klientów na naklejki die-cut.
+          <p className="text-sm sm:text-base text-foreground/90 font-semibold leading-relaxed">
+            Naklejki die-cut najlepiej trzymają się gładkich, płaskich
+            powierzchni: laptopa, bidonu, kasku, ramy roweru, notesu albo
+            kartonu wysyłkowego. Folia winylowa jest odporna na wodę i UV, a
+            klej nie zostawia śladów przy odklejaniu. Naklejka nie nadaje się
+            do zmywarki - kubek czy bidon z naklejką myj ręcznie.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -597,6 +816,41 @@ export default function NaklejkiDieCutPage() {
           </div>
         </section>
 
+        {/* Specyfikacja */}
+        <section className="mt-12 space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
+            Specyfikacja naklejek die-cut
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+            Parametry cięcia, materiału i warunki zamówienia w jednym miejscu -
+            zanim wgrasz plik i zamówisz naklejki cięte po obrysie.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-border/60 shadow-sm">
+            <table className="w-full border-collapse bg-white dark:bg-[#003a3b]/40 text-sm">
+              <tbody>
+                {SPECS.map((row, i) => (
+                  <tr
+                    key={row.label}
+                    className={
+                      i % 2 === 1 ? "bg-[#edf6f2]/30 dark:bg-[#002c2e]/20" : ""
+                    }
+                  >
+                    <th
+                      scope="row"
+                      className="p-3 sm:p-4 border-b border-border/60 text-left font-black text-foreground align-top w-2/5"
+                    >
+                      {row.label}
+                    </th>
+                    <td className="p-3 sm:p-4 border-b border-border/60 text-foreground/80 dark:text-[#a0d4c8] font-semibold align-top">
+                      {row.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* Zalety */}
         <section className="mt-12 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
@@ -635,64 +889,6 @@ export default function NaklejkiDieCutPage() {
           </div>
         </section>
 
-        {/* How to order */}
-        <section className="mt-12 space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
-            Jak zamówić naklejki die-cut krok po kroku
-          </h2>
-          <ol className="space-y-4">
-            {[
-              {
-                title: "Wgraj gotowy plik lub zdjęcie",
-                text: "Wgraj do kreatora plik PNG z przezroczystym tłem, grafikę JPG albo PDF. Masz rysunek na papierze? Wystarczy sfotografować go telefonem - jakość aparatu w smartfonie jest w zupełności wystarczająca.",
-              },
-              {
-                title: "Wybierz cięcie po obrysie i ułóż arkusz",
-                text: "Kreator sam wykryje kontur i wyznaczy ścieżkę cięcia. Wybierz cięcie po obrysie (die-cut), w koło lub prostokąt, ustaw rozmiar i rozmieść naklejki na arkuszu A4 - jedną dużą do 19 cm albo kilkanaście różnych kształtów.",
-              },
-              {
-                title: "Sprawdź podgląd 3D i zamów",
-                text: "Obejrzyj realistyczny podgląd 3D gotowego arkusza, zapłać BLIK-iem lub przez Przelewy24, a naklejki die-cut wyprodukujemy w 4-5 dni robocze i wyślemy do paczkomatu za stałe 59,00 zł brutto od arkusza A4.",
-              },
-            ].map((step, i) => (
-              <li
-                key={step.title}
-                className="flex gap-4 bg-white dark:bg-[#003a3b] rounded-2xl border border-border/40 p-5 shadow-sm"
-              >
-                <span className="shrink-0 w-9 h-9 rounded-full bg-[#02af7a] text-white flex items-center justify-center font-black">
-                  {i + 1}
-                </span>
-                <div className="space-y-1">
-                  <h3 className="text-base font-black text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                    {step.text}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-            Chcesz przenieść na naklejkę własne zdjęcie wycięte po sylwetce?
-            Zrób z niego{" "}
-            <Link
-              href="/fotonaklejki"
-              className="text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors"
-            >
-              fotonaklejkę ze zdjęcia
-            </Link>
-            . Naklejki die-cut drukujemy na tej samej{" "}
-            <Link
-              href="/naklejki-foliowe"
-              className="text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors"
-            >
-              wodoodpornej folii winylowej
-            </Link>
-            , co pozostałe nasze naklejki.
-          </p>
-        </section>
-
         {/* FAQ */}
         <section className="mt-12 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-black text-foreground font-heading">
@@ -729,10 +925,10 @@ export default function NaklejkiDieCutPage() {
             Zamów naklejki die-cut cięte po obrysie
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto">
-            Wgraj plik do kreatora, pozwól mu wyznaczyć kontur i wybierz cięcie
-            po obrysie. Naklejki die-cut będą gotowe w 4-5 dni robocze za stałe
-            59,00 zł brutto od arkusza A4 - na trwałej folii winylowej odpornej
-            na wodę i UV, w dowolnym kształcie i bez minimalnego
+            Wgraj grafikę do kreatora, zostaw linię cięcia „Kontur” i wybierz
+            formę „Pojedyncze sztuki”. Naklejki die-cut wyprodukujemy w 4-5 dni
+            robocze za stałe 59,00 zł brutto od arkusza A4 - na folii winylowej
+            odpornej na wodę i UV, w dowolnym kształcie i bez minimalnego
             nakładu.
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold text-muted-foreground">
@@ -740,8 +936,7 @@ export default function NaklejkiDieCutPage() {
               <Shapes className="w-3.5 h-3.5 text-primary" /> Dowolny kształt
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-primary" /> Folia winylowa 300
-              DPI
+              <Layers className="w-3.5 h-3.5 text-primary" /> Folia winylowa
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-primary" /> Produkcja 4-5 dni
@@ -752,7 +947,7 @@ export default function NaklejkiDieCutPage() {
               href="/"
               className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#02af7a] hover:bg-[#029668] text-white text-sm sm:text-lg font-black tracking-wide uppercase rounded-2xl shadow-[0_4px_14px_0_rgba(2,175,122,0.4)] hover:shadow-[0_6px_20px_0_rgba(2,175,122,0.6)] transform hover:-translate-y-0.5 transition-all duration-300"
             >
-              Otwórz kreator naklejek
+              Wgraj grafikę do kreatora
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
