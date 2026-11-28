@@ -1,6 +1,6 @@
 {
   "projekt": "malenaklejki",
-  "zaktualizowano": "2026-11-23",
+  "zaktualizowano": "2026-11-28",
   "opis": "Rejestr treści MałeNaklejki: landingi i wpisy opublikowane, kolejka nowych stron i zadania poprawy opublikowanych. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -273,7 +273,18 @@
       "status": "opublikowane",
       "opublikowano": "2026-10-05",
       "zmieniono": "2026-10-10",
-      "zgloszenia": {}
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "poglebienie",
+        "tytul": "Znicz dla psa lub kota: sekcja o naklejce ze zdjęciem pupila",
+        "powod": "Planer 28.11.2026 (PL, lis 2025-paź 2026): „znicz dla psa” 100-1 tys. wyszukiwań mies.; podpowiedzi Google 28.11: znicz solarny dla psa, znicz LED dla psa, znicz dla kota, znicz solarny dla kota. Na „znicz dla psa” Google pokazuje sklepy z gotowymi zniczami dla zwierząt, ze zdjęciem i solarnymi (Allegro, horostudio, upominki.pl) - nikt nie sprzedaje samej naklejki ze zdjęciem pupila. Strona nie wspomina o zwierzętach. GSC 90 dni 18.08-15.11.2026: 275 wyświetleń, 13 kliknięć, poz. 6,1.",
+        "teza": "Nowe H2 „Znicz dla psa lub kota ze zdjęciem” z odpowiedzią 40-60 słów na początku: naklejka ze zdjęciem pupila na znicz solarny, LED albo na baterie z płaską, gładką ścianką klosza. Te same zasady co dla ludzi (facts.md): bez płomienia - folia się topi, test z kartką papieru, kształt „Koło” dla portretu, imię i daty przygotowane poza kreatorem. Pytanie FAQ o znicz dla psa ze zdjęciem (FAQPage z tej samej tablicy). „znicz dla psa” dopisz jako piątą wspierającą w rejestrze (dziś wariant w bazie). Jeśli wpis prezent-z-psem-lub-kotem jest już opublikowany, dodaj link kotwicą z rejestru; jeśli nie, link dochodzi przy jego publikacji. Ton spokojny, bez emocjonalnych zwrotów. Zniczy nie sprzedajemy - strona dalej sprzedaje tylko naklejki.",
+        "priorytet": "P2",
+        "kolejnosc": 10,
+        "zrodlo": "analiza niszy pies i kot na prośbę Jakuba, 2026-11-28",
+        "od": "2026-12-01",
+        "dodano": "2026-11-28"
+      }
     },
     {
       "id": "naklejki-z-kodem-qr",
@@ -1593,6 +1604,48 @@
       "status": "opublikowane",
       "opublikowano": "2026-08-06",
       "zmieniono": "2026-11-02",
+      "zgloszenia": {}
+    },
+    {
+      "id": "prezent-z-psem-lub-kotem",
+      "typ": "wpis",
+      "sciezka": "/blog/personalizowany-prezent-z-psem-lub-kotem",
+      "plik": "src/content/blog/personalizowany-prezent-z-psem-lub-kotem.md",
+      "tytul": "Personalizowany prezent z psem: naklejki ze zdjęciem pupila",
+      "nazwa": "Prezent z psem lub kotem",
+      "zajawka": "Personalizowany prezent dla psiary i kociary: naklejki ze zdjęciem jej psa albo kota wycięte po obrysie, kilka zdjęć na jednym arkuszu A4 za 59 zł.",
+      "fraza": "personalizowany prezent z psem",
+      "frazy": [
+        "naklejki ze zdjęciem psa",
+        "naklejki ze zdjęciem kota",
+        "prezent dla psiary",
+        "prezent dla kociary",
+        "naklejki z pupilem"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić naklejki ze zdjęciem własnego psa lub kota wycięte po obrysie?",
+        "Jaki personalizowany prezent dla psiary albo kociary można zamówić online w jednej sztuce?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Szuka osobistego prezentu dla właściciela psa albo kota - z jego pupilem, a nie z przypadkowym wzorem - i nie chce zamawiać dziesiątek sztuk.",
+      "segment": "okazje",
+      "odbiorca": "Osoba ze zdjęciami psa albo kota przyjaciółki, siostry czy partnera w telefonie, która szuka prezentu na urodziny albo bez okazji.",
+      "etap": "MOFU",
+      "filar": "/fotonaklejki",
+      "kotwica": "personalizowany prezent z psem lub kotem",
+      "cta": {
+        "href": "/",
+        "tekst": "Wgraj zdjęcie pupila"
+      },
+      "roznica": "Pupil jako motyw i psiara albo kociara jako odbiorca: jakie zdjęcia psa i kota dobrze się wycinają, kilka zwierząt na jednym arkuszu, gdzie właściciel pupila nakleja. /fotonaklejki sprzedaje naklejki z dowolnych zdjęć, a wpis o naklejkach ze zdjęciem na prezent dotyczy prezentów rodzinnych (święta, Dzień Babci i Dziadka).",
+      "teza": "Analiza 28.11.2026 (dziennik): naklejki personalizowane z psem i z kotem nie mają mierzalnego popytu (Planer < 10 mies., brak podpowiedzi, 0 wyświetleń w GSC), więc jeden wpis zamiast dwóch landingów - pies i kot to ta sama intencja. Popyt jest w prezentach: prezent dla kociary 1-10 tys., prezent dla psiary, psiarza, kociarza i właściciela psa po 100-1 tys., personalizowany prezent z psem 10-100. Pierwszy akapit odpowiada wprost: arkusz A4 z kilkoma zdjęciami jej psa albo kota wyciętymi po obrysie, 59,00 zł brutto, dostawa 19,99 zł raz, produkcja 4-5 dni roboczych. H2 „Prezent dla psiary” i „Prezent dla kociary” (odpowiedź 40-60 słów, gdzie nakleić: laptop, etui telefonu, bidon, pudełko albo słoik na przysmaki, kartka urodzinowa). H2 o naklejkach ze zdjęciem psa i kota: jakie zdjęcie (ostre oczy, sierść odcięta od tła kontrastem, cały pupil w kadrze), przycisk „Usuń tło” - szczegóły linkiem do wpisu o naklejkach ze zdjęciem, nie kopią; kilka zwierząt i ujęć na jednym arkuszu („Wypełnij arkusz”). Tabela pomysł / zdjęcie / gdzie nakleić. Uczciwie, kiedy to zły prezent: miska myta w zmywarce, smycz i obroża z tkaniny, karoseria auta. Pupil w wersji rysunkowej: najpierw zewnętrzne generatory (ChatGPT, Gemini), potem Canva. Krótka sekcja o pamiątce po psie albo kocie z linkiem do /naklejki-na-znicze (tylko znicz solarny, LED albo na baterie z płaską ścianką). Okazje: urodziny, Dzień Kota 17.02, bez daty doręczenia. Linki przychodzące (min. 3): /fotonaklejki (blok „Portret pupila”), wpis o naklejkach ze zdjęciem (portrety zwierząt, pamiątka po pupilu), /naklejki-na-znicze (sekcja z zadania nr 10). Termin: najlepiej 28.12-4.01, przed wpisem walentynkowym (29.11-24.12 bez nowych stron); jeśli nie zdąży, po nim. Bez zdjęć produktu z AI.",
+      "priorytet": "P2",
+      "status": "w_kolejce",
+      "kolejnosc": 11,
+      "okno": {
+        "od": "2026-12-28",
+        "do": "2027-02-06"
+      },
       "zgloszenia": {}
     },
     {

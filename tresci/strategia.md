@@ -55,7 +55,7 @@ Rytm Fazy 4 zostaje: **1-2 nowe strony i 3-4 realne aktualizacje miesięcznie**.
 | K5 | **Sezon**: święta do 5.12, Dzień Babci i Dziadka do 21.01, Walentynki od 5.01 | 2, 9, 10, 14 | Okna są stałe co roku |
 | K6 | **GEO/AEO**: akapit-odpowiedź pod każdym H2, `pytania_ai` na landingach, `llms.txt` po publikacji | przy każdym zadaniu | Asystenci AI cytują fragmenty, nie strony |
 
-Nowe strony do lutego: tylko `naklejki-walentynkowe` (okno 5-20.01.2027). Etykiety na kosmetyki i świece (B6) czekają, aż `/etykiety-na-sloiki` wyjdzie z pozycji 20+, żeby nie rozpraszać klastra. Pomysły bez danych (landing na laptopa, Z3 dla zniczy, gotowy zestaw dla graczy) wracają przy przeglądzie, gdy GSC pokaże popyt.
+Nowe strony do lutego: `prezent-z-psem-lub-kotem` (od 28.12, na prośbę Jakuba z 28.11; analiza niszy w dzienniku) i `naklejki-walentynkowe` (okno 5-20.01.2027). Etykiety na kosmetyki i świece (B6) czekają, aż `/etykiety-na-sloiki` wyjdzie z pozycji 20+, żeby nie rozpraszać klastra. Pomysły bez danych (landing na laptopa, Z3 dla zniczy, gotowy zestaw dla graczy) wracają przy przeglądzie, gdy GSC pokaże popyt.
 
 ## 4. Decyzje Jakuba
 

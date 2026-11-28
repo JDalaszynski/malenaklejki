@@ -6,6 +6,33 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-11-28 - Analiza niszy: naklejki z psem i kotem (prośba Jakuba)
+
+**Pytanie:** landingi albo wpisy „naklejki personalizowane z Twoim psem” i „naklejki z własnym nadrukiem z Twoim kotem”.
+
+**Dane** (odczyt 2026-11-28; Planer słów kluczowych na koncie MałeNaklejki: Polska, Google, lis 2025-paź 2026, średnio miesięcznie w przedziałach; podpowiedzi Google; Allegro „kupiło ostatnio”; pierwsza strona Google):
+
+| Grupa | Frazy i wolumeny | Wniosek |
+| :--- | :--- | :--- |
+| Naklejki z własnym psem albo kotem | naklejki ze zdjęciem psa, ze zdjęciem kota, z własnym psem, personalizowane z psem, z pupilem, z imieniem psa, na auto ze zdjęciem psa: wszystkie „brak danych” (< 10). Brak podpowiedzi. GSC 90 dni do 15.11: 0 zapytań o psa, kota i pupila | Popyt niemierzalny |
+| Prezent dla właściciela | prezent dla kociary 1-10 tys.; prezent dla psiary, psiarza, kociarza, właściciela psa, miłośnika psów, miłośniczki kotów po 100-1 tys.; personalizowany prezent z psem 10-100; kubek, brelok i poduszka ze zdjęciem psa po 10-100 | Popyt jest, ale na prezent, nie na naklejkę |
+| Pamiątka | znicz dla psa 100-1 tys. (podpowiedzi: solarny, LED, dla kota); pamiątka po psie i po kocie po 100-1 tys. (podpowiedzi: naszyjnik, brelok, sierść) | „Znicz dla psa” pasuje do `/naklejki-na-znicze` |
+| Ogólne motywy | naklejki z kotem, z psami, koty, kotki, z kotkami, pieski, zwierzaki po 100-1 tys. | Na Allegro paczki 50-500 szt. dla dzieci, na paznokcie i ścianę - nie nasz produkt |
+| Odniesienie | fotonaklejki 10-100, naklejki ze zdjęciem 100-1 tys., naklejki personalizowane 1-10 tys. | - |
+
+Allegro, „naklejka ze zdjęciem psa”: najlepsza oferta naklejek z własnego zdjęcia ma 8 zakupów, naklejka samochodowa z psem klienta 4 (wąski wskaźnik). Google na „naklejki ze zdjęciem psa”: Avery Zweckform (strona inspiracji), Etsy, fotobum, fabrykanaklejek i pinkunicorn (naklejki „pies w aucie” 25-35 cm), Allegro, Spreadshirt, Shein. Na „personalizowany prezent z psem”: sklepy z prezentami personalizowanymi i jedna lista pomysłów.
+
+**Decyzje:**
+
+- **Bez dwóch landingów.** Pies i kot to ta sama intencja (jedna intencja = jeden URL), popytu nie widać w żadnym źródle, a produkt sprzedaje już `/fotonaklejki` (blok „Portret pupila”, zdjęcia psa i kota) - nowy landing walczyłby z nim o „naklejki ze zdjęcia”.
+- **Jeden wpis `prezent-z-psem-lub-kotem`** (kolejność 11, okno od 28.12 - harmonogram świąt nie przewiduje nowych stron 29.11-24.12). Popyt bierze z prezentów dla psiar i kociar; fraza główna „personalizowany prezent z psem” (10-100, najbliżej produktu), wspierające: naklejki ze zdjęciem psa i kota, prezent dla psiary i kociary, naklejki z pupilem (przeniesiona z „bez strony”). Filar `/fotonaklejki`. Prezentów dla psiary i kociary nie stawiam na pierwszym miejscu: na te frazy Google pokazuje sklepy z listami prezentów, a arkusz naklejek to jeden pomysł, nie lista.
+- **Zadanie na `/naklejki-na-znicze`** (kolejność 10, od 1.12): sekcja „znicz dla psa lub kota” w granicach decyzji 5 (tylko znicze solarne, LED i na baterie z płaską ścianką). Strona stoi na poz. 6,1, więc pogłębienie jest tańsze niż nowa strona.
+- **Odrzucone** (`oferta` = `poza`): ogólne naklejki z kotami i psami (tanie paczki), „naklejka pies w aucie” (25-35 cm na zewnątrz auta - ponad 19 cm i bez deklaracji trwałości zewnętrznej). Pamiątka po psie i kocie zostaje bez strony (głównie biżuteria). Gotowego zestawu z kotami pod „naklejki koty” nie polecam: konkurencją są paczki po kilkanaście złotych.
+
+**Baza fraz:** +29 wierszy (17 przy nowym wpisie, w tym 2 pytania AI; 4 przy zniczach jako warianty; 8 bez strony), „naklejki z pupilem” przeniesiona na nowy wpis. „znicz dla psa” zostaje wariantem do czasu zadania - inaczej skan liczyłby brak na stronie.
+
+**Kiedy ocenić:** wpis - pozycja po 60-90 dniach od publikacji; sekcja o zniczu dla psa - wyświetlenia na „znicz dla psa” przed sezonem zniczowym (od 2027-09).
+
 ## 2026-11-22/23 - GSC: pozostałe 8 adresów z 20.11
 
 **Co zrobione:** „Poproś o zindeksowanie” przyjęte dla 7 adresów. 22.11 wieczorem: wzory i mały nakład (oba dalej „zeskanowana, ale jeszcze nie zindeksowana”, skanowania 16.08 i 18.07). Pierwsza prośba dla wzorów po kilku minutach skończyła się „Ups, coś poszło nie tak”, a ponowiona przeszła. Po północy, 23.11: nalewki, `/etykiety-na-sloiki`, `/naklejki-dla-firm`, logo na słoiki, gdzie zamówić (ostatnie skanowania 30.10-15.11, przed zmianą z 19.11). Limit nie wystąpił.
