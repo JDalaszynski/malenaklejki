@@ -41,6 +41,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Sprawdzone:** `npm run build`, `tresci:frazy -- --sprawdz` (wszystkie frazy strony na miejscach, bez braków i kolizji), `tresci:sprawdz`, `tsc`, przeglądarka 375 i 1280 px (bez poziomego przewijania, przycisk w pierwszym ekranie), JSON-LD w HTML. Ok. 2000 słów razem z FAQ.
 
+**Zgłoszenia:** commit 282c5c6 na produkcji 28.11 (sprawdzone przez `tresci:zglos`), IndexNow 200 OK 28.11. GSC: 29.11 Claude in Chrome niepodłączony - **prośba o zindeksowanie do zrobienia ręcznie** (`https://www.malenaklejki.pl/prezent-dla-kociary`), potem data w `zgloszenia.gsc`.
+
 **Kiedy ocenić:** indeks i pierwsze wyświetlenia przed Dniem Kota (ok. 2027-02-10); pozycja na „prezent dla kociary” i warianty po 60-90 dniach (od 2027-01-27).
 
 ## 2026-11-28 - Analiza niszy: naklejki z psem i kotem (prośba Jakuba)

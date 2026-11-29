@@ -360,7 +360,9 @@
       "status": "opublikowane",
       "opublikowano": "2026-11-28",
       "zmieniono": "2026-11-28",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-11-28"
+      }
     },
     {
       "id": "naklejki-swiateczne",
