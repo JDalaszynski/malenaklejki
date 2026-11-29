@@ -23,7 +23,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Skan:** wszystkie frazy strony bez braków; pytanie AI → nagłówki, FAQ, tekst. 1877 słów (było 1506), 4 linki do kreatora. Sygnał zostaje: opis meta 161 znaków.
 
-**Zgłoszenia:** commit b1505b9 na produkcji 28.11 (Vercel „Deployment has completed”, nowe H2 i FAQ w HTML), IndexNow 200 OK 28.11. GSC: 29.11 Claude in Chrome niepodłączony (pusta lista przeglądarek) - **GSC do zrobienia od 2026-11-29** (`https://www.malenaklejki.pl/naklejki-die-cut`, P1 z nowymi sekcjami, więc prośba jest potrzebna; adresu nie zgłaszano w ostatnich 7 dniach).
+**Zgłoszenia:** commit b1505b9 na produkcji 28.11 (Vercel „Deployment has completed”, nowe H2 i FAQ w HTML), IndexNow 200 OK 28.11. GSC: „Poproś o zindeksowanie” przyjęte 29.11 (wysłane z sesji `/prezent-dla-kociary`; ostatni skan przed prośbą 2.11, czyli sprzed zmiany).
 
 **Kiedy ocenić:** pozycja i wyświetlenia na frazy strony po 60-90 dniach (od 2027-01-27); proporcja wejść do dodań do koszyka (GA4) i zamówienia ze strony wejścia od 2026-12-26 (28 dni).
 
@@ -41,7 +41,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Sprawdzone:** `npm run build`, `tresci:frazy -- --sprawdz` (wszystkie frazy strony na miejscach, bez braków i kolizji), `tresci:sprawdz`, `tsc`, przeglądarka 375 i 1280 px (bez poziomego przewijania, przycisk w pierwszym ekranie), JSON-LD w HTML. Ok. 2000 słów razem z FAQ.
 
-**Zgłoszenia:** commit 282c5c6 na produkcji 28.11 (sprawdzone przez `tresci:zglos`), IndexNow 200 OK 28.11. GSC: 29.11 Claude in Chrome niepodłączony - **prośba o zindeksowanie do zrobienia ręcznie** (`https://www.malenaklejki.pl/prezent-dla-kociary`), potem data w `zgloszenia.gsc`.
+**Zgłoszenia:** commit 282c5c6 na produkcji 28.11 (sprawdzone przez `tresci:zglos`), IndexNow 200 OK 28.11. GSC: adres był już w indeksie (skan 29.11 06:38 z mapy witryn, kanoniczny zgodny, wykryty fragment produktu), „Poproś o zindeksowanie” przyjęte 29.11.
 
 **Kiedy ocenić:** indeks i pierwsze wyświetlenia przed Dniem Kota (ok. 2027-02-10); pozycja na „prezent dla kociary” i warianty po 60-90 dniach (od 2027-01-27).
 
