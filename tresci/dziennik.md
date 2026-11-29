@@ -23,7 +23,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Skan:** wszystkie frazy strony bez braków; pytanie AI → nagłówki, FAQ, tekst. 1877 słów (było 1506), 4 linki do kreatora. Sygnał zostaje: opis meta 161 znaków.
 
-**Zgłoszenia:** commit i wdrożenie - wpis niżej po pushu.
+**Zgłoszenia:** commit b1505b9 na produkcji 28.11 (Vercel „Deployment has completed”, nowe H2 i FAQ w HTML), IndexNow 200 OK 28.11. GSC: 29.11 Claude in Chrome niepodłączony (pusta lista przeglądarek) - **GSC do zrobienia od 2026-11-29** (`https://www.malenaklejki.pl/naklejki-die-cut`, P1 z nowymi sekcjami, więc prośba jest potrzebna; adresu nie zgłaszano w ostatnich 7 dniach).
 
 **Kiedy ocenić:** pozycja i wyświetlenia na frazy strony po 60-90 dniach (od 2027-01-27); proporcja wejść do dodań do koszyka (GA4) i zamówienia ze strony wejścia od 2026-12-26 (28 dni).
 
