@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/wlepki-na-zamowienie", lastModified: "2026-11-19" },
     { path: "/naklejki-na-znicze", lastModified: "2026-10-10" },
     { path: "/naklejki-z-kodem-qr", lastModified: "2026-10-27" },
-    { path: "/prezent-dla-kociary", lastModified: "2026-11-28" },
+    { path: "/prezent-dla-kociary", lastModified: "2026-11-29" },
   ];
 
   const staticEntries = staticRoutes.map(({ path, lastModified }) => ({

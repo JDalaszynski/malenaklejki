@@ -7,6 +7,16 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-11-29 - /prezent-dla-kociary: zdjęcia i materiały social
+
+**Co się zmieniło:** `/prezent-dla-kociary` (`zmieniono`, `lastModified` w sitemapie i `dateModified` = 2026-11-29). 6 grafik od Jakuba (AI, zasada 12 od dziś to dopuszcza) w `public/landing/prezent-dla-kociary/`: realny JPEG 1024 px (mozjpeg q88, 110-250 KB zamiast 1,5-5 MB PNG), nazwy pod frazy, pasek z logo raz (`add_logo_bar.mjs`, 1024x1177), na stronie w trzech parach (`aspect-square` + `clip-path`, komponent `PhotoPair`): laptop + etui w „Jaki prezent dla kociary będzie naprawdę osobisty?”, choinka + słoik z przysmakami w „na święta i Dzień Kota”, dwa stoły z naklejkami w „jakie zdjęcie wybrać?”. Nowy akapit o naklejce na słoik: podpis dodany przed wgraniem (ChatGPT, Canva - kreator nie ma edytora tekstu) i cięcie „Prostokąt”. `openGraph`/`twitter` = zdjęcie z laptopem, `Product.image` = 3 zdjęcia zamiast favicony.
+
+**Social:** 6 pinów (`social-agent/outputs/pinterest/prezent-dla-kociary/`, z surowych zdjęć przed paskiem), `pinterest-info.md`, `tiktok-info.txt`, `facebook-info.txt` (link do landingu, nie do `/blog`) i grafiki FB-IG 4:5 oraz TikTok 9:16. Gemini API zwróciło 402 (wyczerpane przedpłacone środki), więc teksty pinów, CTA i postów napisałem ręcznie, a grafiki złożył ten sam kod generatorów.
+
+**Sprawdzone:** build, `tresci:frazy -- --sprawdz` (bez braków), `tresci:sprawdz`, eslint, przeglądarka 375 px i desktop (6/6 obrazów, bez poziomego przewijania, pasek z logo schowany).
+
+**Zgłoszenia:** IndexNow po wdrożeniu. GSC bez nowej prośby: adres zgłoszony dziś rano (limit raz na 7 dni), Google przeskanuje stronę z mapy witryn.
+
 ## 2026-11-29 - Decyzja Jakuba: zakaz zdjęć produktu z AI usunięty
 
 **Co się zmieniło:** zasada 12 w `.claude/agents/redaktor-tresci.md` - grafiki z AI, także pokazujące naklejki, są dozwolone. Zostaje to, co wynika z zasad 1 i 4: obraz pokazuje folię z subtelnym połyskiem i tylko to, co sprzedajemy (bez brokatu, hologramu, matu, folii transparentnej i naklejek na tkaninie). Z tezy `prezent-z-psem-lub-kotem` w rejestrze wypadło „Bez zdjęć produktu z AI”.

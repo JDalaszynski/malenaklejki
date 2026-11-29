@@ -20,6 +20,10 @@ import {
 
 const PAGE_PATH = "/prezent-dla-kociary";
 const PAGE_URL = `https://www.malenaklejki.pl${PAGE_PATH}`;
+const IMG_DIR = "/landing/prezent-dla-kociary";
+const OG_IMAGE = `${IMG_DIR}/naklejka-ze-zdjeciem-kota-na-laptopie.jpg`;
+const OG_IMAGE_ALT =
+  "Naklejka ze zdjęciem rudego kota wycięta po obrysie na pokrywie laptopa - prezent dla kociary.";
 
 const TITLE = "Prezent dla kociary - naklejki ze zdjęciem jej kota, 59 zł";
 const DESCRIPTION =
@@ -36,11 +40,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: PAGE_URL,
     type: "website",
+    images: [{ url: OG_IMAGE, width: 1024, height: 1177, alt: OG_IMAGE_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
@@ -252,6 +258,59 @@ const STEPS = [
   },
 ];
 
+/**
+ * Zdjęcia w parach (maks. 2 w rzędzie, `landing-agent/rules.md` §11). Pliki mają
+ * wypalony pasek z logo (1024x1177) - `clip-path` chowa dolne 12%, a kwadratowy
+ * kontener pokazuje czysty kadr.
+ */
+const PHOTOS = {
+  laptop: {
+    src: OG_IMAGE,
+    alt: OG_IMAGE_ALT,
+  },
+  etui: {
+    src: `${IMG_DIR}/naklejka-z-kotem-na-etui-telefonu.jpg`,
+    alt: "Naklejka z sylwetką czarnego kota wycięta po obrysie na etui telefonu, obok filiżanka herbaty.",
+  },
+  rudy: {
+    src: `${IMG_DIR}/naklejki-ze-zdjec-rudego-kota-prezent-dla-kociary.jpg`,
+    alt: "Naklejki ze zdjęć jednego rudego kota z różnymi minami - ziewnięcie, zdziwienie, kot w pudełku - wycięte po obrysie i rozłożone na stole.",
+  },
+  pozy: {
+    src: `${IMG_DIR}/naklejki-ze-zdjeciem-kota-rozne-pozy.jpg`,
+    alt: "Kilkadziesiąt naklejek ze zdjęciem pręgowanego kota w różnych pozach, wyciętych po sylwetce, na ciemnym drewnianym stole.",
+  },
+  swieta: {
+    src: `${IMG_DIR}/prezent-dla-kociary-na-swieta-naklejka-z-kotem.jpg`,
+    alt: "Prezent dla kociary na święta - pudełko pod choinką z naklejką ze zdjęciem rudego kota zamiast bileciku.",
+  },
+  sloik: {
+    src: `${IMG_DIR}/naklejka-na-sloik-z-przysmakami-dla-kota.jpg`,
+    alt: "Słoik z przysmakami dla kota z prostokątną naklejką ze zdjęciem rudego kota z wystawionym językiem i napisem „Smaczki dla głuptasa”.",
+  },
+};
+
+function PhotoPair({ photos }: { photos: { src: string; alt: string }[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+      {photos.map((photo) => (
+        <div
+          key={photo.src}
+          className="relative w-full aspect-square rounded-2xl shadow-sm border border-border/40 overflow-hidden flex items-start justify-center bg-black/5 dark:bg-[#003a3b]/40"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            className="w-full h-auto [clip-path:inset(0_0_12%_0)]"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const linkClass =
   "text-primary font-bold underline underline-offset-4 hover:text-primary/80 transition-colors";
 
@@ -284,7 +343,9 @@ export default function PrezentDlaKociaryPage() {
           name: "Naklejki ze zdjęciem kota - prezent dla kociary",
           description:
             "Naklejki ze zdjęć kota wycięte po obrysie na wodoodpornej folii winylowej: usuwanie tła w kreatorze, kilka kotów i ujęć na jednym arkuszu. Stała cena 59,00 zł brutto za arkusz A4, bez minimalnego nakładu, z odbiorem w paczkomacie.",
-          image: "https://www.malenaklejki.pl/images/logo/favicon.png",
+          image: [PHOTOS.laptop, PHOTOS.rudy, PHOTOS.pozy].map(
+            (photo) => `https://www.malenaklejki.pl${photo.src}`,
+          ),
           brand: { "@type": "Brand", name: "MałeNaklejki" },
           category: "Naklejki ze zdjęcia kota",
           material: "Folia winylowa",
@@ -353,7 +414,7 @@ export default function PrezentDlaKociaryPage() {
           url: PAGE_URL,
           isPartOf: { "@id": "https://www.malenaklejki.pl/#website" },
           datePublished: "2026-11-28T00:00:00+01:00",
-          dateModified: "2026-11-28T00:00:00+01:00",
+          dateModified: "2026-11-29T00:00:00+01:00",
         }}
       />
 
@@ -492,6 +553,7 @@ export default function PrezentDlaKociaryPage() {
             kilkanaście, z kilkoma kotami naraz. Kociara nakleja je na laptop,
             etui telefonu, bidon i planer, czyli tam, gdzie patrzy codziennie.
           </p>
+          <PhotoPair photos={[PHOTOS.laptop, PHOTOS.etui]} />
           <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
             Kociary mają w telefonie mnóstwo zdjęć swoich kotów, ale oglądają
             je tylko w galerii. Naklejki przenoszą te zdjęcia na rzeczy, których
@@ -642,6 +704,14 @@ export default function PrezentDlaKociaryPage() {
             paczkomatu, więc zamów z zapasem. Drugą dobrą okazją jest Dzień
             Kota, obchodzony w Polsce 17 lutego.
           </p>
+          <PhotoPair photos={[PHOTOS.swieta, PHOTOS.sloik]} />
+          <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
+            Na Dzień Kota pasuje naklejka na słoik z przysmakami: zdjęcie kota z
+            zabawnym podpisem, np. „Smaczki dla głuptasa”. Podpis dodaj do
+            zdjęcia przed wgraniem, np. w ChatGPT albo Canvie, bo kreator nie ma
+            edytora tekstu. Przy naklejce z napisem wybierz cięcie „Prostokąt”,
+            żeby napis został razem ze zdjęciem.
+          </p>
           <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">
             Robisz prezenty dla kilku osób, np. dla siostry kociary i dla mamy?
             Kilka arkuszy zamówisz razem, z jedną dostawą za 19,99 zł. Inne
@@ -669,6 +739,7 @@ export default function PrezentDlaKociaryPage() {
             telefonu, a nie zrzut ekranu. Tło usuniesz w kreatorze przyciskiem
             „Usuń tło”.
           </p>
+          <PhotoPair photos={[PHOTOS.rudy, PHOTOS.pozy]} />
           <ul className="space-y-2.5">
             {PHOTO_TIPS.map((tip) => (
               <li
