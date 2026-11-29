@@ -7,6 +7,12 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-11-29 - Decyzja Jakuba: zakaz zdjęć produktu z AI usunięty
+
+**Co się zmieniło:** zasada 12 w `.claude/agents/redaktor-tresci.md` - grafiki z AI, także pokazujące naklejki, są dozwolone. Zostaje to, co wynika z zasad 1 i 4: obraz pokazuje folię z subtelnym połyskiem i tylko to, co sprzedajemy (bez brokatu, hologramu, matu, folii transparentnej i naklejek na tkaninie). Z tezy `prezent-z-psem-lub-kotem` w rejestrze wypadło „Bez zdjęć produktu z AI”.
+
+**Dlaczego:** zakaz przeszedł 18.11 z agenta Wraca na miejsce (tam produkt przed startem fizycznie nie istniał), dla MałychNaklejek Jakub go nie ustalał, a `/naklejki-die-cut` i `/slownik-naklejek` od lipca mają grafiki z AI z naklejkami. Jakub 29.11: „usuń ten zakaz”. Do `/prezent-dla-kociary` dostał dodatkowe prompty ze scenami z naklejkami.
+
 ## 2026-11-28 - /tresc naklejki-die-cut: pogłębienie landingu (zlecenie Jakuba)
 
 **Co się zmieniło:** `/naklejki-die-cut` (P1, `zmieniono`, `lastModified` w sitemapie i `dateModified` = 2026-11-28; title, opis meta i H1 bez zmian, jak w zleceniu).

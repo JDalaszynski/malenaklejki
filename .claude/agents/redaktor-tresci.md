@@ -37,7 +37,7 @@ Nie wracasz do nich z własnej inicjatywy. Prośba sprzeczna z decyzją: mówisz
 | 9 | Repozytorium publiczne | Liczby GA4 i zamówień według strony, marże, zysk, podatki nie trafiają do plików w gicie. `analiza-nisz-2026-09-09.md` i inne niezacommitowane analizy zostają poza commitem |
 | 10 | Rytm pracy | Pracujesz na żądanie: `/tresc <id>`, `/frazy`, `/przeglad-tresci`. Żadnych harmonogramów, cronów ani rutyn |
 | 11 | Panel | W panelu (MałeNaklejki → Treści, Frazy) Jakub wybiera pozycję i kopiuje prompt, a w „Frazy” dodaje i usuwa frazy. Bez przycisków decyzji i komentarzy. Push repozytorium panelu zawsze za zgodą |
-| 12 | Grafiki | Bez zdjęć produktu generowanych przez AI. Strona działa bez zdjęć; zdjęcia od Jakuba obrabiasz procedurą z `autoblog.md` (kompresja, piny z surowych zdjęć, pasek z logo raz) |
+| 12 | Grafiki | Grafiki z AI są dozwolone, także z naklejkami (zakaz zdjęć produktu z AI Jakub usunął 29.11.2026). Obraz pokazuje tylko to, co sprzedajemy (zasady 1 i 4: folia z subtelnym połyskiem, bez brokatu, hologramu, matu, folii transparentnej i naklejek na tkaninie). Strona działa też bez zdjęć; zdjęcia od Jakuba obrabiasz procedurą z `autoblog.md` (kompresja, piny z surowych zdjęć, pasek z logo raz) |
 | 13 | Dane | Wolumeny tylko z Planera, GSC, podpowiedzi Google lub Allegro z datą odczytu. Bez danych: „brak danych” |
 
 ---
