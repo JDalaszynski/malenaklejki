@@ -459,34 +459,6 @@ export default function PrezentDlaKociaryPage() {
             winylowej - <strong>59,00 zł brutto za cały arkusz A4</strong>.
           </p>
 
-          {/* Przykład zdjęcie → naklejka: schemat w HTML/CSS, bez grafik AI */}
-          <div
-            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 max-w-md"
-            aria-label="Przykład: zdjęcie kota z galerii zamienione w naklejkę wyciętą po sylwetce"
-          >
-            <figure className="flex flex-col items-center gap-1.5">
-              <div className="w-full h-16 sm:h-24 rounded-lg bg-gradient-to-br from-[#d9c3a5] via-[#b9a98f] to-[#8a9a8c] flex items-center justify-center shadow-inner">
-                <Cat className="w-10 h-10 sm:w-14 sm:h-14 text-[#3d2f22]" strokeWidth={2.5} />
-              </div>
-              <figcaption className="text-[11px] sm:text-xs font-bold text-muted-foreground text-center leading-tight">
-                Zdjęcie jej kota
-              </figcaption>
-            </figure>
-            <ArrowRight className="w-5 h-5 text-primary" aria-hidden />
-            <figure className="flex flex-col items-center gap-1.5">
-              {/* Biały kontur wokół motywu = linia cięcia po sylwetce */}
-              <div className="w-full h-16 sm:h-24 rounded-lg bg-[#edf6f2] dark:bg-[#002c2e] flex items-center justify-center">
-                <Cat
-                  strokeWidth={2.5}
-                  className="w-10 h-10 sm:w-14 sm:h-14 text-[#3d2f22] [filter:drop-shadow(3px_0_0_#fff)_drop-shadow(-3px_0_0_#fff)_drop-shadow(0_3px_0_#fff)_drop-shadow(0_-3px_0_#fff)_drop-shadow(0_2px_3px_rgba(0,0,0,0.25))]"
-                />
-              </div>
-              <figcaption className="text-[11px] sm:text-xs font-bold text-muted-foreground text-center leading-tight">
-                Naklejka po sylwetce
-              </figcaption>
-            </figure>
-          </div>
-
           <div id="first-article-banner" className="space-y-3 pt-1">
             <Link
               href="/"
