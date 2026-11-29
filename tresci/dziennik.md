@@ -15,7 +15,7 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Sprawdzone:** build, `tresci:frazy -- --sprawdz` (bez braków), `tresci:sprawdz`, eslint, przeglądarka 375 px i desktop (6/6 obrazów, bez poziomego przewijania, pasek z logo schowany).
 
-**Zgłoszenia:** IndexNow po wdrożeniu. GSC bez nowej prośby: adres zgłoszony dziś rano (limit raz na 7 dni), Google przeskanuje stronę z mapy witryn.
+**Zgłoszenia:** commit 71a0690 na produkcji 29.11 (sprawdzone przez `tresci:zglos`, obraz OG 200), IndexNow 200 OK 29.11. GSC bez nowej prośby: adres zgłoszony dziś rano (limit raz na 7 dni), Google przeskanuje stronę z mapy witryn.
 
 ## 2026-11-29 - Decyzja Jakuba: zakaz zdjęć produktu z AI usunięty
 
