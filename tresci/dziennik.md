@@ -7,6 +7,18 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-10 - /tresc etykiety-na-prezenty: link do landingu świątecznego, zadanie P4.3.6 zamknięte
+
+**Co się zmieniło:** `/blog/naklejki-swiateczne-i-etykiety-na-prezenty` (`zmieniono` i `updated` bez zmian - 2026-11-02). W sekcji „Skąd wziąć świąteczną grafikę na naklejki” nowy akapit z linkiem do `/naklejki-swiateczne` kotwicą „naklejki świąteczne”: zestaw to arkusz A4 za 59,00 zł brutto, do zamówienia bez zmian albo do uzupełnienia w kreatorze o własne etykiety z imionami. Przy okazji trzy zdania według `facts.md`: „kreator sam usuwa tło” → przycisk „Usuń tło” (sekcje o zdjęciach i o grafice oraz FAQ „Gdzie zamówić naklejki świąteczne ze zdjęciem w Polsce?”, więc też `FAQPage`). Zadanie usunięte z rejestru.
+
+**Dlaczego tylko link:** warunek realnej aktualizacji niespełniony 10.12 - data graniczna nadal bez zgody (D3, w `facts.md` w „NIE UŻYWAJ”), folder `public/blog/naklejki-swiateczne-i-etykiety-na-prezenty/` pusty. Teza na ten przypadek: tylko link i zamknięcie zadania. GSC 90 dni 9.09-7.12.2026: hub 28 wyświetleń, 1 kliknięcie, poz. 8,3; `/naklejki-swiateczne` 497 wyświetleń, 4 kliknięcia, poz. 8,4, wszystko w ostatnich 28 dniach - popyt świąteczny trafia na landing, więc hub oddaje mu czytelnika, który chce gotowych wzorów. Bez rozpoznania WebSearch (zmiana nie dotyczy odpowiedzi na frazę główną).
+
+**Sprawdzone:** build, `tresci:frazy -- --sprawdz` (bez braków), `tresci:sprawdz`, `tsc`, HTML z buildu i z produkcji (oba linki do landingu, nowe zdania). Commit 4700a5b na produkcji 10.12 (Vercel „Deployment has completed”).
+
+**Zgłoszenia:** brak - link i drobna poprawka (sekcja 8 systemu: bez `zmieniono`, IndexNow i GSC).
+
+**Kiedy ocenić:** osobnej oceny nie ma (zmiana bez wpływu na pozycję huba). Hub i landing razem przy przeglądzie po sezonie, od 2027-01-07 (28 dni): wyświetlenia XII wobec XI i czy hub przekazuje wejścia na `/naklejki-swiateczne`.
+
 ## 2026-11-29 - /prezent-dla-kociary: zdjęcia i materiały social
 
 **Co się zmieniło:** `/prezent-dla-kociary` (`zmieniono`, `lastModified` w sitemapie i `dateModified` = 2026-11-29). 6 grafik od Jakuba (AI, zasada 12 od dziś to dopuszcza) w `public/landing/prezent-dla-kociary/`: realny JPEG 1024 px (mozjpeg q88, 110-250 KB zamiast 1,5-5 MB PNG), nazwy pod frazy, pasek z logo raz (`add_logo_bar.mjs`, 1024x1177), na stronie w trzech parach (`aspect-square` + `clip-path`, komponent `PhotoPair`): laptop + etui w „Jaki prezent dla kociary będzie naprawdę osobisty?”, choinka + słoik z przysmakami w „na święta i Dzień Kota”, dwa stoły z naklejkami w „jakie zdjęcie wybrać?”. Nowy akapit o naklejce na słoik: podpis dodany przed wgraniem (ChatGPT, Canva - kreator nie ma edytora tekstu) i cięcie „Prostokąt”. `openGraph`/`twitter` = zdjęcie z laptopem, `Product.image` = 3 zdjęcia zamiast favicony.

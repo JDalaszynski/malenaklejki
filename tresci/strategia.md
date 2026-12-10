@@ -63,7 +63,7 @@ Nowe strony do lutego: `/prezent-dla-kociary` (opublikowany 28.11 na polecenie J
 | :--- | :--- | :--- | :--- |
 | D1 | Szablon `title` wpisów (`src/app/blog/[slug]/page.tsx`) | Pole `seoTitle` we frontmatterze (opcjonalne) i dopisek „ - Blog MałeNaklejki” tylko wtedy, gdy całość mieści się w 60 znakach. H1 i `headline` zostają z `title`. Zmiana 3 linii, bez zmiany wyglądu stron | 34 tytuły wpisów mieszczą się w wyniku; zadania CTR na wpisach działają w pełni |
 | D2 | Właściciel frazy „naklejki na zamówienie” (P4.2.16, krok 2) | Strona główna: fraza w H1 albo leadzie i w opisie meta, filar zostaje poradnikiem „jak zamówić”. Filar stoi na 27,8 od 6 tygodni po kroku 1 (19.10) - warunek kroku 2 jest spełniony | Najważniejsza fraza handlowa trafia na stronę z kreatorem |
-| D3 | Data graniczna zamówień przed świętami (P4.3.0) | Bez zmian w tej rekomendacji - `blog-agent/strategia-swieta-2026.md` §12 | Bez niej hub świąteczny nie dostanie realnej aktualizacji (pozycja 9) |
+| D3 | Data graniczna zamówień przed świętami (P4.3.0) | Bez zmian w tej rekomendacji - `blog-agent/strategia-swieta-2026.md` §12 | Pozycja 9 (hub świąteczny) zamknięta 10.12.2026 bez daty: dostał tylko link do `/naklejki-swiateczne`. Na sezon 2026 za późno; decyzja wraca przed świętami 2027 |
 
 Zmiany na stronie głównej i w szablonach agent robi tylko po wyraźnym „tak” (`tresci/system.md`, sekcja 7).
 
