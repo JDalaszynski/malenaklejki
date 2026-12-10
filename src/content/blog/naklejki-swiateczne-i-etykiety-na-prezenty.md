@@ -62,7 +62,7 @@ Folia winylowa znosi wilgoć z lodówki i ręczne mycie słoika, ale nie zmywark
 
 ## Naklejki ze zdjęciem na prezent
 
-Naklejka ze zdjęciem psa, wnuków czy wspólnych wakacji to drobny prezent, który trafia prosto na laptop, bidon albo lodówkę obdarowanego. Wgrywasz zdjęcie z telefonu, a kreator sam usuwa tło i wyznacza linię cięcia po obrysie postaci - nie potrzebujesz Photoshopa ani grafika. Na jednym arkuszu zmieścisz kilka różnych zdjęć, więc jeden arkusz może być zestawem dla całej rodziny.
+Naklejka ze zdjęciem psa, wnuków czy wspólnych wakacji to drobny prezent, który trafia prosto na laptop, bidon albo lodówkę obdarowanego. Wgrywasz zdjęcie z telefonu, usuwasz tło przyciskiem „Usuń tło”, a kreator wyznacza linię cięcia po obrysie postaci - nie potrzebujesz Photoshopa ani grafika. Na jednym arkuszu zmieścisz kilka różnych zdjęć, więc jeden arkusz może być zestawem dla całej rodziny.
 
 Jak wybrać zdjęcie, żeby naklejka wyszła wyraźnie, opisaliśmy w poradniku [naklejka ze zdjęcia](/blog/naklejka-ze-zdjecia-jak-przeniesc-wspomnienia-na-naklejke), a wszystkie możliwości tego formatu na stronie [fotonaklejki](/fotonaklejki). Ten sam pomysł sprawdzi się w styczniu, na Dzień Babci i Dziadka (21-22 stycznia).
 
@@ -96,13 +96,15 @@ Nie ma rabatów ani progów ilościowych - płacisz 59,00 zł za każdy arkusz, 
 
 ## Skąd wziąć świąteczną grafikę na naklejki
 
-Nie musisz umieć rysować. Najszybciej wygenerujesz obraz w zewnętrznych narzędziach AI, takich jak ChatGPT, Gemini czy Midjourney - wystarczy opis w stylu "rudy kot w czapce Mikołaja, akwarela, białe tło". Prostszy układ z napisem złożysz w darmowej Canvie lub Wordzie. Gotowy plik wgrywasz do kreatora, a kreator usuwa tło i wyznacza linię cięcia po obrysie.
+Nie musisz umieć rysować. Najszybciej wygenerujesz obraz w zewnętrznych narzędziach AI, takich jak ChatGPT, Gemini czy Midjourney - wystarczy opis w stylu "rudy kot w czapce Mikołaja, akwarela, białe tło". Prostszy układ z napisem złożysz w darmowej Canvie lub Wordzie. Gotowy plik wgrywasz do kreatora, tło usuwasz przyciskiem „Usuń tło”, a kreator wyznacza linię cięcia po obrysie.
 
 Trzy zasady, które oszczędzą rozczarowań:
 
 1. **Rozdzielczość 300 DPI** - przy małych etykietach "Dla / Od" drobne litery szybko się rozmywają.
 2. **Wyraźny kontrast** - czerwony napis na białym tle czyta się lepiej niż ciemna zieleń na granatowym.
 3. **Bez postaci z filmów i bajek oraz logotypów znanych marek** - takie grafiki są chronione prawem autorskim lub znakiem towarowym. Postaw na własne motywy: bałwana, renifera, choinkę czy zdjęcie z domowej Wigilii.
+
+Nie chcesz przygotowywać grafiki od zera? Wybierz gotowe [naklejki świąteczne](/naklejki-swiateczne) - każdy zestaw to jeden arkusz A4 za 59,00 zł brutto. Możesz zamówić go bez zmian albo otworzyć w kreatorze, usunąć część motywów i dołożyć własne etykiety z imionami.
 
 ## Kiedy zamówić naklejki świąteczne, żeby zdążyć przed Wigilią
 
@@ -136,7 +138,7 @@ Nie. Naklejaj ją na pudełko, torebkę albo słoik. Nie deklarujemy kontaktu fo
 
 ### Gdzie zamówić naklejki świąteczne ze zdjęciem w Polsce?
 
-W MałeNaklejki.pl wgrasz zdjęcie z telefonu, kreator usunie tło i wyznaczy linię cięcia, a naklejki wyprodukujemy w Polsce w 4-5 dni robocze. Zamówisz już od jednego arkusza A4 za 59,00 zł brutto.
+W MałeNaklejki.pl wgrasz zdjęcie z telefonu, usuniesz tło przyciskiem „Usuń tło”, kreator wyznaczy linię cięcia, a naklejki wyprodukujemy w Polsce w 4-5 dni robocze. Zamówisz już od jednego arkusza A4 za 59,00 zł brutto.
 
 ### Czy dostanę fakturę VAT na naklejki do firmowych paczek świątecznych?
 

@@ -1,6 +1,6 @@
 {
   "projekt": "malenaklejki",
-  "zaktualizowano": "2026-11-28",
+  "zaktualizowano": "2026-12-10",
   "opis": "Rejestr treści MałeNaklejki: landingi i wpisy opublikowane, kolejka nowych stron i zadania poprawy opublikowanych. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -1116,18 +1116,7 @@
       "status": "opublikowane",
       "opublikowano": "2026-10-02",
       "zmieniono": "2026-11-02",
-      "zgloszenia": {},
-      "zadanie": {
-        "rodzaj": "odswiezenie",
-        "tytul": "Realna aktualizacja huba świątecznego (P4.3.6)",
-        "powod": "Zadanie P4.3.6 z blog-agent/plan.md: okno 10-20.11 minęło bez daty granicznej i zdjęć, 19.11 przesunięte na 1-5.12. GSC 90 dni 18.08-15.11.2026: 14 wyświetleń, 1 kliknięcie, poz. 8 (sezon dopiero rusza).",
-        "teza": "1-5.12: jeśli jest decyzja o dacie granicznej zamówień przed świętami (P4.3.0, facts.md), wpisz ją w sekcję „Kiedy zamówić” i FAQ „Czy zdążę…”; jeśli są zdjęcia od Jakuba, dodaj je procedurą z autoblog.md. W obu przypadkach dodaj link do landingu /naklejki-swiateczne kotwicą „naklejki świąteczne” (gotowe zestawy) w sekcji „Skąd wziąć świąteczną grafikę na naklejki”. Bez daty i zdjęć dodaj tylko ten link i zamknij zadanie: później aktualizacja nie zdąży zadziałać przed Wigilią.",
-        "priorytet": "P1",
-        "kolejnosc": 9,
-        "zrodlo": "przegląd treści 2026-11-18",
-        "od": "2026-12-01",
-        "dodano": "2026-11-18"
-      }
+      "zgloszenia": {}
     },
     {
       "id": "wzory-na-naklejki",
