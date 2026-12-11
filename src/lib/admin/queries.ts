@@ -44,6 +44,9 @@ export type AdminOrder = {
   inProductionEmailSentAt: string | null;
   /** Kiedy ostatnio poszedł do klienta mail „Wysłane”. */
   shippedEmailSentAt: string | null;
+  /** Kiedy ostatnio poszły przeprosiny za opóźnienie i ile dni roboczych obiecały. */
+  delayEmailSentAt: string | null;
+  delayEmailDays: number | null;
   internalNote: string | null;
   userId: string | null;
   customer: { firstName: string; lastName: string; email: string; phone: string };
@@ -107,6 +110,8 @@ export function toAdminOrder(id: string, data: FirebaseFirestore.DocumentData): 
     trackingUrl: data.trackingUrl ?? null,
     inProductionEmailSentAt: data.inProductionEmailSentAt ?? null,
     shippedEmailSentAt: data.shippedEmailSentAt ?? null,
+    delayEmailSentAt: data.delayEmailSentAt ?? null,
+    delayEmailDays: typeof data.delayEmailDays === "number" ? data.delayEmailDays : null,
     internalNote: data.internalNote ?? null,
     userId: data.userId ?? null,
     customer: {
@@ -197,6 +202,8 @@ const LIST_FIELDS = [
   "trackingUrl",
   "inProductionEmailSentAt",
   "shippedEmailSentAt",
+  "delayEmailSentAt",
+  "delayEmailDays",
   "internalNote",
   "userId",
   "customer",

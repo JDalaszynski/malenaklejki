@@ -6,6 +6,7 @@ import { StatusPill } from "@/components/account/StatusPill";
 import { orderFinance } from "@/lib/admin/stats";
 import type { ProductionCostSettings } from "@/lib/settings/productionCost";
 import { ACQUISITION_LABELS } from "@/lib/attribution";
+import { businessDaysPhrase } from "@/lib/orders/delayEmail";
 import {
   DELIVERY_METHOD_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -113,6 +114,16 @@ export function OrdersTable({
                       className="ml-2 text-[10px] font-black uppercase tracking-wider text-primary"
                     >
                       ADS
+                    </span>
+                  )}
+                  {order.delayEmailSentAt && (
+                    <span
+                      title={`Przeprosiny za opóźnienie wysłane ${formatDateTime(order.delayEmailSentAt)}${
+                        order.delayEmailDays ? ` · wysyłka w ciągu ${businessDaysPhrase(order.delayEmailDays)}` : ""
+                      }`}
+                      className="ml-2 text-[10px] font-black uppercase tracking-wider text-[#8a6d00] dark:text-[#FFCD08]"
+                    >
+                      OPÓŹN.
                     </span>
                   )}
                   {order.excludedFromStats && (

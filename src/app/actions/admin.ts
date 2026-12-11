@@ -12,9 +12,19 @@ import { sweepAbandonedOrders } from "@/lib/orders/sweep";
 import { sendPaidOrderNotifications } from "@/lib/orders/notifications";
 import {
   STATUS_EMAIL_LABEL,
+  renderOrderDelayEmail,
+  sendOrderDelayEmail,
   sendOrderStatusEmail,
   type StatusEmailKind,
 } from "@/lib/orders/statusEmails";
+import {
+  DELAY_EMAIL_DAYS_MAX,
+  DELAY_EMAIL_DAYS_MIN,
+  DELAY_EMAIL_LABEL,
+  DELAY_EMAIL_NOTE_MAX,
+  businessDaysPhrase,
+  isAlreadyShipped,
+} from "@/lib/orders/delayEmail";
 import {
   issueInvoiceForOrder,
   issueInvoiceForOrderSafely,
@@ -226,6 +236,97 @@ export async function sendCustomerStatusEmail(raw: unknown): Promise<Result<{ se
     orderId,
     orderNumber: order.orderNumber,
     details: order.customer?.email ?? "",
+  });
+
+  refreshAdminViews(orderId);
+  return { success: true, sentAt: sent.sentAt };
+}
+
+const delayEmailSchema = z.object({
+  orderId: z.string().min(1).max(128),
+  days: z.number().int().min(DELAY_EMAIL_DAYS_MIN).max(DELAY_EMAIL_DAYS_MAX),
+  note: z.string().trim().max(DELAY_EMAIL_NOTE_MAX).default(""),
+});
+
+/**
+ * Zamówienie, któremu wolno wysłać przeprosiny za opóźnienie — albo powód,
+ * dla którego nie. Te same warunki dla podglądu i wysyłki, żeby podgląd
+ * nie obiecywał maila, który potem i tak nie wyjdzie.
+ */
+async function loadOrderForDelayEmail(
+  raw: unknown
+): Promise<
+  | { ok: true; order: FirebaseFirestore.DocumentData; orderId: string; days: number; note: string }
+  | { ok: false; error: string }
+> {
+  const parsed = delayEmailSchema.safeParse(raw);
+  if (!parsed.success) {
+    const tooLong = parsed.error.issues.some((issue) => issue.path[0] === "note");
+    return {
+      ok: false,
+      error: tooLong ? `Dopisek może mieć najwyżej ${DELAY_EMAIL_NOTE_MAX} znaków.` : "Błędne dane.",
+    };
+  }
+  const { orderId, days, note } = parsed.data;
+
+  const snapshot = await db.collection("orders").doc(orderId).get();
+  if (!snapshot.exists) return { ok: false, error: "Zamówienie nie istnieje." };
+  const order = snapshot.data()!;
+
+  if (!order.customer?.email) return { ok: false, error: "Zamówienie nie ma adresu e-mail klienta." };
+  if (normalizePaymentStatus(order.status) !== "PAID") {
+    return { ok: false, error: "Zamówienie nie jest oznaczone jako opłacone." };
+  }
+  if (isAlreadyShipped(order.fulfillmentStatus)) {
+    return { ok: false, error: "Zamówienie jest już wysłane — przeprosiny za opóźnienie nie mają sensu." };
+  }
+  return { ok: true, order, orderId, days, note };
+}
+
+/** Podgląd maila o opóźnieniu w panelu — bez wysyłki i bez zapisu. */
+export async function previewCustomerDelayEmail(
+  raw: unknown
+): Promise<Result<{ subject: string; html: string; to: string }>> {
+  const actor = await requireAdminActor();
+  if (!actor) return DENIED;
+
+  const loaded = await loadOrderForDelayEmail(raw);
+  if (!loaded.ok) return { success: false, error: loaded.error };
+
+  const { subject, htmlContent } = renderOrderDelayEmail(loaded.order, loaded.orderId, {
+    days: loaded.days,
+    note: loaded.note,
+  });
+  return { success: true, subject, html: htmlContent, to: loaded.order.customer.email };
+}
+
+/**
+ * Przeprosiny za opóźnienie z nowym terminem wysyłki. Można je wysłać
+ * ponownie (np. z innym terminem) — panel pokazuje ostatnią wysyłkę.
+ */
+export async function sendCustomerDelayEmail(raw: unknown): Promise<Result<{ sentAt: string }>> {
+  const actor = await requireAdminActor();
+  if (!actor) return DENIED;
+
+  const loaded = await loadOrderForDelayEmail(raw);
+  if (!loaded.ok) return { success: false, error: loaded.error };
+  const { order, orderId, days, note } = loaded;
+
+  const sent = await sendOrderDelayEmail(order, orderId, { days, note });
+  if (!sent.ok) return { success: false, error: sent.error };
+
+  await recordAudit({
+    actorEmail: actor.email,
+    action: `Mail do klienta: ${DELAY_EMAIL_LABEL}`,
+    orderId,
+    orderNumber: order.orderNumber,
+    details: [
+      order.customer?.email ?? "",
+      `wysyłka w ciągu ${businessDaysPhrase(days)}`,
+      note ? `dopisek: „${note}”` : "",
+    ]
+      .filter(Boolean)
+      .join(" · "),
   });
 
   refreshAdminViews(orderId);

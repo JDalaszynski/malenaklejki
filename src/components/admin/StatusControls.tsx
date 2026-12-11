@@ -16,6 +16,8 @@ import {
   normalizePaymentStatus,
 } from "@/lib/orders/status";
 import { FormAlert } from "@/components/auth/fields";
+import { isAlreadyShipped } from "@/lib/orders/delayEmail";
+import { DelayEmailControl } from "./DelayEmailControl";
 
 const selectClass =
   "h-10 w-full rounded-xl border border-slate-300 dark:border-white/20 bg-background px-3 text-sm font-semibold focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20";
@@ -41,6 +43,8 @@ export function StatusControls({
   customerEmail,
   inProductionEmailSentAt,
   shippedEmailSentAt,
+  delayEmailSentAt,
+  delayEmailDays,
 }: {
   orderId: string;
   status: string;
@@ -50,6 +54,8 @@ export function StatusControls({
   customerEmail: string;
   inProductionEmailSentAt: string | null;
   shippedEmailSentAt: string | null;
+  delayEmailSentAt: string | null;
+  delayEmailDays: number | null;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -146,6 +152,14 @@ export function StatusControls({
     if (dirty) return "Najpierw zapisz zmiany w statusach.";
     return null;
   };
+
+  const delayBlocker = ((): string | null => {
+    if (!customerEmail) return "Zamówienie nie ma adresu e-mail.";
+    if (!isPaid) return "Zamówienie nie jest opłacone.";
+    if (isAlreadyShipped(fulfillmentStatus)) return "Zamówienie jest już wysłane.";
+    if (dirty) return "Najpierw zapisz zmiany w statusach.";
+    return null;
+  })();
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -326,6 +340,14 @@ export function StatusControls({
               </li>
             );
           })}
+          <DelayEmailControl
+            orderId={orderId}
+            blocker={delayBlocker}
+            sentAt={delayEmailSentAt}
+            sentDays={delayEmailDays}
+            disabled={sendingKind !== null}
+            onSent={(text) => setMessage({ tone: "success", text })}
+          />
         </ul>
       </div>
     </div>

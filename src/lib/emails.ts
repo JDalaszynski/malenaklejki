@@ -1,4 +1,5 @@
 import { escapeHtml } from "./utils/sanitize";
+import { businessDaysPhrase } from "./orders/delayEmail";
 
 // `sharp` ships a native binary per platform. A static top-level `import sharp
 // from "sharp"` fails the instant this module is evaluated if that binary is
@@ -263,6 +264,10 @@ function buildOrderStatusEmailHtml(opts: {
   orderUrl?: string;
   /** Przycisk konta jako obrys — gdy w mailu jest już ważniejszy przycisk (śledzenie). */
   orderUrlSecondary?: boolean;
+  /** Blok tuż pod wstępem, np. zdanie dopisane przez sprzedawcę. */
+  afterIntro?: string;
+  /** Dolna linijka stopki zamiast „automatycznej informacji”, np. w przeprosinach. */
+  footerNote?: string;
 }): string {
   const { data } = opts;
   const safeFirstName = escapeHtml(data.firstName || data.customer?.firstName || "");
@@ -304,6 +309,7 @@ function buildOrderStatusEmailHtml(opts: {
       <p style="font-size:14px;color:#64748b;line-height:1.7;margin-bottom:24px;">
         ${opts.intro}
       </p>
+      ${opts.afterIntro ?? ""}
 
       <!-- Order number badge -->
       <div style="background:linear-gradient(135deg,#f4faf7 0%,#e8f5f0 100%);border:1.5px solid #02af7a;border-radius:16px;padding:20px 24px;margin-bottom:28px;text-align:center;">
@@ -366,7 +372,7 @@ function buildOrderStatusEmailHtml(opts: {
         © ${new Date().getFullYear()} MałeNaklejki · <a href="https://www.malenaklejki.pl" style="color:#02af7a;text-decoration:none;">malenaklejki.pl</a>
       </p>
       <p style="font-size:11px;color:#cbd5e1;margin:0;">
-        To jest automatyczna informacja o statusie zamówienia. Nie odpowiadaj na ten email.
+        ${opts.footerNote ?? "To jest automatyczna informacja o statusie zamówienia. Nie odpowiadaj na ten email."}
       </p>
     </div>
   </div>
@@ -443,6 +449,55 @@ export function buildOrderShippedEmailHtml(
     highlight,
     orderUrl: shipment.orderUrl,
     orderUrlSecondary: Boolean(trackingUrl),
+  });
+}
+
+/**
+ * Przeprosiny za opóźnienie z nowym terminem wysyłki. Wysyła je sprzedawca
+ * z karty zamówienia, gdy realizacja się przeciąga — termin w dniach
+ * roboczych i opcjonalne zdanie od siebie (np. powód) wpisuje w panelu.
+ */
+export function buildOrderDelayEmailHtml(
+  data: Parameters<typeof buildOrderStatusEmailHtml>[0]["data"],
+  orderNumber: string,
+  delay: { days: number; note?: string | null; orderUrl?: string }
+): string {
+  const within = businessDaysPhrase(delay.days);
+  const note = delay.note?.trim();
+  const noteHtml = note
+    ? `
+      <p style="font-size:14px;color:#334155;line-height:1.7;margin:-8px 0 24px;padding:14px 18px;background:#f8fafc;border-left:3px solid #02af7a;border-radius:0 12px 12px 0;">
+        ${escapeHtml(note).replace(/\r?\n/g, "<br/>")}
+      </p>`
+    : "";
+
+  const highlight = `
+      <!-- Nowy termin -->
+      <div style="background:#fffbeb;border-radius:16px;border:1.5px solid #fcd34d;padding:22px 20px;margin-bottom:28px;text-align:center;">
+        <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#92400e;margin:0 0 6px;">
+          Planowana wysyłka
+        </p>
+        <p style="font-size:20px;font-weight:900;color:#0f172a;margin:0;">
+          w ciągu ${within}
+        </p>
+        <p style="font-size:13px;color:#78350f;line-height:1.6;margin:12px 0 0;">
+          Naklejki są potrzebne na konkretny dzień? Napisz na
+          <a href="mailto:kontakt@malenaklejki.pl" style="color:#02af7a;font-weight:700;text-decoration:none;">kontakt@malenaklejki.pl</a>,
+          a sprawdzimy, czy da się przyspieszyć wysyłkę.
+        </p>
+      </div>`;
+
+  return buildOrderStatusEmailHtml({
+    data,
+    orderNumber,
+    heading: "Przepraszamy za opóźnienie",
+    subheading: `Twoje zamówienie wyślemy w ciągu ${within}.`,
+    intro: `Twoje zamówienie przygotowujemy dłużej, niż zakładaliśmy, i bardzo za to przepraszamy. Nie zapomnieliśmy o nim: wyślemy je w ciągu <strong style="color:#0f172a;">${within}</strong>, a gdy paczka wyruszy, dostaniesz od nas maila z numerem przesyłki. Dziękujemy za cierpliwość!`,
+    afterIntro: noteHtml,
+    stage: "production",
+    highlight,
+    orderUrl: delay.orderUrl,
+    footerNote: "Wiadomość od MałeNaklejki w sprawie Twojego zamówienia.",
   });
 }
 

@@ -211,6 +211,8 @@ export function OrderDetailView({
             customerEmail={order.customer.email}
             inProductionEmailSentAt={order.inProductionEmailSentAt}
             shippedEmailSentAt={order.shippedEmailSentAt}
+            delayEmailSentAt={order.delayEmailSentAt}
+            delayEmailDays={order.delayEmailDays}
           />
         </Card>
       </div>
