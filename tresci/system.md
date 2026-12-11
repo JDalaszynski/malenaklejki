@@ -51,6 +51,8 @@ Repozytorium jest publiczne, więc liczby ruchu i sprzedaży według strony zost
 | `zgloszenia` | `indexnow` (wpisuje `npm run tresci:zglos`) i `gsc` (data prośby o zindeksowanie) |
 | `zadanie` | Zaplanowana poprawa opublikowanej strony: `rodzaj` (`ctr`, `poglebienie`, `frazy`, `konwersja`, `linki`, `odswiezenie`), `tytul`, `powod` (liczby z datą; GA4 i zamówienia według strony tylko opisowo, bo rejestr jest w publicznym repozytorium), `teza` (co zmienić), `priorytet`, `kolejnosc`, `zrodlo`, `od`, `dodano`. Jedno zadanie na stronę; po wykonaniu pole znika, a wpis zostaje w dzienniku |
 
+**Strategie segmentów** (`strategie` na początku rejestru, od 11.12.2026): `id`, `nazwa`, `dodano`, `plik` (dokument strategii w `tresci/`), `cel`, `wniosek`, listy `dane`, `droga`, `zasady`, `pominiete`, `mierniki`, `pozycje` (id z rejestru) i `decyzje` (`id`, `tytul`, `rekomendacja`). Panel pokazuje je jako kartę nad kolejką; `panel:tresci` sprawdza, czy pozycje istnieją. Po zmianie dokumentu strategii popraw też ten blok.
+
 **Kolejka** w panelu to nowe strony (`w_kolejce`, `wstrzymane`) i zadania poprawy w jednej kolejności (`kolejnosc` i `zadanie.kolejnosc` nie mogą się powtarzać).
 
 ## 3. Gdzie są linki do treści
@@ -157,7 +159,7 @@ Ruch, który nie dochodzi do kreatora, jest kosztem. Każdą stronę oceniasz tr
 
 ## 10. Panel
 
-Zakładka MałeNaklejki → **„Treści”**: liczby, następna pozycja z przyciskiem „Kopiuj prompt”, kolejka (nowe strony i zadania poprawy w jednej kolejności, przy każdej brief i prompt `/tresc <id>`), opublikowane treści z datami, zgłoszeniami, liczbami z GSC, GA4 i zamówień oraz sygnałami. Dane: `npm run panel:tresci -- --project malenaklejki` (klucz `tresci:malenaklejki`, bez wdrażania panelu).
+Zakładka MałeNaklejki → **„Treści”**: liczby, następna pozycja z przyciskiem „Kopiuj prompt”, karty strategii segmentów (decyzje do podjęcia, pozycje z miejscem w kolejce), kolejka (nowe strony i zadania poprawy w jednej kolejności, przy każdej brief i prompt `/tresc <id>`), opublikowane treści z datami, zgłoszeniami, liczbami z GSC, GA4 i zamówień oraz sygnałami. Dane: `npm run panel:tresci -- --project malenaklejki` (klucz `tresci:malenaklejki`, bez wdrażania panelu).
 
 Zakładka MałeNaklejki → **„Frazy”**: liczby (frazy, pytania AI, braki, kolizje, frazy, na które Google pokazuje inną stronę), prompt `/frazy`, formularz „Dodaj frazę”, zmiany czekające na agenta, decyzje agenta, baza według stron z rolą, wyświetleniami i pozycją z GSC i miejscami użycia, zapytania z GSC bez miejsca w bazie. Jedyny zapis z panelu: zmiany Jakuba pod `frazy-zmiany:malenaklejki`. Bazę publikuje `npm run panel:frazy -- --project malenaklejki` (`-- --zmiany` wypisuje czekające zmiany, `-- --check` tylko sprawdza).
 
