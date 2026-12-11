@@ -7,6 +7,23 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-11 - D4 i D5 przyjęte: formularz zapytania o etykietę na butelkę
+
+**Decyzja Jakuba:** D4 i D5 tak, jak w rekomendacji. Biały obrys, ułożenie na arkuszu i prosty napis na zdjęciu albo grafice klienta bez dopłaty do arkusza 59 zł, odpowiedź w ciągu 1 dnia roboczego, projekt od zera dalej przez `/zamow-projekt`.
+
+**Zbudowane (kod sklepu):**
+- `src/components/contact/LabelInquiryForm.tsx` - formularz z kotwicą `#zapytanie`; strona podaje swój adres w `page`. Pola: okazja, butelka i pojemność, ile różnych etykiet, tekst, zdjęcie albo grafika, uwagi, e-mail, imię (opcjonalnie). Przy „Nie mam - potrzebuję projektu” podpowiedź z linkiem do `/zamow-projekt`.
+- `src/lib/contact/labelInquiry.ts` - wspólny schemat dla formularza i serwera.
+- `sendLabelInquiry` w `src/app/actions/contact.ts` - zapis w `formMessages` (rodzaj `label`, adres strony na końcu treści), potem mail przez Brevo z kopią na Gmail, limit 5 zapytań na godzinę z jednego IP.
+- `/admin/formularz`: rodzaj „Etykieta na butelkę” w filtrze i na liście, kafelek „Zapytania” liczy projekty i etykiety.
+- Formularz nie stoi jeszcze na żadnej stronie - wchodzi z hubem (pozycja 12) i z `/etykieta-na-whisky` (pozycja 18).
+
+**Sprawdzone:** akcja na zaślepkach bazy i Brevo (25 sprawdzeń: zapis, mail, odrzucanie złych danych i obcych adresów stron, ucieczka HTML, błąd Brevo, limit), formularz na tymczasowej stronie przy 1280 i 375 px (komunikaty walidacji, wybór opcji, podpowiedź o projekcie, bez wysłania).
+
+**Zaktualizowane:** `tresci/strategia.md` §4, `tresci/strategia-etykiety-na-alkohol.md` (§3, §5, §6, §7), `blog-agent/facts.md` (biały obrys: co wolno obiecać), rejestr (strategia w panelu: zostaje tylko D6; tezy pozycji 12 i 18).
+
+**Kiedy ocenić:** po 10 pierwszych zapytaniach - czas przygotowania pliku i powrót do D4.
+
 ## 2026-12-11 - Strategia segmentu: etykiety na butelki alkoholu (zlecenie Jakuba)
 
 **Zlecenie:** pokryć treściami etykiety na butelki alkoholowe (etykiety na butelki, etykieta na whisky, naklejka na butelkę alkoholu na prezent), a klientów prowadzić do zapytania - kreator nie daje białego obrysu według linii cięcia „Kontur”, takie etykiety Jakub przygotowuje do druku sam. Pełna strategia: `tresci/strategia-etykiety-na-alkohol.md`, w strategii ogólnej kierunek K7 i decyzje D4-D6, w agencie decyzja 14, w `facts.md` fakt o białym obrysie i pytania D6.

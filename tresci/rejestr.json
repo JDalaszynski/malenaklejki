@@ -27,7 +27,7 @@
         "Konkurencja: na „etykiety na butelki” drukarnie etykiet w rolkach; na okazje Allegro i sklepy, które same personalizują wzór (pojedyncza etykieta na whisky 15-30 zł). Wygrywamy kilkoma różnymi etykietami na arkuszu, własnym zdjęciem i białym obrysem - nie ceną pojedynczej etykiety"
       ],
       "droga": [
-        "Zapytanie - główny przycisk segmentu („Zapytaj o etykietę”): biały obrys po konturze, imię, wiek, data, pytanie do świadka, zdjęcie. Formularz #zapytanie na stronie → przygotowujesz plik → klient zamawia arkusz",
+        "Zapytanie - główny przycisk segmentu („Zapytaj o etykietę”): biały obrys po konturze, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie do świadka) na zdjęciu albo grafice klienta - bez dopłaty do arkusza 59 zł, odpowiedź w ciągu 1 dnia roboczego (D4, przyjęte 11.12). Formularz #zapytanie gotowy od 11.12 (D5) → przygotowujesz plik → klient zamawia arkusz. Projekt od zera zostaje na /zamow-projekt",
         "Kreator - druga droga: gotowy plik etykiety prostokątnej albo owalnej (np. z Canvy), 59 zł za arkusz A4",
         "Zapytania lądują w /admin/formularz (kopia na Gmail); powiadomienia na kontakt@ bywają odbijane, więc panel jest źródłem prawdy"
       ],
@@ -41,16 +41,6 @@
       ],
       "decyzje": [
         {
-          "id": "D4",
-          "tytul": "Warunki zapytania o etykietę",
-          "rekomendacja": "Biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta bez dopłaty do arkusza 59 zł; projekt od zera dalej przez /zamow-projekt. Odpowiedź w ciągu 1 dnia roboczego. Po 10 pierwszych zapytaniach policzyć czas pracy i wrócić do decyzji. Bez dopłaty, bo z nią pojedyncza etykieta byłaby wyraźnie droższa niż na Allegro."
-        },
-        {
-          "id": "D5",
-          "tytul": "Formularz zapytania na stronach segmentu",
-          "rekomendacja": "Nowy formularz (zmiana kodu sklepu): e-mail, okazja, butelka i pojemność, tekst na etykiecie, czy jest grafika albo zdjęcie, uwagi. Zapis w formMessages jako rodzaj „etykieta” z adresem strony, widoczny w /admin/formularz. Bez niego zostaje /zamow-projekt, który obiecuje projekt od 100 zł - to inna oferta."
-        },
-        {
           "id": "D6",
           "tytul": "Fakty do potwierdzenia przed hubem",
           "rekomendacja": "(a) Etykieta trzyma się na walcowej części butelki, a na szyjce i barku nie - jak przy zniczach? (b) Butelka z zamrażarki, kubełek z lodem, skroplona woda - wytrzyma? (c) Czy maksymalny wymiar naklejki to 19 cm - etykieta na butelkę 0,7 l bywa szeroka."
@@ -61,7 +51,7 @@
         "Bez marek alkoholi i etykiet „w stylu” marek (Jack Daniel's, Ballantine's, Chivas) - cudze znaki towarowe",
         "Bez bimbru, butelek kaucyjnych i darmowych etykiet do druku",
         "Bez folii przezroczystej (nie oferujemy): na ciemnym szkle etykieta ma pełne tło albo biały obrys",
-        "Zamrażarka, kubełek z lodem, czas odpowiedzi i cena przygotowania pliku - dopiero po D4 i D6"
+        "Zamrażarka, kubełek z lodem, szyjka butelki i wymiar powyżej 19 cm - dopiero po D6. Obiecać wolno: plik bez dopłaty i odpowiedź w 1 dzień roboczy (D4)"
       ],
       "pominiete": [
         "Osobne strony na wino i wódkę - sekcje w hubie; wracają, gdy hub dostanie te frazy z pozycji 10-20",
@@ -70,7 +60,7 @@
         "Na później: biały obrys w kreatorze zdjąłby ręczną pracę z każdego zapytania - gdy zapytań będzie więcej, niż chcesz obsługiwać ręcznie"
       ],
       "mierniki": [
-        "Zapytania o etykiety i ile kończy się zamówieniem - /admin/formularz, co miesiąc od hubu",
+        "Zapytania o etykiety i ile kończy się zamówieniem - /admin/formularz (filtr „Etykieta na butelkę”), co miesiąc od hubu; po 10 zapytaniach czas pracy i powrót do D4",
         "Pozycja hubu na „etykiety na butelki” i „naklejki na butelki” - pierwszy odczyt marzec-kwiecień 2027",
         "Zamówienia z wejściem na stronach segmentu - przy każdym /przeglad-tresci",
         "Którą stronę Google wybiera na „…na alkohol personalizowane” (hub czy wpis weselny) - 60-90 dni po hubie"
@@ -1875,7 +1865,7 @@
         "tekst": "Zapytaj o etykietę na butelkę"
       },
       "roznica": "Strona sprzedaje etykiety na wszystkie butelki alkoholu w dwóch drogach (zapytanie o etykietę z białym obrysem i kreator); wpis weselny mówi o butelkach na stoły, wpis o nalewkach o domowych butelkach, a /etykieta-na-whisky o prezencie dla jednej osoby.",
-      "teza": "Hub segmentu (tresci/strategia-etykiety-na-alkohol.md, zasady w §5). Start po decyzjach D4-D6 Jakuba (tresci/strategia.md §4); bez formularza z D5 nie publikuj - zapytaj Jakuba. Pierwszy ekran: odpowiedź i dwie drogi - „Zapytaj o etykietę” (biały obrys po konturze, imię, wiek, data, zdjęcie; Jakub przygotowuje plik do druku) i „Wgraj etykietę do kreatora” (gotowy plik prostokątny albo owalny, 59 zł za arkusz A4). H2: wino, wódka, whisky (link do /etykieta-na-whisky po jej publikacji), nalewki (link do wpisu), piwo domowe, wesele (link do wpisu), kilka różnych etykiet na jednym arkuszu, biała folia na ciemnym szkle (folii transparentnej nie ma), jak zmierzyć butelkę (bez liczb spoza facts.md), formularz #zapytanie. Czego nie ma w wynikach Google: od 1 arkusza zamiast rolki z drukarni i różne etykiety na jednym A4. FAQ: woda i lodówka tak, zmywarka nie, zamrażarka tylko po D6. Bez marek alkoholi, bimbru, butelek kaucyjnych, etykiet do druku i zachęt do picia. Linki przychodzące: wpis weselny, wpis o nalewkach, /etykiety-na-sloiki, hub świąteczny.",
+      "teza": "Hub segmentu (tresci/strategia-etykiety-na-alkohol.md, zasady w §5). Start po decyzji D6 Jakuba (tresci/strategia.md §4); D4 i D5 przyjęte 11.12. Formularz: <LabelInquiryForm page=\"/etykiety-na-butelki\" /> (src/components/contact/LabelInquiryForm.tsx, sam ma kotwicę #zapytanie). Przy formularzu: plik bez dopłaty, odpowiedź w 1 dzień roboczy, projekt od zera przez /zamow-projekt. Pierwszy ekran: odpowiedź i dwie drogi - „Zapytaj o etykietę” (biały obrys po konturze, imię, wiek, data, zdjęcie; Jakub przygotowuje plik do druku) i „Wgraj etykietę do kreatora” (gotowy plik prostokątny albo owalny, 59 zł za arkusz A4). H2: wino, wódka, whisky (link do /etykieta-na-whisky po jej publikacji), nalewki (link do wpisu), piwo domowe, wesele (link do wpisu), kilka różnych etykiet na jednym arkuszu, biała folia na ciemnym szkle (folii transparentnej nie ma), jak zmierzyć butelkę (bez liczb spoza facts.md), formularz #zapytanie. Czego nie ma w wynikach Google: od 1 arkusza zamiast rolki z drukarni i różne etykiety na jednym A4. FAQ: woda i lodówka tak, zmywarka nie, zamrażarka tylko po D6. Bez marek alkoholi, bimbru, butelek kaucyjnych, etykiet do druku i zachęt do picia. Linki przychodzące: wpis weselny, wpis o nalewkach, /etykiety-na-sloiki, hub świąteczny.",
       "priorytet": "P1",
       "status": "w_kolejce",
       "kolejnosc": 12,
@@ -1959,7 +1949,7 @@
         "tekst": "Zapytaj o etykietę na whisky"
       },
       "roznica": "Prezent dla jednej osoby na butelce whisky; hub /etykiety-na-butelki sprzedaje etykiety na wszystkie butelki, wpis o świadku mówi o prośbie do świadka i chrzestnych, a wpis weselny o butelkach na stoły.",
-      "teza": "Według tresci/strategia-etykiety-na-alkohol.md (zasady §5). Główne CTA to formularz #zapytanie (D5), kreator jako druga droga dla gotowego pliku. Pierwszy ekran: etykieta z imieniem, wiekiem i zdjęciem, plik przygotowujemy do druku, arkusz A4 za 59 zł - obok mieści się druga etykieta (zapas, butelka dla gości, wino dla partnerki). H2 z frazami: urodziny 18-70 (napisy), dla taty i dziadka (Dzień Dziadka 22.01, Dzień Ojca 23.06), emerytura, podziękowanie dla świadka (link do wpisu o świadku), ze zdjęciem (jakie zdjęcie się nadaje). Uczciwie: pojedyncza gotowa etykieta bywa tańsza na marketplace - u nas płacisz za własne zdjęcie, biały obrys i kilka etykiet na arkuszu (bez cen konkurencji w tekście). Bez marek whisky i etykiet „w stylu” marek, bez zachęt do picia. Linki przychodzące: hub, wpis o świadku, /fotonaklejki.",
+      "teza": "Według tresci/strategia-etykiety-na-alkohol.md (zasady §5). Główne CTA to formularz <LabelInquiryForm page=\"/etykieta-na-whisky\" title=\"Zapytaj o etykietę na whisky\" /> z kotwicą #zapytanie (D5), kreator jako druga droga dla gotowego pliku. Pierwszy ekran: etykieta z imieniem, wiekiem i zdjęciem, plik przygotowujemy do druku, arkusz A4 za 59 zł - obok mieści się druga etykieta (zapas, butelka dla gości, wino dla partnerki). H2 z frazami: urodziny 18-70 (napisy), dla taty i dziadka (Dzień Dziadka 22.01, Dzień Ojca 23.06), emerytura, podziękowanie dla świadka (link do wpisu o świadku), ze zdjęciem (jakie zdjęcie się nadaje). Uczciwie: pojedyncza gotowa etykieta bywa tańsza na marketplace - u nas płacisz za własne zdjęcie, biały obrys i kilka etykiet na arkuszu (bez cen konkurencji w tekście). Bez marek whisky i etykiet „w stylu” marek, bez zachęt do picia. Linki przychodzące: hub, wpis o świadku, /fotonaklejki.",
       "priorytet": "P1",
       "status": "w_kolejce",
       "kolejnosc": 18,

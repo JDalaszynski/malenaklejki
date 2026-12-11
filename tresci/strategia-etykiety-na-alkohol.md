@@ -41,7 +41,7 @@ Kreator nie daje białego obrysu wzdłuż linii cięcia „Kontur” (Jakub, 11.
 | Chce etykiety z białym obrysem po konturze, nie ma pliku albo chce dopisać imię, wiek, datę, pytanie | Formularz na stronie (`#zapytanie`) → Jakub przygotowuje plik do druku → klient zamawia arkusz | „Zapytaj o etykietę” |
 | Ma gotowy plik etykiety prostokątnej albo owalnej (np. z Canvy) | Kreator, 59 zł za arkusz A4 | „Wgraj etykietę do kreatora” |
 
-Przy przyciskach rozbrajamy obawy: kilka różnych etykiet na jednym arkuszu, bez minimalnego nakładu, folia winylowa odporna na wodę, nie do zmywarki, produkcja 4-5 dni roboczych. Zamrażarka, kubełek z lodem i czas odpowiedzi na zapytanie - dopiero po D4 i D6.
+Przy przyciskach rozbrajamy obawy: kilka różnych etykiet na jednym arkuszu, bez minimalnego nakładu, folia winylowa odporna na wodę, nie do zmywarki, produkcja 4-5 dni roboczych. Przy formularzu wolno obiecać przygotowanie pliku bez dopłaty i odpowiedź w ciągu 1 dnia roboczego (D4). Zamrażarka i kubełek z lodem - dopiero po D6.
 
 Zapytania trafiają do `/admin/formularz` (kopia na Gmail). Powiadomienia na `kontakt@` bywają odbijane (Brevo, hostkarma), więc panel jest źródłem prawdy.
 
@@ -78,7 +78,7 @@ Obowiązują w każdej treści o etykietach na alkohol, razem z `blog-agent/fact
 3. **Bez bimbru**: wytwarzanie spirytusu bez zezwolenia jest nielegalne. Frazy `poza`.
 4. **Bez etykiet na butelki kaucyjne** (inna intencja) **i bez darmowych etykiet do druku** (decyzja odmowna Fazy 4).
 5. **Bez folii przezroczystej** (nie oferujemy). Etykieta jest na białej folii winylowej, więc na ciemnym szkle widać jej tło - projekt ma pełne tło albo biały obrys.
-6. **Bez obietnic spoza `facts.md`**: zamrażarka, kubełek z lodem, skroplona woda, czas odpowiedzi na zapytanie, cena przygotowania pliku - dopiero po D4 i D6.
+6. **Bez obietnic spoza `facts.md`**: zamrażarka, kubełek z lodem, skroplona woda, szyjka butelki i wymiar powyżej 19 cm - dopiero po D6. Warunki zapytania są w D4 (przyjęte 11.12.2026).
 7. **Grafiki**: butelki bez etykiet marek, grafiki z AI dozwolone (zasada 12 agenta), etykieta z subtelnym połyskiem, bez folii transparentnej.
 
 ## 6. Decyzje Jakuba
@@ -87,8 +87,8 @@ Te same punkty są w `tresci/strategia.md` §4.
 
 | # | Decyzja | Rekomendacja | Co blokuje |
 | :--- | :--- | :--- | :--- |
-| D4 | Warunki zapytania o etykietę | Biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta - **bez dopłaty** do arkusza 59 zł. Projekt od zera dalej przez `/zamow-projekt`. Odpowiedź w ciągu 1 dnia roboczego. Po 10 pierwszych zapytaniach policzyć czas pracy i wrócić do decyzji | Hub i whisky: co strona obiecuje przy formularzu. Dlaczego bez dopłaty: zapytanie zastępuje brakującą funkcję kreatora, a z dopłatą pojedyncza etykieta byłaby wyraźnie droższa niż na Allegro |
-| D5 | Formularz zapytania na stronach segmentu (nowy komponent i nowy rodzaj wiadomości w `src/app/actions/contact.ts`) | Pola: e-mail, okazja, butelka i pojemność, tekst na etykiecie, czy jest grafika albo zdjęcie, uwagi. Zapis w `formMessages` z rodzajem „etykieta” i adresem strony, widoczny w `/admin/formularz`. Kotwica `#zapytanie` na hubie i na `/etykieta-na-whisky` | Główne CTA segmentu. Bez formularza zostaje link do `/zamow-projekt`, który obiecuje projekt od 100 zł - to inna oferta |
+| D4 | Warunki zapytania o etykietę | **Przyjęte 11.12.2026.** Biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta - **bez dopłaty** do arkusza 59 zł. Projekt od zera dalej przez `/zamow-projekt`. Odpowiedź w ciągu 1 dnia roboczego. Po 10 pierwszych zapytaniach policzyć czas pracy i wrócić do decyzji | Hub i whisky: co strona obiecuje przy formularzu. Dlaczego bez dopłaty: zapytanie zastępuje brakującą funkcję kreatora, a z dopłatą pojedyncza etykieta byłaby wyraźnie droższa niż na Allegro |
+| D5 | Formularz zapytania na stronach segmentu (nowy komponent i nowy rodzaj wiadomości w `src/app/actions/contact.ts`) | **Przyjęte i zbudowane 11.12.2026.** Strona osadza `<LabelInquiryForm page="/etykiety-na-butelki" />` (`src/components/contact/LabelInquiryForm.tsx`), formularz sam ma kotwicę `#zapytanie`. W panelu rodzaj „Etykieta na butelkę”, adres strony na końcu treści („Strona: …”). Pola: e-mail, okazja, butelka i pojemność, tekst na etykiecie, czy jest grafika albo zdjęcie, uwagi. Zapis w `formMessages` z rodzajem „etykieta” i adresem strony, widoczny w `/admin/formularz`. Kotwica `#zapytanie` na hubie i na `/etykieta-na-whisky` | Główne CTA segmentu. Bez formularza zostaje link do `/zamow-projekt`, który obiecuje projekt od 100 zł - to inna oferta |
 | D6 | Fakty do potwierdzenia przed hubem | (a) Etykieta trzyma się na walcowej części butelki, a na szyjce i barku nie - jak przy zniczach? (b) Butelka z zamrażarki, kubełek z lodem, skroplona woda - wytrzyma? (c) Maksymalny wymiar naklejki 19 cm - etykieta na butelkę 0,7 l bywa szeroka | FAQ i sekcja „jak zmierzyć butelkę” |
 
 **Na później, nie dziś:** biały obrys w kreatorze zdjąłby ręczną pracę z każdego zapytania. Wracamy do tego, gdy zapytań będzie więcej, niż Jakub chce obsługiwać ręcznie.
@@ -97,7 +97,7 @@ Te same punkty są w `tresci/strategia.md` §4.
 
 | Miernik | Źródło | Kiedy |
 | :--- | :--- | :--- |
-| Zapytania o etykiety i ile z nich kończy się zamówieniem | `/admin/formularz` (rodzaj „etykieta” po D5), Jakub przy przeglądzie | co miesiąc od publikacji hubu |
+| Zapytania o etykiety i ile z nich kończy się zamówieniem | `/admin/formularz` (filtr „Etykieta na butelkę”, adres strony w treści; po 10 zapytaniach czas pracy - D4), Jakub przy przeglądzie | co miesiąc od publikacji hubu |
 | Pozycja i wyświetlenia hubu na „etykiety na butelki” i „naklejki na butelki” | Search Console | pierwszy odczyt po 60-90 dniach (marzec-kwiecień 2027) |
 | Zamówienia z wejściem na stronach segmentu | `landingPage` zamówienia, poza gitem | przy każdym `/przeglad-tresci` |
 | Która strona dostaje „…na alkohol personalizowane” | `tresci/frazy.json`, `gscInne` | 60-90 dni po hubie |
