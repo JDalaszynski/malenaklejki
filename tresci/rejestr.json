@@ -1,6 +1,6 @@
 {
   "projekt": "malenaklejki",
-  "zaktualizowano": "2026-12-10",
+  "zaktualizowano": "2026-12-11",
   "opis": "Rejestr treści MałeNaklejki: landingi i wpisy opublikowane, kolejka nowych stron i zadania poprawy opublikowanych. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -9,6 +9,74 @@
     "okazje": "Okazje, prezenty i pamiątki",
     "dom": "Dom, rodzina i szkoła"
   },
+  "strategie": [
+    {
+      "id": "etykiety-na-alkohol",
+      "nazwa": "Etykiety na butelki alkoholu",
+      "dodano": "2026-12-11",
+      "plik": "tresci/strategia-etykiety-na-alkohol.md",
+      "cel": "Pokryć frazy o etykietach na butelki alkoholu i prowadzić klientów przede wszystkim do zapytania: kreator nie daje białego obrysu według linii cięcia „Kontur” ani napisu, więc takie etykiety przygotowujesz do druku sam.",
+      "wniosek": "Popyt jest i rozkłada się na okazje: „etykiety na butelki” i „naklejki na butelki” po 1-10 tys. wyszukiwań miesięcznie, a pod nimi dziesiątki fraz 10-100 z okazją (urodziny, świadek, chrzestny, wesele, emerytura, zdjęcie). Dziś łapiemy tylko ogon na dwóch wpisach, a frazy o butelkach stoją na pozycjach 24-41 bez kliknięć. Plan: hub z zapytaniem jako głównym przyciskiem, wpis o prośbie do świadka, landing o whisky na prezent i dwa zadania na istniejących wpisach - 3 nowe strony w styczniu i lutym 2027.",
+      "dane": [
+        "Planer 11.12.2026 (PL, gru 2025 - lis 2026): etykiety na butelki 1-10 tys., naklejki na butelki 1-10 tys.",
+        "Po 100-1 tys.: etykiety na alkohol, etykiety na alkohol personalizowane, druk etykiet na butelki, etykiety samoprzylepne na butelki, etykieta na wino, etykieta na wódkę, etykiety na piwo",
+        "Whisky po 10-100: etykieta na whisky, personalizowana etykieta na whisky, naklejka na whisky, whisky z własną etykietą",
+        "Świadek: czy zostaniesz moim świadkiem 1-10 tys., prośba o bycie świadkiem 100-1 tys., czy zostaniesz moim świadkiem whisky 10-100; czy zostaniesz moim chrzestnym 1-10 tys.",
+        "Urodziny: etykieta na 18, 30, 40, 50 urodziny po 10-100; podpowiedzi Google pod „etykieta na whisky/alkohol” to głównie wiek, świadek, emerytura, zdjęcie",
+        "GSC 90 dni do 7.12: wpis weselny 593 wyświetlenia, poz. 7,7 i rośnie; frazy o butelkach na wpisie o nalewkach z poz. 24-41, 0 kliknięć; whisky - zero zapytań",
+        "Konkurencja: na „etykiety na butelki” drukarnie etykiet w rolkach; na okazje Allegro i sklepy, które same personalizują wzór (pojedyncza etykieta na whisky 15-30 zł). Wygrywamy kilkoma różnymi etykietami na arkuszu, własnym zdjęciem i białym obrysem - nie ceną pojedynczej etykiety"
+      ],
+      "droga": [
+        "Zapytanie - główny przycisk segmentu („Zapytaj o etykietę”): biały obrys po konturze, imię, wiek, data, pytanie do świadka, zdjęcie. Formularz #zapytanie na stronie → przygotowujesz plik → klient zamawia arkusz",
+        "Kreator - druga droga: gotowy plik etykiety prostokątnej albo owalnej (np. z Canvy), 59 zł za arkusz A4",
+        "Zapytania lądują w /admin/formularz (kopia na Gmail); powiadomienia na kontakt@ bywają odbijane, więc panel jest źródłem prawdy"
+      ],
+      "pozycje": [
+        "etykiety-na-butelki",
+        "naklejki-na-alkohol",
+        "naklejki-na-nalewki",
+        "etykieta-dla-swiadka",
+        "etykieta-na-whisky",
+        "etykieta-na-alkohol-urodziny"
+      ],
+      "decyzje": [
+        {
+          "id": "D4",
+          "tytul": "Warunki zapytania o etykietę",
+          "rekomendacja": "Biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta bez dopłaty do arkusza 59 zł; projekt od zera dalej przez /zamow-projekt. Odpowiedź w ciągu 1 dnia roboczego. Po 10 pierwszych zapytaniach policzyć czas pracy i wrócić do decyzji. Bez dopłaty, bo z nią pojedyncza etykieta byłaby wyraźnie droższa niż na Allegro."
+        },
+        {
+          "id": "D5",
+          "tytul": "Formularz zapytania na stronach segmentu",
+          "rekomendacja": "Nowy formularz (zmiana kodu sklepu): e-mail, okazja, butelka i pojemność, tekst na etykiecie, czy jest grafika albo zdjęcie, uwagi. Zapis w formMessages jako rodzaj „etykieta” z adresem strony, widoczny w /admin/formularz. Bez niego zostaje /zamow-projekt, który obiecuje projekt od 100 zł - to inna oferta."
+        },
+        {
+          "id": "D6",
+          "tytul": "Fakty do potwierdzenia przed hubem",
+          "rekomendacja": "(a) Etykieta trzyma się na walcowej części butelki, a na szyjce i barku nie - jak przy zniczach? (b) Butelka z zamrażarki, kubełek z lodem, skroplona woda - wytrzyma? (c) Czy maksymalny wymiar naklejki to 19 cm - etykieta na butelkę 0,7 l bywa szeroka."
+        }
+      ],
+      "zasady": [
+        "Piszemy o etykiecie i prezencie, nie o alkoholu: bez zachęt do picia, bez osób pijących na zdjęciach, bez treści dla niepełnoletnich",
+        "Bez marek alkoholi i etykiet „w stylu” marek (Jack Daniel's, Ballantine's, Chivas) - cudze znaki towarowe",
+        "Bez bimbru, butelek kaucyjnych i darmowych etykiet do druku",
+        "Bez folii przezroczystej (nie oferujemy): na ciemnym szkle etykieta ma pełne tło albo biały obrys",
+        "Zamrażarka, kubełek z lodem, czas odpowiedzi i cena przygotowania pliku - dopiero po D4 i D6"
+      ],
+      "pominiete": [
+        "Osobne strony na wino i wódkę - sekcje w hubie; wracają, gdy hub dostanie te frazy z pozycji 10-20",
+        "„Prezent na 40 / 50 urodziny dla mężczyzny” (1-10 tys.) - intencja listy pomysłów, nasz produkt to jeden pomysł",
+        "Druga strona weselna - wpis istnieje i rośnie, wzmacniamy go zadaniem",
+        "Na później: biały obrys w kreatorze zdjąłby ręczną pracę z każdego zapytania - gdy zapytań będzie więcej, niż chcesz obsługiwać ręcznie"
+      ],
+      "mierniki": [
+        "Zapytania o etykiety i ile kończy się zamówieniem - /admin/formularz, co miesiąc od hubu",
+        "Pozycja hubu na „etykiety na butelki” i „naklejki na butelki” - pierwszy odczyt marzec-kwiecień 2027",
+        "Zamówienia z wejściem na stronach segmentu - przy każdym /przeglad-tresci",
+        "Którą stronę Google wybiera na „…na alkohol personalizowane” (hub czy wpis weselny) - 60-90 dni po hubie"
+      ]
+    }
+  ],
   "tresci": [
     {
       "id": "naklejki-foliowe",
@@ -747,7 +815,6 @@
       "fraza": "naklejki na nalewki domowe",
       "frazy": [
         "etykiety na nalewki domowe",
-        "etykiety na butelki własny projekt",
         "naklejki na nalewki"
       ],
       "pytania_ai": [],
@@ -770,6 +837,17 @@
       "zgloszenia": {
         "indexnow": "2026-11-19",
         "gsc": "2026-11-23"
+      },
+      "zadanie": {
+        "rodzaj": "frazy",
+        "tytul": "Frazy o butelkach do /etykiety-na-butelki, filar i link do hubu",
+        "powod": "GSC 9.09-7.12.2026: wpis zbiera zapytania o etykiety na butelki z dalekich pozycji i bez kliknięć - etykiety na butelki własny projekt (11 wyświetleń, poz. 41,5), etykiety na butelki na zamówienie (4, poz. 24), druk etykiet na butelki (1, poz. 37). To intencja transakcyjna hubu; wpis ma sens przy nalewkach (698 wyświetleń, poz. 10).",
+        "teza": "Po publikacji /etykiety-na-butelki: filar → /etykiety-na-butelki (dziś /etykiety-na-sloiki), link kotwicą „etykiety na butelki” w pierwszym akapicie. „naklejki na butelki” i „etykiety na butelki własny projekt” należą od 11.12.2026 do hubu - nie stoją w title ani w H2 wpisu; wpis zostaje przy nalewkach (nazwa, rocznik, skład, prezent). Krótka sekcja o etykiecie z białym obrysem - przygotujemy po zapytaniu (link do #zapytanie w hubie). Zasady segmentu: tresci/strategia-etykiety-na-alkohol.md §5.",
+        "priorytet": "P2",
+        "kolejnosc": 16,
+        "zrodlo": "strategia segmentu etykiet na alkohol, 2026-12-11",
+        "od": "2027-01-14",
+        "dodano": "2026-12-11"
       }
     },
     {
@@ -838,7 +916,18 @@
       "status": "opublikowane",
       "opublikowano": "2026-07-05",
       "zmieniono": "2026-08-31",
-      "zgloszenia": {}
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "linki",
+        "tytul": "Filar i link do /etykiety-na-butelki, sekcja o zapytaniu",
+        "powod": "GSC 9.09-7.12.2026: 593 wyświetlenia, 6 kliknięć, poz. 7,7; ostatnie 28 dni 423 wyświetlenia wobec 157 - wpis rośnie, a CTR to 1%. Filar /fotonaklejki nie odpowiada na pytanie o etykiety na butelki, a od stycznia segment ma hub z formularzem zapytania (strategia segmentu z 11.12.2026).",
+        "teza": "Po publikacji /etykiety-na-butelki: filar w rejestrze → /etykiety-na-butelki, link kotwicą „etykiety na butelki” w pierwszym albo drugim akapicie. Nowe H2 o etykietach z białym obrysem i z imionami gości - plik przygotujemy po zapytaniu (link do #zapytanie w hubie, warunki z D4). Uczciwe „kiedy się nie opłaca”: kilkadziesiąt identycznych etykiet weselnych taniej kupisz jako gotowy zestaw - u nas płacisz za własne zdjęcie i różne etykiety na arkuszu (bez cen konkurencji). Sprawdź, czy wpis nie obiecuje folii przezroczystej. Link do wpisu o świadku po jego publikacji. Zasady segmentu: tresci/strategia-etykiety-na-alkohol.md §5.",
+        "priorytet": "P1",
+        "kolejnosc": 13,
+        "zrodlo": "strategia segmentu etykiet na alkohol, 2026-12-11",
+        "od": "2027-01-14",
+        "dodano": "2026-12-11"
+      }
     },
     {
       "id": "naklejki-z-napisem",
@@ -1751,6 +1840,172 @@
       "status": "wstrzymane",
       "kolejnosc": 15,
       "warunek": "Nowe strony wstrzymane do kontroli mierników Fazy 4 (30.11.2026), a harmonogram sezonu nie przewiduje nowych stron 29.11-24.12. Wraca, gdy etykiety na słoiki wyjdą z pozycji 20+.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "etykiety-na-butelki",
+      "typ": "landing",
+      "sciezka": "/etykiety-na-butelki",
+      "plik": "src/app/etykiety-na-butelki/page.tsx",
+      "tytul": "Etykiety na butelki z własnym nadrukiem - wino, wódka, whisky, nalewki",
+      "nazwa": "Etykiety na butelki",
+      "zajawka": "Etykiety na butelki alkoholu z Twoim zdjęciem, imieniem albo grafiką. Etykietę z białym obrysem przygotujemy po zapytaniu, gotowy plik wgrasz do kreatora: 59 zł za arkusz A4.",
+      "fraza": "etykiety na butelki",
+      "frazy": [
+        "naklejki na butelki",
+        "etykiety na alkohol",
+        "etykiety na butelki własny projekt",
+        "etykiety na butelki personalizowane",
+        "druk etykiet na butelki",
+        "etykiety samoprzylepne na butelki"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić kilka etykiet na butelki wina albo nalewki z własnym wzorem, bez minimalnego nakładu?",
+        "Jak zamówić etykietę na butelkę z białym obrysem wyciętą po konturze?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Chce zamówić kilka etykiet na butelki alkoholu (własne wino, nalewka, prezent, impreza) z własną grafiką albo zdjęciem, bez rolki tysiąca sztuk z drukarni.",
+      "segment": "wszyscy",
+      "odbiorca": "Osoba z kilkoma butelkami do oznaczenia - domowe wino lub nalewka, prezent, urodziny - która ma zdjęcie, grafikę albo pomysł, ale nie potrzebuje nakładu drukarni etykiet.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "etykiety na butelki",
+      "cta": {
+        "href": "/etykiety-na-butelki#zapytanie",
+        "tekst": "Zapytaj o etykietę na butelkę"
+      },
+      "roznica": "Strona sprzedaje etykiety na wszystkie butelki alkoholu w dwóch drogach (zapytanie o etykietę z białym obrysem i kreator); wpis weselny mówi o butelkach na stoły, wpis o nalewkach o domowych butelkach, a /etykieta-na-whisky o prezencie dla jednej osoby.",
+      "teza": "Hub segmentu (tresci/strategia-etykiety-na-alkohol.md, zasady w §5). Start po decyzjach D4-D6 Jakuba (tresci/strategia.md §4); bez formularza z D5 nie publikuj - zapytaj Jakuba. Pierwszy ekran: odpowiedź i dwie drogi - „Zapytaj o etykietę” (biały obrys po konturze, imię, wiek, data, zdjęcie; Jakub przygotowuje plik do druku) i „Wgraj etykietę do kreatora” (gotowy plik prostokątny albo owalny, 59 zł za arkusz A4). H2: wino, wódka, whisky (link do /etykieta-na-whisky po jej publikacji), nalewki (link do wpisu), piwo domowe, wesele (link do wpisu), kilka różnych etykiet na jednym arkuszu, biała folia na ciemnym szkle (folii transparentnej nie ma), jak zmierzyć butelkę (bez liczb spoza facts.md), formularz #zapytanie. Czego nie ma w wynikach Google: od 1 arkusza zamiast rolki z drukarni i różne etykiety na jednym A4. FAQ: woda i lodówka tak, zmywarka nie, zamrażarka tylko po D6. Bez marek alkoholi, bimbru, butelek kaucyjnych, etykiet do druku i zachęt do picia. Linki przychodzące: wpis weselny, wpis o nalewkach, /etykiety-na-sloiki, hub świąteczny.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 12,
+      "okno": {
+        "od": "2027-01-07",
+        "do": "2027-01-31"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "etykieta-dla-swiadka",
+      "typ": "wpis",
+      "sciezka": "/blog/czy-zostaniesz-moim-swiadkiem-etykieta-na-butelke",
+      "plik": "src/content/blog/czy-zostaniesz-moim-swiadkiem-etykieta-na-butelke.md",
+      "tytul": "Czy zostaniesz moim świadkiem? Etykieta na whisky lub wino z pytaniem",
+      "nazwa": "Etykieta dla świadka",
+      "zajawka": "Prośba o bycie świadkiem na butelce: etykieta z pytaniem, imionami i zdjęciem - whisky dla świadka, wino dla świadkowej, obie na jednym arkuszu A4. Gotowe napisy i jak zamówić.",
+      "fraza": "czy zostaniesz moim świadkiem whisky",
+      "frazy": [
+        "etykieta na alkohol czy zostaniesz moim świadkiem",
+        "prośba o bycie świadkiem",
+        "etykieta na whisky dla świadka",
+        "czy zostaniesz moim chrzestnym",
+        "etykieta na wino czy zostaniesz moją świadkową"
+      ],
+      "pytania_ai": [
+        "Jak w oryginalny sposób zapytać przyjaciela, czy zostanie moim świadkiem na ślubie?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Para młoda szuka sposobu, żeby zapytać przyjaciół o bycie świadkami - butelką z własną etykietą zamiast zwykłej kartki.",
+      "segment": "okazje",
+      "odbiorca": "Narzeczeni kilka miesięcy przed ślubem, którzy chcą wręczyć świadkowi whisky, a świadkowej wino z pytaniem i swoim zdjęciem; czasem rodzice pytający przyszłych chrzestnych.",
+      "etap": "MOFU",
+      "filar": "/etykiety-na-butelki",
+      "kotwica": "etykieta z pytaniem do świadka",
+      "cta": {
+        "href": "/etykiety-na-butelki#zapytanie",
+        "tekst": "Zapytaj o etykietę dla świadka"
+      },
+      "roznica": "Prośba o bycie świadkiem albo chrzestnym na butelce; /etykieta-na-whisky sprzedaje whisky na urodziny i dla taty, a wpis weselny mówi o butelkach na stoły weselne.",
+      "teza": "Według tresci/strategia-etykiety-na-alkohol.md (zasady §5). Okno luty - połowa marca, bo o świadków pyta się kilka miesięcy przed ślubem [ZAŁOŻENIE - przed pisaniem sprawdź trend miesięczny w Planerze]. Pierwszy akapit: etykieta z pytaniem „Czy zostaniesz moim świadkiem?”, imionami i datą ślubu na whisky albo wino; dwie etykiety (świadek i świadkowa) na jednym arkuszu A4 za 59 zł, plik przygotowujemy po zapytaniu (warunki z D4). H2: co napisać (5-8 gotowych tekstów, też „moją świadkową”), whisky czy wino, zdjęcie pary na etykiecie, chrzestni („Czy zostaniesz moim chrzestnym?” - ta sama formuła), podziękowanie dla świadka po ślubie (wariant „prezent dla świadka”), jak zamówić (formularz w hubie). Na szerokie „czy zostaniesz moim świadkiem” odpowiadamy jednym pomysłem zrobionym porządnie, bez udawania listy 30 pomysłów. Linki przychodzące: hub (filar), wpis weselny, /etykieta-na-whisky po jej publikacji.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 17,
+      "okno": {
+        "od": "2027-02-01",
+        "do": "2027-03-15"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "etykieta-na-whisky",
+      "typ": "landing",
+      "sciezka": "/etykieta-na-whisky",
+      "plik": "src/app/etykieta-na-whisky/page.tsx",
+      "tytul": "Etykieta na whisky z imieniem lub zdjęciem - prezent od 1 sztuki",
+      "nazwa": "Etykieta na whisky",
+      "zajawka": "Personalizowana etykieta na whisky na urodziny, dla taty albo świadka: imię, wiek, zdjęcie, biały obrys. Wyślij zapytanie, przygotujemy plik, a obok zmieści się druga etykieta.",
+      "fraza": "etykieta na whisky",
+      "frazy": [
+        "personalizowana etykieta na whisky",
+        "naklejka na whisky",
+        "whisky z własną etykietą",
+        "etykieta na whisky urodziny",
+        "personalizowana butelka whisky",
+        "etykieta na whisky ze zdjęciem"
+      ],
+      "pytania_ai": [
+        "Jak zrobić personalizowaną etykietę na whisky na prezent urodzinowy?",
+        "Gdzie zamówić etykietę na whisky ze zdjęciem i imieniem w jednym egzemplarzu?"
+      ],
+      "intencja": "transakcyjna",
+      "potrzeba": "Chce dać butelkę whisky z własną etykietą - imię, wiek, zdjęcie albo dedykacja - na urodziny, dla taty, dziadka, świadka albo na emeryturę.",
+      "segment": "okazje",
+      "odbiorca": "Osoba, która kupuje whisky na prezent dla konkretnego mężczyzny i chce, żeby butelka wyglądała na zrobioną tylko dla niego, a nie ma pliku ani programu graficznego.",
+      "etap": "BOFU",
+      "filar": null,
+      "kotwica": "etykieta na whisky",
+      "cta": {
+        "href": "/etykieta-na-whisky#zapytanie",
+        "tekst": "Zapytaj o etykietę na whisky"
+      },
+      "roznica": "Prezent dla jednej osoby na butelce whisky; hub /etykiety-na-butelki sprzedaje etykiety na wszystkie butelki, wpis o świadku mówi o prośbie do świadka i chrzestnych, a wpis weselny o butelkach na stoły.",
+      "teza": "Według tresci/strategia-etykiety-na-alkohol.md (zasady §5). Główne CTA to formularz #zapytanie (D5), kreator jako druga droga dla gotowego pliku. Pierwszy ekran: etykieta z imieniem, wiekiem i zdjęciem, plik przygotowujemy do druku, arkusz A4 za 59 zł - obok mieści się druga etykieta (zapas, butelka dla gości, wino dla partnerki). H2 z frazami: urodziny 18-70 (napisy), dla taty i dziadka (Dzień Dziadka 22.01, Dzień Ojca 23.06), emerytura, podziękowanie dla świadka (link do wpisu o świadku), ze zdjęciem (jakie zdjęcie się nadaje). Uczciwie: pojedyncza gotowa etykieta bywa tańsza na marketplace - u nas płacisz za własne zdjęcie, biały obrys i kilka etykiet na arkuszu (bez cen konkurencji w tekście). Bez marek whisky i etykiet „w stylu” marek, bez zachęt do picia. Linki przychodzące: hub, wpis o świadku, /fotonaklejki.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 18,
+      "okno": {
+        "od": "2027-02-15",
+        "do": "2027-03-31"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "etykieta-na-alkohol-urodziny",
+      "typ": "wpis",
+      "sciezka": "/blog/etykieta-na-alkohol-na-urodziny",
+      "plik": "src/content/blog/etykieta-na-alkohol-na-urodziny.md",
+      "tytul": "Etykieta na alkohol na urodziny - napisy na 18, 30, 40, 50 i 60 lat",
+      "nazwa": "Etykieta na urodziny",
+      "zajawka": "Co napisać na etykiecie na alkohol na 18, 30, 40, 50 i 60 urodziny: gotowe teksty, zdjęcie jubilata i kilka etykiet na jednym arkuszu A4 - dla jubilata i na butelki dla gości.",
+      "fraza": "etykieta na alkohol urodziny",
+      "frazy": [
+        "etykieta na 18 urodziny",
+        "etykieta na 40 urodziny",
+        "etykieta na 50 urodziny",
+        "etykieta na 30 urodziny",
+        "naklejki na alkohol 18",
+        "etykiety na butelki 18 urodziny"
+      ],
+      "pytania_ai": [
+        "Co napisać na etykiecie na butelkę na 40 urodziny?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Organizuje urodziny albo kupuje prezent i chce etykiet z wiekiem, imieniem i zdjęciem jubilata na butelki.",
+      "segment": "okazje",
+      "odbiorca": "Osoba przygotowująca 18-stkę, 40-stkę albo 50-tkę (swoją, dziecka, partnera, rodzica), która chce oznaczyć kilka butelek dla gości i jedną na prezent.",
+      "etap": "MOFU",
+      "filar": "/etykiety-na-butelki",
+      "kotwica": "etykieta na alkohol na urodziny",
+      "cta": {
+        "href": "/etykiety-na-butelki#zapytanie",
+        "tekst": "Zapytaj o etykiety urodzinowe"
+      },
+      "roznica": "Etykiety na urodzinowe butelki dla gości i jubilata, z napisami według wieku; /etykieta-na-whisky sprzedaje jeden prezent na whisky, a wpis weselny mówi o weselu.",
+      "teza": "Według tresci/strategia-etykiety-na-alkohol.md. Do czasu spełnienia warunku frazy urodzinowe obsługuje sekcja H2 na /etykieta-na-whisky. Gotowe napisy według wieku (18, 30, 40, 50, 60, 70), zdjęcie jubilata, kilka etykiet na arkuszu A4 (butelki dla gości i jedna na prezent). 18. urodziny: etykieta dla osoby pełnoletniej, bez treści dla nastolatków i bez zachęt do picia.",
+      "priorytet": "P2",
+      "status": "wstrzymane",
+      "kolejnosc": 19,
+      "warunek": "Hub /etykiety-na-butelki ma co najmniej 60 dni, a GSC pokazuje na stronach segmentu zapytania urodzinowe (18, 30, 40, 50) - inaczej wystarczy sekcja na /etykieta-na-whisky.",
       "zgloszenia": {}
     }
   ]

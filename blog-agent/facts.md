@@ -4,7 +4,7 @@
 >
 > Modele LLM cytują liczby. Sprzeczne liczby na jednej domenie osłabiają nas jako źródło i realnie ryzykują reklamacją.
 
-**Ostatnia aktualizacja:** 2026-10-27 (naklejki z kodem QR: co robi, a czego nie robi kreator)
+**Ostatnia aktualizacja:** 2026-12-11 (biały obrys po konturze tylko na zapytanie; pytania o etykiety na butelki)
 
 ---
 
@@ -23,6 +23,7 @@
 | Zmywarka | **NIE** | wprost: nie nadaje się do zmywarki, mycie ręczne | landing-agent 2026-07-24 |
 | Klej | **mocny klej, 0 śladów przy odklejaniu** | "nie zostawia śladów"; **NIE** "repozycjonowalny" / "wielokrotnego użytku" | rules/plan Faza 3 |
 | Rozdzielczość pliku | **300 DPI** (zalecane) | "300 DPI"; przy małych naklejkach więcej | używane na wszystkich landingach |
+| Biały obrys po konturze | Kreator **NIE** daje białego obrysu wzdłuż linii cięcia „Kontur”. Etykiety z białym obrysem (np. na butelki) przygotowujemy do druku **po zapytaniu klienta** | "napisz do nas - przygotujemy etykietę z białym obrysem do druku", "gotową etykietę prostokątną albo owalną wgrasz sam do kreatora"; **NIE:** "ustawisz biały obrys w kreatorze", dopłata i czas odpowiedzi na zapytanie (do decyzji D4 w `tresci/strategia.md`) | właściciel 2026-12-11, `tresci/strategia-etykiety-na-alkohol.md` |
 | Formaty plików | **JPG, PNG, WEBP, PDF** - PDF bez hasła, do 50 MB; każda strona PDF to osobna naklejka (naraz do 10 stron); puste marginesy strony kreator przycina, a naklejka trafia na arkusz w wymiarach z projektu (większy projekt zmniejsza do pola zadruku) | "wgraj JPG, PNG lub PDF - np. eksport z Canvy albo Worda"; **NIE:** SVG, AI, EPS, CDR, PSD - kreator ich nie przyjmuje, pisz o eksporcie do PNG lub PDF | kod: `src/lib/utils/pdf.ts`, `src/components/creator/PdfImportModal.tsx` - 2026-09-16 |
 | Maks. wymiar naklejki | **19 cm** | ⚠️ patrz sekcja "do potwierdzenia" niżej | funkcjonuje w treściach (15x), formalnie niezatwierdzony |
 | Cięcie | die-cut po obrysie, kiss-cut, koło, prostokąt | kreator sam wyznacza linię cięcia | - |
@@ -50,6 +51,7 @@
 * **Dane konkurencji** (minimalne nakłady, ceny, czasy StickerApp / Sticker Mule / Redbubble) - pisz jakościowo, nigdy liczbowo.
 * **Gwarancja skanowalności kodu QR po wydruku** - dawaj zalecenia i każ przetestować.
 * **Liczba sztuk na arkuszu A4 jako twarda gwarancja** - zawsze "orientacyjnie ok. X szt.", bo zależy od kształtu i odstępów.
+* **Etykiety na butelki: zamrażarka, kubełek z lodem, skroplona woda; naklejanie na szyjkę i bark butelki; etykieta szersza niż 19 cm** - do potwierdzenia przez właściciela (D6 w `tresci/strategia.md`, zadane 2026-12-11). Do tego czasu tylko „odporna na wodę” i „nie do zmywarki”.
 
 ---
 

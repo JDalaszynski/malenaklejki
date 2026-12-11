@@ -7,6 +7,24 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-11 - Strategia segmentu: etykiety na butelki alkoholu (zlecenie Jakuba)
+
+**Zlecenie:** pokryć treściami etykiety na butelki alkoholowe (etykiety na butelki, etykieta na whisky, naklejka na butelkę alkoholu na prezent), a klientów prowadzić do zapytania - kreator nie daje białego obrysu według linii cięcia „Kontur”, takie etykiety Jakub przygotowuje do druku sam. Pełna strategia: `tresci/strategia-etykiety-na-alkohol.md`, w strategii ogólnej kierunek K7 i decyzje D4-D6, w agencie decyzja 14, w `facts.md` fakt o białym obrysie i pytania D6.
+
+**Dane (odczyt 11.12.2026):** Planer (konto MałeNaklejki, PL, gru 2025 - lis 2026, 87 fraz w dwóch wyszukiwaniach): etykiety na butelki i naklejki na butelki po 1-10 tys.; etykiety na alkohol, druk i samoprzylepne etykiety na butelki, etykieta na wino i na wódkę po 100-1 tys.; whisky po 10-100; czy zostaniesz moim świadkiem i moim chrzestnym po 1-10 tys., prośba o bycie świadkiem 100-1 tys.; etykiety urodzinowe po 10-100. Podpowiedzi Google (50 fraz): pod etykietami na whisky, alkohol, wino i wódkę dominują wiek (18-70), świadek, chrzestny, emerytura, zdjęcie. GSC 9.09-7.12: wpis weselny 593 wyświetlenia, poz. 7,7, rośnie; frazy o butelkach na wpisie o nalewkach z poz. 24-41, 0 kliknięć; whisky - zero. Pierwsza strona Google: na „etykiety na butelki” drukarnie etykiet w rolkach, na okazje Allegro i sklepy, które same personalizują wzór. Allegro: pojedyncza etykieta na whisky 15-30 zł, zestawy weselne 10-65 szt. za 5-50 zł.
+
+**Decyzje:**
+- Kolejka: 12 hub `/etykiety-na-butelki` (od 7.01.2027, po D4-D6), 13 zadanie `linki` na wpisie weselnym (od 14.01), 16 zadanie `frazy` na wpisie o nalewkach (od 14.01), 17 wpis `/blog/czy-zostaniesz-moim-swiadkiem-etykieta-na-butelke` (1.02-15.03), 18 `/etykieta-na-whisky` (15.02-31.03), 19 wpis o etykietach urodzinowych - wstrzymany do sygnału z GSC.
+- Główne CTA segmentu to zapytanie (`#zapytanie`), kreator jest drugą drogą (decyzja 14 w agencie).
+- Bez osobnych stron na wino i wódkę (sekcje w hubie), bez strony pod „prezent na 40/50 urodziny dla mężczyzny” (lista pomysłów), bez drugiej strony weselnej.
+- Zasady segmentu: bez marek alkoholi, bimbru, butelek kaucyjnych, etykiet do druku, zachęt do picia i folii przezroczystej.
+
+**Baza fraz:** 73 nowe wiersze (strony 12, 17, 18, 19, warianty wpisu weselnego i o nalewkach, 5 fraz `poza`, 6 bez strony). Przeniesione do hubu: „naklejki na butelki” i „etykiety na butelki własny projekt” (z wpisu o nalewkach - intencja transakcyjna, poz. 41,5 bez kliknięć; wpis o nalewkach traci tę wspierającą w rejestrze), „personalizowane naklejki na butelki” (bez strony). Do `/etykieta-na-whisky`: „personalizowane naklejki na whisky”. Wolumen z Planera dopisany do „naklejki na wódkę weselną” i „naklejki na nalewki” (po 100-1 tys.).
+
+**Panel:** rejestr ma nowe pole `strategie` (karta „Strategia segmentu” w MałeNaklejki → Treści).
+
+**Kiedy ocenić:** trend miesięczny „czy zostaniesz moim świadkiem” w Planerze przed pisaniem wpisu 17; hub - pozycja po 60-90 dniach od publikacji (marzec-kwiecień 2027) i zapytania w `/admin/formularz` co miesiąc.
+
 ## 2026-12-10 - /tresc etykiety-na-prezenty: link do landingu świątecznego, zadanie P4.3.6 zamknięte
 
 **Co się zmieniło:** `/blog/naklejki-swiateczne-i-etykiety-na-prezenty` (`zmieniono` i `updated` bez zmian - 2026-11-02). W sekcji „Skąd wziąć świąteczną grafikę na naklejki” nowy akapit z linkiem do `/naklejki-swiateczne` kotwicą „naklejki świąteczne”: zestaw to arkusz A4 za 59,00 zł brutto, do zamówienia bez zmian albo do uzupełnienia w kreatorze o własne etykiety z imionami. Przy okazji trzy zdania według `facts.md`: „kreator sam usuwa tło” → przycisk „Usuń tło” (sekcje o zdjęciach i o grafice oraz FAQ „Gdzie zamówić naklejki świąteczne ze zdjęciem w Polsce?”, więc też `FAQPage`). Zadanie usunięte z rejestru.

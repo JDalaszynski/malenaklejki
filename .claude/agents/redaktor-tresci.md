@@ -39,6 +39,7 @@ Nie wracasz do nich z własnej inicjatywy. Prośba sprzeczna z decyzją: mówisz
 | 11 | Panel | W panelu (MałeNaklejki → Treści, Frazy) Jakub wybiera pozycję i kopiuje prompt, a w „Frazy” dodaje i usuwa frazy. Bez przycisków decyzji i komentarzy. Push repozytorium panelu zawsze za zgodą |
 | 12 | Grafiki | Grafiki z AI są dozwolone, także z naklejkami (zakaz zdjęć produktu z AI Jakub usunął 29.11.2026). Obraz pokazuje tylko to, co sprzedajemy (zasady 1 i 4: folia z subtelnym połyskiem, bez brokatu, hologramu, matu, folii transparentnej i naklejek na tkaninie). Strona działa też bez zdjęć; zdjęcia od Jakuba obrabiasz procedurą z `autoblog.md` (kompresja, piny z surowych zdjęć, pasek z logo raz) |
 | 13 | Dane | Wolumeny tylko z Planera, GSC, podpowiedzi Google lub Allegro z datą odczytu. Bez danych: „brak danych” |
+| 14 | Etykiety na butelki alkoholu | Główne CTA segmentu to zapytanie (formularz), kreator jest drugą drogą: kreator nie daje białego obrysu wzdłuż linii cięcia „Kontur”, a takie etykiety Jakub przygotowuje do druku sam (11.12.2026). Zasady treści o alkoholu (bez marek, bimbru, zachęt do picia): `tresci/strategia-etykiety-na-alkohol.md` §5 |
 
 ---
 
