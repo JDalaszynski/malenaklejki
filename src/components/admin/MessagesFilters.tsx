@@ -65,6 +65,7 @@ export function MessagesFilters() {
           <option value="">Formularz: wszystkie</option>
           <option value="contact">Kontakt</option>
           <option value="design">Projekt naklejki</option>
+          <option value="label">Etykieta na butelkę</option>
         </select>
 
         <select

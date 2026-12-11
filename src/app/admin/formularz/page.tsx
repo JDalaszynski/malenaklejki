@@ -38,12 +38,13 @@ export default async function AdminMessagesPage({
   const newCount = all.filter((item) => item.status === "new").length;
   const failedCount = all.filter((item) => item.mailStatus === "failed").length;
   const designCount = all.filter((item) => item.kind === "design").length;
+  const labelCount = all.filter((item) => item.kind === "label").length;
 
   return (
     <AdminLayout
       adminEmail={admin.email ?? ""}
       title="Formularz"
-      subtitle="Wiadomości z formularza kontaktowego i z zapytań o projekt naklejki — zapisywane niezależnie od poczty."
+      subtitle="Wiadomości z formularza kontaktowego, zapytań o projekt naklejki i o etykietę na butelkę — zapisywane niezależnie od poczty."
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatTile
@@ -54,9 +55,9 @@ export default async function AdminMessagesPage({
         />
         <StatTile label="Łącznie" value={String(all.length)} hint="ostatnie 500 wiadomości" />
         <StatTile
-          label="Zapytania o projekt"
-          value={String(designCount)}
-          hint={`kontakt: ${all.length - designCount}`}
+          label="Zapytania"
+          value={String(designCount + labelCount)}
+          hint={`projekt: ${designCount} · etykiety: ${labelCount} · kontakt: ${all.length - designCount - labelCount}`}
         />
         <StatTile
           label="Mail nie wyszedł"

@@ -22,7 +22,7 @@ const FETCH_LIMIT = 500;
 
 export const MESSAGES_PAGE_SIZE = 25;
 
-export type FormMessageKind = "contact" | "design";
+export type FormMessageKind = "contact" | "design" | "label";
 
 /** „Nowa" znaczy tylko tyle, że nikt jej jeszcze nie odhaczył w panelu. */
 export type FormMessageStatus = "new" | "handled";
@@ -49,12 +49,13 @@ export type FormMessage = {
 export const KIND_LABELS: Record<FormMessageKind, string> = {
   contact: "Kontakt",
   design: "Projekt naklejki",
+  label: "Etykieta na butelkę",
 };
 
 function toFormMessage(id: string, data: FirebaseFirestore.DocumentData): FormMessage {
   return {
     id,
-    kind: data.kind === "design" ? "design" : "contact",
+    kind: data.kind === "design" || data.kind === "label" ? data.kind : "contact",
     createdAt: data.createdAt ?? "",
     name: data.name ?? "",
     email: data.email ?? "",
@@ -175,7 +176,7 @@ export function parseMessageFilters(params: SearchParams): FormMessageFilters {
   const status = single(params, "stan");
 
   return {
-    kind: kind === "contact" || kind === "design" ? kind : undefined,
+    kind: kind === "contact" || kind === "design" || kind === "label" ? kind : undefined,
     status: status === "new" || status === "handled" ? status : undefined,
     mail: single(params, "mail") === "failed" ? "failed" : undefined,
     search: single(params, "szukaj"),

@@ -4,6 +4,11 @@ import { z } from "zod";
 import { headers } from "next/headers";
 
 import { markFormMessageMail, recordFormMessage } from "@/lib/admin/messages";
+import {
+  labelInquiryMessage,
+  labelInquirySchema,
+  labelInquirySubject,
+} from "@/lib/contact/labelInquiry";
 import { checkRateLimit } from "@/lib/utils/rateLimit";
 import { escapeHtml } from "@/lib/utils/sanitize";
 
@@ -310,5 +315,114 @@ export async function sendDesignInquiry(raw: {
     console.error("sendDesignInquiry error:", error);
     await markFormMessageMail(messageId, { ok: false, error: opisBledu(error) });
     return { success: false, error: "Nie udało się przesłać zapytania. Spróbuj ponownie później." };
+  }
+}
+
+/**
+ * Zapytanie o etykietę na butelkę (strony segmentu etykiet na alkohol).
+ *
+ * Kreator nie robi białego obrysu po konturze, więc takie etykiety Jakub
+ * przygotowuje do druku sam, bez dopłaty (D4 w `tresci/strategia.md`).
+ * Zapis i mail jak w pozostałych formularzach: najpierw baza, potem Brevo.
+ */
+export async function sendLabelInquiry(raw: unknown) {
+  const headersList = await headers();
+  const ip = headersList.get("x-forwarded-for") || "unknown";
+
+  if (!checkRateLimit(`label-${ip}`, 5, 3600000)) {
+    return { success: false, error: "Wysłano zbyt wiele zapytań. Spróbuj ponownie później." };
+  }
+
+  const parsed = labelInquirySchema.safeParse(raw);
+  if (!parsed.success) return NIEPOPRAWNE_DANE;
+  const inquiry = parsed.data;
+
+  const subject = labelInquirySubject(inquiry);
+  const message = labelInquiryMessage(inquiry);
+
+  const messageId = await recordFormMessage({
+    kind: "label",
+    name: inquiry.name,
+    email: inquiry.email,
+    subject,
+    message: `${message}\n\nStrona: ${inquiry.page}`,
+  });
+
+  if (!process.env.BREVO_API_KEY) {
+    console.error("BREVO_API_KEY is missing");
+    await markFormMessageMail(messageId, { ok: false, error: "Brak BREVO_API_KEY" });
+    return { success: false, error: "Serwer pocztowy nie jest skonfigurowany. Napisz do nas bezpośrednio na kontakt@malenaklejki.pl." };
+  }
+
+  try {
+    const adminEmail = process.env.ADMIN_EMAIL || "kontakt@malenaklejki.pl";
+    const safeEmail = escapeHtml(inquiry.email);
+    const safeName = escapeHtml(inquiry.name || inquiry.email);
+    const safeMessage = escapeHtml(message);
+    const safePage = escapeHtml(inquiry.page);
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
+<body style="margin:0;padding:0;background-color:#f0fdf9;font-family:'Inter',system-ui,-apple-system,sans-serif;">
+  <div style="max-width:620px;margin:0 auto;padding:32px 16px;">
+    <div style="background:linear-gradient(135deg,#02af7a 0%,#004749 100%);border-radius:24px 24px 0 0;padding:28px 32px;text-align:center;">
+      <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:3px;color:#a9e4d7;margin-bottom:8px;">
+        MałeNaklejki · Etykieta na butelkę
+      </div>
+      <h1 style="color:#ffffff;margin:0;font-size:22px;font-weight:900;">${escapeHtml(subject)}</h1>
+    </div>
+    <div style="background:#ffffff;padding:32px;border:1px solid #e2e8f0;border-top:none;">
+      <div style="background:linear-gradient(135deg,#f0fdf9,#ecfdf5);border:1.5px solid #a9e4d7;border-radius:16px;padding:18px 24px;margin-bottom:28px;">
+        <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin:0 0 4px;">Klient</p>
+        <p style="font-size:18px;font-weight:900;color:#0f172a;margin:0;">${safeName}</p>
+        <a href="mailto:${safeEmail}" style="font-size:14px;color:#004749;font-weight:700;text-decoration:none;">${safeEmail}</a>
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:16px;">
+        <p style="font-size:14px;color:#334155;line-height:1.75;margin:0;white-space:pre-wrap;">${safeMessage}</p>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin:0 0 28px;">Wysłane ze strony ${safePage}. Zdjęcie albo grafikę klient dośle w odpowiedzi na maila.</p>
+      <div style="text-align:center;">
+        <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: ${subject}`)}"
+           style="display:inline-block;background:linear-gradient(135deg,#02af7a 0%,#40be88 100%);color:#ffffff;font-weight:800;font-size:14px;padding:14px 36px;border-radius:14px;text-decoration:none;">
+          Odpowiedz na zapytanie
+        </a>
+      </div>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 24px 24px;padding:16px 32px;text-align:center;">
+      <p style="font-size:12px;color:#94a3b8;margin:0;">MałeNaklejki · System powiadomień · ${new Date().getFullYear()}</p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": process.env.BREVO_API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "MałeNaklejki - Etykieta na butelkę", email: adminEmail },
+        to: odbiorcyFormularza(adminEmail),
+        replyTo: { email: inquiry.email, name: inquiry.name || inquiry.email },
+        subject: `[Etykieta] ${inquiry.occasion} - od ${inquiry.name || inquiry.email}`,
+        htmlContent,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Brevo API error details:", errorText);
+      throw new Error(`Brevo API error: ${response.status} ${response.statusText} - ${errorText}`);
+    }
+
+    await markFormMessageMail(messageId, { ok: true });
+    return { success: true };
+  } catch (error) {
+    console.error("sendLabelInquiry error:", error);
+    await markFormMessageMail(messageId, { ok: false, error: opisBledu(error) });
+    return { success: false, error: "Nie udało się przesłać zapytania. Spróbuj ponownie później albo napisz na kontakt@malenaklejki.pl." };
   }
 }

@@ -42,7 +42,7 @@ export function MessagesList({
               <summary className="flex items-start justify-between gap-3 p-4 sm:p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-2xl hover:bg-muted/20 transition-colors">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                    <StatusPill tone={item.kind === "design" ? "info" : "neutral"}>
+                    <StatusPill tone={item.kind === "contact" ? "neutral" : "info"}>
                       {KIND_LABELS[item.kind]}
                     </StatusPill>
                     <StatusPill tone={isNew ? "warning" : "success"}>
