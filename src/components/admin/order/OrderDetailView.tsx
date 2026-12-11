@@ -13,6 +13,7 @@ import { ACQUISITION_LABELS } from "@/lib/attribution";
 import { countSheets, orderStats } from "@/lib/admin/stats";
 import { isBeforeInvoicing } from "@/lib/orders/invoicing";
 import type { ProductionCostSettings } from "@/lib/settings/productionCost";
+import type { OrderShippingDeadline } from "@/lib/orders/shippingDeadline";
 import {
   formatDateTime,
   fulfillmentStatusOf,
@@ -22,6 +23,7 @@ import {
 import { DownloadButton } from "./DownloadButton";
 import { OrderFiles, type SheetFile } from "./OrderFiles";
 import { OrderInfoCard, ProfitCard } from "./OrderSummary";
+import { ShippingDeadlineBox, ShippingDeadlinePill } from "./ShippingDeadline";
 
 const SOURCE_LABELS: Record<string, string> = {
   shop: "Sklep",
@@ -51,12 +53,15 @@ export function OrderDetailView({
   audit,
   adminEmail,
   costs,
+  shippingDeadline,
 }: {
   order: AdminOrder;
   audit: AuditEntry[];
   adminEmail: string;
   /** Historia kosztu arkusza — rachunek zamówienia bierze stawkę z dnia zapłaty. */
   costs: ProductionCostSettings;
+  /** Do kiedy paczka powinna wyjść (`lib/orders/shippingDeadline`). */
+  shippingDeadline: OrderShippingDeadline;
 }) {
   const payment = paymentStatusOf(order.status);
   const fulfillment = fulfillmentStatusOf(order.fulfillmentStatus);
@@ -101,6 +106,7 @@ export function OrderDetailView({
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusPill tone={payment.tone}>{payment.label}</StatusPill>
           <StatusPill tone={fulfillment.tone}>{fulfillment.label}</StatusPill>
+          <ShippingDeadlinePill deadline={shippingDeadline} />
           {order.billing.wantsInvoice && <StatusPill tone="info">Faktura VAT</StatusPill>}
           {order.deletedAt && <StatusPill tone="danger">W koszu</StatusPill>}
           {order.excludedFromStats && <StatusPill tone="warning">Poza statystykami</StatusPill>}
@@ -202,6 +208,13 @@ export function OrderDetailView({
           title="Realizacja"
           actions={<BaseLinkerButton orderId={order.id} baselinkerOrderId={order.baselinkerOrderId} />}
         >
+          <div className="mb-4">
+            <ShippingDeadlineBox
+              deadline={shippingDeadline}
+              delayEmailSentAt={order.delayEmailSentAt}
+              delayEmailDays={order.delayEmailDays}
+            />
+          </div>
           <StatusControls
             orderId={order.id}
             status={order.status}
