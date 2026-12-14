@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Clock,
   ArrowRight,
+  Gift,
 } from "lucide-react";
 
 const PAGE_PATH = "/etykiety-na-sloiki";
@@ -149,6 +150,13 @@ const USE_CASES: {
     text: "Te same etykiety nakleisz na butelki z nalewką, oliwą czy syropem. Dobrze opisana butelka to gotowy prezent bez dodatkowego pakowania.",
     href: "/blog/naklejki-na-nalewki-domowe-jak-ozdobic-butelki-na-nalewki",
     linkLabel: "Naklejki na domowe nalewki",
+  },
+  {
+    icon: Gift,
+    title: "Etykieta na wino, wódkę albo whisky na prezent",
+    text: "Masz etykietę z ChatGPT albo Gemini? Przyślij ją po zapytaniu, a przygotujemy plik do druku z białym obrysem po konturze i prostym napisem, bez dopłaty.",
+    href: "/etykiety-na-butelki",
+    linkLabel: "Etykiety na butelki",
   },
 ];
 

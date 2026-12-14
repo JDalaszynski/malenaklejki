@@ -7,6 +7,27 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-14 - Wątek wiodący: etykieta z generatora obrazów; hub i poradnik opublikowane (polecenie Jakuba)
+
+**Polecenie Jakuba:** formularz w treściach ma być najzwyklejszy (e-mail i wiadomość). Klienci bardzo często robią etykiety na butelki w generatorach obrazów i proszą o realizację - to ma być wątek wiodący strategii i treści, i „przejdź do realizacji”. Hub i zadania 13 i 16 weszły dziś zamiast od 7 i 14.01.2027; D6 nadal otwarte, więc strony nie obiecują zamrażarki, lodu, szyjki butelki ani wymiaru powyżej 19 cm.
+
+**Formularz:** `LabelInquiryForm` ma tylko e-mail i wiadomość (schemat `labelInquiry.ts`, akcja `sendLabelInquiry`: temat „Zapytanie o etykietę na butelkę”, adres strony doklejony na końcu treści w `/admin/formularz`). Test akcji na zaślepkach 20/20, w przeglądarce walidacja bez wysyłki.
+
+**Opublikowane:**
+- `/etykiety-na-butelki` (hub, pozycja 12): pierwsza sekcja „Etykieta na butelkę z ChatGPT albo Gemini - jak to działa?” (4 kroki, przykładowy opis dla generatora, uwaga o polskich literach i markach, biały obrys), butelki, okazje, porównanie z drukarnią i gotowymi etykietami, cena za sztukę, parametry, dwie drogi zamówienia, formularz `#zapytanie`, „kiedy się nie sprawdzi”, FAQ 10 pytań. Bez StickyCTAButton (główne CTA to formularz). Zdjęcia z wpisów o nalewkach i weselnego.
+- `/blog/jak-zrobic-etykiete-na-butelke` (nowy wpis MOFU, filar hub): 5 kroków w generatorze, tabela opisów dla 5 okazji, generator obrazów a szablony, kontrola przed drukiem, druk od 1 sztuki, FAQ 6.
+- Zadanie 13 (wpis weselny): filar → hub, link „etykiety na butelki” w pierwszym akapicie, H2 o etykietach z generatora i białym obrysie z uczciwym „kiedy się nie opłaca”; zdjęte obietnice lodówki, coolera z lodem, zamrażarki i „gwarantujemy”, termin bez czasu doręczenia.
+- Zadanie 16 (wpis o nalewkach): filar → hub, link w pierwszym akapicie, H3 o etykiecie z generatora; frazy hubu zdjęte z H3 FAQ; zdjęte obietnice lodówki, lodu i skroplonej wody (zostaje woda i UV).
+- `/etykiety-na-sloiki`: karta „Etykieta na wino, wódkę albo whisky na prezent” z linkiem do hubu. Linki przychodzące do hubu: 5 (wpis weselny, o nalewkach, poradnik, etykiety na słoiki, a hub linkuje do poradnika).
+
+**Dane (14.12.2026):** Planer (PL, gru 2025 - lis 2026): druk etykiet na butelki 100-1 tys.; po 10-100 generator i kreator etykiet (na butelki, wino, alkohol, nalewki), „jak zrobić etykietę na butelkę / na wino / na nalewki”, projekt etykiety na butelkę; poniżej 10 „etykieta AI”, „etykieta na butelkę ChatGPT”, „generator etykiet AI”. Ludzie robią etykiety w AI, ale szukają „jak zrobić” i „generator”. Google: na te frazy Canva, poradniki, drukarnie - nikt nie łączy grafiki z generatora z drukiem od 1 sztuki i białym obrysem.
+
+**Baza fraz:** 19 nowych wierszy (10 poradnika, 2 wpisu o nalewkach, 1 wariant hubu, 4 `poza`: szablony, druk w domu, „do edycji”, 2 pytania AI); 27 wierszy hubu → `istnieje`.
+
+**Zaktualizowane:** `tresci/strategia-etykiety-na-alkohol.md` (§3a wątek wiodący, mapa, zasada 6), `tresci/strategia.md` (K7), `blog-agent/facts.md` (etykiety z generatorów: co wolno obiecać), agent (decyzja 14), rejestr (strategia w panelu, tezy 17 i 18 z wątkiem generatorów), `public/llms.txt` (hub na liście stron).
+
+**Kiedy ocenić:** pierwsze zapytania w `/admin/formularz` (ile z grafiką z generatora, ile pracy przy pliku); pozycje hubu i poradnika w GSC ok. 15.01 i 15.02.2027.
+
 ## 2026-12-11 - D4 i D5 przyjęte: formularz zapytania o etykietę na butelkę
 
 **Decyzja Jakuba:** D4 i D5 tak, jak w rekomendacji. Biały obrys, ułożenie na arkuszu i prosty napis na zdjęciu albo grafice klienta bez dopłaty do arkusza 59 zł, odpowiedź w ciągu 1 dnia roboczego, projekt od zera dalej przez `/zamow-projekt`.

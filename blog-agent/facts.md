@@ -4,7 +4,7 @@
 >
 > Modele LLM cytują liczby. Sprzeczne liczby na jednej domenie osłabiają nas jako źródło i realnie ryzykują reklamacją.
 
-**Ostatnia aktualizacja:** 2026-12-11 (biały obrys po konturze tylko na zapytanie; pytania o etykiety na butelki)
+**Ostatnia aktualizacja:** 2026-12-14 (etykiety z generatorów obrazów drukujemy po zapytaniu; formularz zapytania: e-mail i wiadomość)
 
 ---
 
@@ -24,6 +24,7 @@
 | Klej | **mocny klej, 0 śladów przy odklejaniu** | "nie zostawia śladów"; **NIE** "repozycjonowalny" / "wielokrotnego użytku" | rules/plan Faza 3 |
 | Rozdzielczość pliku | **300 DPI** (zalecane) | "300 DPI"; przy małych naklejkach więcej | używane na wszystkich landingach |
 | Biały obrys po konturze | Kreator **NIE** daje białego obrysu wzdłuż linii cięcia „Kontur”. Etykiety z białym obrysem (np. na butelki) przygotowujemy do druku **po zapytaniu klienta** | "napisz do nas - przygotujemy etykietę z białym obrysem do druku", "bez dopłaty, płacisz tylko za arkusz A4", "odpowiemy w ciągu 1 dnia roboczego", "gotową etykietę prostokątną albo owalną wgrasz sam do kreatora". Bez dopłaty: biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta. Projekt od zera to osobna oferta (`/zamow-projekt`). Zapytanie przez formularz `#zapytanie` (`LabelInquiryForm`) na stronach segmentu; **NIE:** "ustawisz biały obrys w kreatorze", "zaprojektujemy etykietę", "odpowiedź od ręki" / w kilka godzin | właściciel 2026-12-11 (D4, D5 w `tresci/strategia.md`), `tresci/strategia-etykiety-na-alkohol.md` |
+| Etykiety z generatorów obrazów | **TAK** - klienci bardzo często robią etykiety na butelki w generatorach obrazów (ChatGPT, Gemini, Midjourney) i przysyłają je do druku; Jakub lubi takie współprace. Grafikę klient wysyła w odpowiedzi na nasz mail po zapytaniu (formularz: e-mail i wiadomość), a przygotowanie do druku jest na warunkach z wiersza „Biały obrys po konturze” | "zrób etykietę w ChatGPT albo Gemini, a my przygotujemy ją do druku", "wyślij nam grafikę z generatora obrazów", "chętnie drukujemy etykiety z generatorów". **NIE:** "zaprojektujemy", "poprawimy każdą grafikę z AI", "przerobimy napisy wygenerowane przez AI" (obiecujemy tylko prosty napis na grafice - D4), liczby pikseli generatorów, nasz wbudowany generator (HOLD) | właściciel 2026-12-14 |
 | Formaty plików | **JPG, PNG, WEBP, PDF** - PDF bez hasła, do 50 MB; każda strona PDF to osobna naklejka (naraz do 10 stron); puste marginesy strony kreator przycina, a naklejka trafia na arkusz w wymiarach z projektu (większy projekt zmniejsza do pola zadruku) | "wgraj JPG, PNG lub PDF - np. eksport z Canvy albo Worda"; **NIE:** SVG, AI, EPS, CDR, PSD - kreator ich nie przyjmuje, pisz o eksporcie do PNG lub PDF | kod: `src/lib/utils/pdf.ts`, `src/components/creator/PdfImportModal.tsx` - 2026-09-16 |
 | Maks. wymiar naklejki | **19 cm** | ⚠️ patrz sekcja "do potwierdzenia" niżej | funkcjonuje w treściach (15x), formalnie niezatwierdzony |
 | Cięcie | die-cut po obrysie, kiss-cut, koło, prostokąt | kreator sam wyznacza linię cięcia | - |

@@ -48,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/naklejki-na-znicze", lastModified: "2026-10-10" },
     { path: "/naklejki-z-kodem-qr", lastModified: "2026-10-27" },
     { path: "/prezent-dla-kociary", lastModified: "2026-11-29" },
+    { path: "/etykiety-na-butelki", lastModified: "2026-12-14" },
   ];
 
   const staticEntries = staticRoutes.map(({ path, lastModified }) => ({
