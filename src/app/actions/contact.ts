@@ -4,11 +4,7 @@ import { z } from "zod";
 import { headers } from "next/headers";
 
 import { markFormMessageMail, recordFormMessage } from "@/lib/admin/messages";
-import {
-  labelInquiryMessage,
-  labelInquirySchema,
-  labelInquirySubject,
-} from "@/lib/contact/labelInquiry";
+import { LABEL_INQUIRY_SUBJECT, labelInquirySchema } from "@/lib/contact/labelInquiry";
 import { checkRateLimit } from "@/lib/utils/rateLimit";
 import { escapeHtml } from "@/lib/utils/sanitize";
 
@@ -337,15 +333,13 @@ export async function sendLabelInquiry(raw: unknown) {
   if (!parsed.success) return NIEPOPRAWNE_DANE;
   const inquiry = parsed.data;
 
-  const subject = labelInquirySubject(inquiry);
-  const message = labelInquiryMessage(inquiry);
+  const subject = LABEL_INQUIRY_SUBJECT;
 
   const messageId = await recordFormMessage({
     kind: "label",
-    name: inquiry.name,
     email: inquiry.email,
     subject,
-    message: `${message}\n\nStrona: ${inquiry.page}`,
+    message: `${inquiry.message}\n\nStrona: ${inquiry.page}`,
   });
 
   if (!process.env.BREVO_API_KEY) {
@@ -357,8 +351,7 @@ export async function sendLabelInquiry(raw: unknown) {
   try {
     const adminEmail = process.env.ADMIN_EMAIL || "kontakt@malenaklejki.pl";
     const safeEmail = escapeHtml(inquiry.email);
-    const safeName = escapeHtml(inquiry.name || inquiry.email);
-    const safeMessage = escapeHtml(message);
+    const safeMessage = escapeHtml(inquiry.message);
     const safePage = escapeHtml(inquiry.page);
 
     const htmlContent = `
@@ -376,8 +369,7 @@ export async function sendLabelInquiry(raw: unknown) {
     <div style="background:#ffffff;padding:32px;border:1px solid #e2e8f0;border-top:none;">
       <div style="background:linear-gradient(135deg,#f0fdf9,#ecfdf5);border:1.5px solid #a9e4d7;border-radius:16px;padding:18px 24px;margin-bottom:28px;">
         <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#64748b;margin:0 0 4px;">Klient</p>
-        <p style="font-size:18px;font-weight:900;color:#0f172a;margin:0;">${safeName}</p>
-        <a href="mailto:${safeEmail}" style="font-size:14px;color:#004749;font-weight:700;text-decoration:none;">${safeEmail}</a>
+        <a href="mailto:${safeEmail}" style="font-size:18px;color:#004749;font-weight:800;text-decoration:none;">${safeEmail}</a>
       </div>
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:16px;">
         <p style="font-size:14px;color:#334155;line-height:1.75;margin:0;white-space:pre-wrap;">${safeMessage}</p>
@@ -406,8 +398,8 @@ export async function sendLabelInquiry(raw: unknown) {
       body: JSON.stringify({
         sender: { name: "MałeNaklejki - Etykieta na butelkę", email: adminEmail },
         to: odbiorcyFormularza(adminEmail),
-        replyTo: { email: inquiry.email, name: inquiry.name || inquiry.email },
-        subject: `[Etykieta] ${inquiry.occasion} - od ${inquiry.name || inquiry.email}`,
+        replyTo: { email: inquiry.email, name: inquiry.email },
+        subject: `[Etykieta] Nowe zapytanie od ${inquiry.email}`,
         htmlContent,
       }),
     });

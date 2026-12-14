@@ -8,70 +8,26 @@ import { z } from "zod";
  * w `tresci/strategia.md`): biały obrys, ułożenie na arkuszu i prosty napis
  * na grafice albo zdjęciu klienta bez dopłaty do arkusza, odpowiedź w ciągu
  * 1 dnia roboczego. Projekt od zera zostaje na `/zamow-projekt`.
- * Formularz zbiera to, czego trzeba do pierwszej odpowiedzi; zdjęcie albo
- * grafika przychodzą w odpowiedzi na maila.
  *
- * Schemat jest wspólny dla formularza i akcji serwerowej: te same pola,
- * te same limity, te same komunikaty.
+ * Formularz jest celowo najprostszy: e-mail i wiadomość (decyzja Jakuba
+ * z 14.12.2026). Grafika - często z generatora obrazów - przychodzi
+ * w odpowiedzi na maila. Adres strony leci w tle, żeby panel pokazywał,
+ * skąd przyszło zapytanie.
  */
-
-export const LABEL_OCCASIONS = [
-  "Urodziny",
-  "Prośba o świadka lub chrzestnego",
-  "Wesele",
-  "Prezent dla taty, dziadka, na emeryturę",
-  "Domowa nalewka, wino albo piwo",
-  "Inna okazja",
-] as const;
-
-export const LABEL_COUNTS = ["1", "2", "3-4", "5 i więcej"] as const;
-
-export const LABEL_ARTWORK = [
-  "Mam zdjęcie",
-  "Mam gotową grafikę",
-  "Nie mam - potrzebuję projektu",
-] as const;
 
 /** Adres strony, z której przyszło zapytanie: tylko ścieżka w obrębie sklepu. */
 const PAGE_PATH = /^\/[a-z0-9/-]*$/;
 
 export const labelInquirySchema = z.object({
   email: z.string().trim().email("Podaj poprawny adres e-mail").max(200),
-  name: z.string().trim().max(120, "Imię może mieć najwyżej 120 znaków"),
-  occasion: z.enum(LABEL_OCCASIONS, { error: "Wybierz okazję" }),
-  bottle: z
+  message: z
     .string()
     .trim()
-    .min(2, "Napisz, na jaką butelkę (np. whisky 0,7 l)")
-    .max(200, "Opis butelki może mieć najwyżej 200 znaków"),
-  count: z.enum(LABEL_COUNTS, { error: "Wybierz liczbę etykiet" }),
-  text: z
-    .string()
-    .trim()
-    .min(5, "Napisz, co ma być na etykiecie (co najmniej 5 znaków)")
-    .max(2000, "Tekst może mieć najwyżej 2000 znaków"),
-  artwork: z.enum(LABEL_ARTWORK, { error: "Zaznacz, co masz" }),
-  notes: z.string().trim().max(3000, "Uwagi mogą mieć najwyżej 3000 znaków"),
+    .min(10, "Wiadomość musi mieć co najmniej 10 znaków")
+    .max(5000, "Wiadomość może mieć najwyżej 5000 znaków"),
   page: z.string().trim().max(200).regex(PAGE_PATH),
 });
 
 export type LabelInquiry = z.infer<typeof labelInquirySchema>;
 
-/** Temat wiadomości w panelu i w mailu. */
-export function labelInquirySubject(inquiry: LabelInquiry): string {
-  return `Etykieta na butelkę: ${inquiry.occasion}`;
-}
-
-/** Treść wiadomości w panelu: pola po kolei, puste pomijamy. */
-export function labelInquiryMessage(inquiry: LabelInquiry): string {
-  return [
-    `Okazja: ${inquiry.occasion}`,
-    `Butelka: ${inquiry.bottle}`,
-    `Różnych etykiet: ${inquiry.count}`,
-    `Grafika: ${inquiry.artwork}`,
-    "",
-    "Na etykiecie:",
-    inquiry.text,
-    ...(inquiry.notes ? ["", "Uwagi:", inquiry.notes] : []),
-  ].join("\n");
-}
+export const LABEL_INQUIRY_SUBJECT = "Zapytanie o etykietę na butelkę";
