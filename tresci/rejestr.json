@@ -301,7 +301,7 @@
       "opublikowano": "2026-08-25",
       "zmieniono": "2026-11-19",
       "zgloszenia": {
-        "indexnow": "2026-11-19",
+        "indexnow": "2026-12-14",
         "gsc": "2026-11-23"
       }
     },
@@ -830,8 +830,8 @@
       "opublikowano": "2026-07-16",
       "zmieniono": "2026-12-14",
       "zgloszenia": {
-        "indexnow": "2026-11-19",
-        "gsc": "2026-11-23"
+        "indexnow": "2026-12-14",
+        "gsc": "2026-12-15"
       }
     },
     {
@@ -900,7 +900,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-07-05",
       "zmieniono": "2026-12-14",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-14",
+        "gsc": "2026-12-15"
+      }
     },
     {
       "id": "naklejki-z-napisem",
@@ -1853,7 +1856,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-12-14",
       "zmieniono": "2026-12-14",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-14",
+        "gsc": "2026-12-15"
+      }
     },
     {
       "id": "jak-zrobic-etykiete-na-butelke",
@@ -1891,7 +1897,10 @@
       "status": "opublikowane",
       "opublikowano": "2026-12-14",
       "zmieniono": "2026-12-14",
-      "zgloszenia": {}
+      "zgloszenia": {
+        "indexnow": "2026-12-14",
+        "gsc": "2026-12-15"
+      }
     },
     {
       "id": "etykieta-dla-swiadka",

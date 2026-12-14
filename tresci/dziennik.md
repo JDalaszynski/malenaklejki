@@ -26,6 +26,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Zaktualizowane:** `tresci/strategia-etykiety-na-alkohol.md` (§3a wątek wiodący, mapa, zasada 6), `tresci/strategia.md` (K7), `blog-agent/facts.md` (etykiety z generatorów: co wolno obiecać), agent (decyzja 14), rejestr (strategia w panelu, tezy 17 i 18 z wątkiem generatorów), `public/llms.txt` (hub na liście stron).
 
+**Zgłoszenia:** IndexNow 14.12 (6 adresów, 200 OK, wszystkie strony 200 na produkcji); GSC „Poproś o zindeksowanie” 15.12: hub, poradnik, wpis weselny, wpis o nalewkach (hub omyłkowo zgłoszony dwa razy - jedna prośba z dziennego limitu więcej). `/etykiety-na-sloiki` tylko IndexNow (dodana jedna karta z linkiem).
+
 **Kiedy ocenić:** pierwsze zapytania w `/admin/formularz` (ile z grafiką z generatora, ile pracy przy pliku); pozycje hubu i poradnika w GSC ok. 15.01 i 15.02.2027.
 
 ## 2026-12-11 - D4 i D5 przyjęte: formularz zapytania o etykietę na butelkę
