@@ -7,6 +7,12 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-22 - Znicz dla psa lub kota: zadanie odrzucone (decyzja Jakuba)
+
+**Decyzja Jakuba:** sekcji „Znicz dla psa lub kota ze zdjęciem” na `/naklejki-na-znicze` nie robimy. Zadanie (kolejność 10, z 28.11.2026) zdjęte z rejestru, strona bez zmian. Zasada dopisana w agencie (decyzja 5), żeby temat nie wracał przy przeglądach.
+
+**Skutki:** z briefu `/prezent-dla-psiary` zdjęty wątek znicza dla psa z linkiem do `/naklejki-na-znicze` (pamiątka po psie zostaje). Baza fraz: „znicz dla psa”, „znicz dla kota”, „znicz solarny dla psa” i „znicz LED dla psa” → bez strony, `oferta` = `poza`. Opublikowany `/prezent-dla-kociary` (wzmianka o zniczu w FAQ i jeden link) bez zmian.
+
 ## 2026-12-14 - Wątek wiodący: etykieta z generatora obrazów; hub i poradnik opublikowane (polecenie Jakuba)
 
 **Polecenie Jakuba:** formularz w treściach ma być najzwyklejszy (e-mail i wiadomość). Klienci bardzo często robią etykiety na butelki w generatorach obrazów i proszą o realizację - to ma być wątek wiodący strategii i treści, i „przejdź do realizacji”. Hub i zadania 13 i 16 weszły dziś zamiast od 7 i 14.01.2027; D6 nadal otwarte, więc strony nie obiecują zamrażarki, lodu, szyjki butelki ani wymiaru powyżej 19 cm.

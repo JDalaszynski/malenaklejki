@@ -1,6 +1,6 @@
 {
   "projekt": "malenaklejki",
-  "zaktualizowano": "2026-12-14",
+  "zaktualizowano": "2026-12-22",
   "opis": "Rejestr treści MałeNaklejki: landingi i wpisy opublikowane, kolejka nowych stron i zadania poprawy opublikowanych. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -339,18 +339,7 @@
       "status": "opublikowane",
       "opublikowano": "2026-10-05",
       "zmieniono": "2026-10-10",
-      "zgloszenia": {},
-      "zadanie": {
-        "rodzaj": "poglebienie",
-        "tytul": "Znicz dla psa lub kota: sekcja o naklejce ze zdjęciem pupila",
-        "powod": "Planer 28.11.2026 (PL, lis 2025-paź 2026): „znicz dla psa” 100-1 tys. wyszukiwań mies.; podpowiedzi Google 28.11: znicz solarny dla psa, znicz LED dla psa, znicz dla kota, znicz solarny dla kota. Na „znicz dla psa” Google pokazuje sklepy z gotowymi zniczami dla zwierząt, ze zdjęciem i solarnymi (Allegro, horostudio, upominki.pl) - nikt nie sprzedaje samej naklejki ze zdjęciem pupila. Strona nie wspomina o zwierzętach. GSC 90 dni 18.08-15.11.2026: 275 wyświetleń, 13 kliknięć, poz. 6,1.",
-        "teza": "Nowe H2 „Znicz dla psa lub kota ze zdjęciem” z odpowiedzią 40-60 słów na początku: naklejka ze zdjęciem pupila na znicz solarny, LED albo na baterie z płaską, gładką ścianką klosza. Te same zasady co dla ludzi (facts.md): bez płomienia - folia się topi, test z kartką papieru, kształt „Koło” dla portretu, imię i daty przygotowane poza kreatorem. Pytanie FAQ o znicz dla psa ze zdjęciem (FAQPage z tej samej tablicy). „znicz dla psa” dopisz jako piątą wspierającą w rejestrze (dziś wariant w bazie). Dodaj link do /prezent-dla-kociary (kotwica „prezent dla kociary”) przy kocie, a do /prezent-dla-psiary - jeśli jest już opublikowany; jeśli nie, link dochodzi przy jego publikacji. Ton spokojny, bez emocjonalnych zwrotów. Zniczy nie sprzedajemy - strona dalej sprzedaje tylko naklejki.",
-        "priorytet": "P2",
-        "kolejnosc": 10,
-        "zrodlo": "analiza niszy pies i kot na prośbę Jakuba, 2026-11-28",
-        "od": "2026-12-01",
-        "dodano": "2026-11-28"
-      }
+      "zgloszenia": {}
     },
     {
       "id": "naklejki-z-kodem-qr",
@@ -1739,7 +1728,7 @@
         "tekst": "Wgraj zdjęcie psa"
       },
       "roznica": "Psiara albo psiarz jako odbiorca i ich pies jako motyw; /prezent-dla-kociary obsługuje właścicielki kotów, /fotonaklejki sprzedaje naklejki z dowolnych zdjęć, a wpis o naklejkach ze zdjęciem na prezent dotyczy prezentów rodzinnych.",
-      "teza": "28.11.2026 Jakub zlecił landing /prezent-dla-kociary mimo braku popytu na „naklejki z kotem/psem”, więc psy dostają osobny landing na tę samą formułę (było: jeden wpis o psie i kocie). Popyt: prezent dla psiary, psiarza, właściciela psa i miłośnika psów po 100-1 tys., personalizowany prezent z psem 10-100 (Planer 28.11). Układ jak /prezent-dla-kociary (odpowiedź z ceną w pierwszym ekranie, porównanie prezentów ze zdjęciem psa, okazje, cena za sztukę, FAQ z pytaniami AI), ale WŁASNE treści - bez kopiowania akapitów, żeby nie powstały bliźniacze strony: zdjęcie psa (pysk w ruchu, długa sierść, ciemny pies na ciemnym tle, ujęcie z poziomu psa), gdzie psiara nakleja (bidon i termos na spacer, pudełko na przysmaki, plastikowy transporter, laptop), Dzień Psa 1 lipca zamiast Dnia Kota, pamiątka po psie i znicz dla psa z linkiem do /naklejki-na-znicze (tylko solarny, LED albo na baterie z płaską ścianką). Zakazy: nie do zmywarki, nie na tkaninę (smycz, obroża, legowisko), nie na karoserię. Linki przychodzące: /fotonaklejki, /prezent-dla-kociary (zdanie o psiarach), hub prezentowy. Termin: najlepiej 28.12-4.01, przed wpisem walentynkowym.",
+      "teza": "28.11.2026 Jakub zlecił landing /prezent-dla-kociary mimo braku popytu na „naklejki z kotem/psem”, więc psy dostają osobny landing na tę samą formułę (było: jeden wpis o psie i kocie). Popyt: prezent dla psiary, psiarza, właściciela psa i miłośnika psów po 100-1 tys., personalizowany prezent z psem 10-100 (Planer 28.11). Układ jak /prezent-dla-kociary (odpowiedź z ceną w pierwszym ekranie, porównanie prezentów ze zdjęciem psa, okazje, cena za sztukę, FAQ z pytaniami AI), ale WŁASNE treści - bez kopiowania akapitów, żeby nie powstały bliźniacze strony: zdjęcie psa (pysk w ruchu, długa sierść, ciemny pies na ciemnym tle, ujęcie z poziomu psa), gdzie psiara nakleja (bidon i termos na spacer, pudełko na przysmaki, plastikowy transporter, laptop), Dzień Psa 1 lipca zamiast Dnia Kota, pamiątka po psie (bez wątku znicza dla psa - decyzja Jakuba 22.12.2026). Zakazy: nie do zmywarki, nie na tkaninę (smycz, obroża, legowisko), nie na karoserię. Linki przychodzące: /fotonaklejki, /prezent-dla-kociary (zdanie o psiarach), hub prezentowy. Termin: najlepiej 28.12-4.01, przed wpisem walentynkowym.",
       "priorytet": "P2",
       "status": "w_kolejce",
       "kolejnosc": 11,

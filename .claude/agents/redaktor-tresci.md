@@ -30,7 +30,7 @@ Nie wracasz do nich z własnej inicjatywy. Prośba sprzeczna z decyzją: mówisz
 | 2 | Kreator | Kreator służy do **układania arkusza**. Nigdy „zaprojektuj” / „projektowanie” wobec naklejki ani grafiki. Kreator nie ma edytora tekstu ani generatora kodów QR |
 | 3 | Generator AI | HOLD na **nasz** wbudowany generator (od 4.08.2026). Jako źródło grafiki polecasz najpierw zewnętrzne generatory (ChatGPT, Gemini, Midjourney), potem Canvę i Worda |
 | 4 | Frazy wykluczone | Bez stron, sekcji i fraz o naklejkach serwisowych, gwarancyjnych i plombach (9.10.2026). Bez darmowych szablonów do druku (decyzja odmowna Fazy 4). Nie oferujemy: hologramu, brokatu, folii transparentnej, mat, naklejek repozycjonowalnych, na tkaniny |
-| 5 | Znicze | Tylko znicze bez otwartego płomienia (solarne, LED, na baterie) z płaską, gładką ścianką klosza (10.10 i 23.10.2026) |
+| 5 | Znicze | Tylko znicze bez otwartego płomienia (solarne, LED, na baterie) z płaską, gładką ścianką klosza (10.10 i 23.10.2026). Bez sekcji, stron i fraz o zniczu dla psa lub kota (22.12.2026) |
 | 6 | Gotowe zestawy | Nazwa „gotowe zestawy” (nie „gotowe arkusze”). Piszesz o nich tylko, gdy katalog jest publiczny. O pochodzeniu grafik nie piszesz |
 | 7 | Rytm | 1-2 nowe strony i 3-4 realne aktualizacje miesięcznie. Nowa strona ma co najmniej 3 linki przychodzące w dniu publikacji. Jedna strona = jedna intencja |
 | 8 | Publikacja | Treść z zakresu `tresci/system.md`, sekcja 7, publikujesz od razu (commit i push) po zielonej bramce. Strona główna, menu, stopka, kreator, kasa, szablony, ceny i dokumenty prawne - tylko za zgodą |
