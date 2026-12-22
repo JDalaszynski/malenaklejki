@@ -1,11 +1,11 @@
 ---
-title: "Jak zrobić naklejki w telefonie ze zdjęcia: iPhone i Android"
+title: "Jak zrobić naklejkę ze zdjęcia w telefonie: Samsung i iPhone"
 slug: "jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki"
 date: "2026-07-17"
-description: "Jak zrobić naklejki w telefonie ze zdjęcia: iPhone, Android i WhatsApp krok po kroku. Chcesz ją na laptopie albo bidonie? Wydrukuj od 1 arkusza A4."
+description: "Jak zrobić naklejki w telefonie ze zdjęcia: kroki dla Samsunga, iPhone'a i WhatsAppa, gdzie ich potem szukać i co zrobić, gdy opcji nie widać."
 image: "/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki/naklejka-ze-zdjecia-psa-zrobiona-telefonem-na-laptopie.jpg"
 imageAlt: "Naklejka wycięta po obrysie ze zdjęcia psa rasy golden retriever zrobionego telefonem, naklejona na pokrywie laptopa obok smartfona z tym samym zdjęciem w galerii."
-updated: "2026-11-19"
+updated: "2026-12-22"
 tags: ["naklejki", "smartfon", "DIY", "poradnik"]
 role: "supporting"
 pillar: true
@@ -13,28 +13,59 @@ pillarOrder: 6
 cta_text: "Zrób naklejkę z telefonu"
 ---
 
-Naklejki w telefonie zrobisz ze zwykłego zdjęcia w minutę, bez komputera i bez instalowania aplikacji. Na iPhonie przytrzymaj palcem psa, osobę albo przedmiot na zdjęciu w aplikacji Zdjęcia i wybierz „Dodaj naklejkę”. Na Samsungu Galaxy przytrzymaj obiekt w Galerii, a telefon wytnie go z tła. W WhatsAppie naklejkę utworzysz ze zdjęcia wprost w panelu naklejek czatu.
+Naklejki w telefonie zrobisz ze zwykłego zdjęcia, bez komputera i bez instalowania aplikacji. Na Samsungu Galaxy przytrzymaj palcem obiekt na zdjęciu w Galerii i wybierz „Zapisz jako naklejkę”. Na iPhonie zrób to samo w aplikacji Zdjęcia i stuknij „Dodaj naklejkę”. Na innych telefonach z Androidem obiekt wytną Zdjęcia Google, a w WhatsAppie naklejka powstaje w panelu naklejek czatu.
 
 Taka naklejka zostaje w telefonie i wysyłasz ją w czatach. Jeśli chcesz ją mieć na laptopie, bidonie albo etui, to samo zdjęcie wgrasz do kreatora arkusza MałeNaklejki i zamówisz wydruk na folii winylowej - [fotonaklejki ze zdjęcia](/fotonaklejki) od jednego arkusza A4 za 59,00 zł brutto.
 
-## Jak zrobić naklejkę ze zdjęcia na iPhonie, Androidzie i w WhatsAppie?
+| Telefon lub aplikacja | Co zrobić ze zdjęciem | Gdzie potem jest naklejka |
+|---|---|---|
+| **Samsung Galaxy** (One UI 6.0 i nowszy) | Galeria: przytrzymaj obiekt, „Zapisz jako naklejkę” | Klawiatura Samsung, ikona emoji, naklejki własne |
+| **iPhone** (iOS 17 i nowszy) | Zdjęcia: przytrzymaj obiekt, „Dodaj naklejkę” | Klawiatura iPhone'a, menu naklejek |
+| **Inny telefon z Androidem** | Zdjęcia Google: przytrzymaj obiekt, „Skopiuj” albo „Udostępnij” | W schowku albo od razu w wybranym czacie |
+| **WhatsApp** (Android i iPhone) | Panel naklejek w czacie, tworzenie naklejki ze zdjęcia | Panel naklejek WhatsAppa |
 
-Każdy z trzech sposobów zaczyna się tak samo: zdjęcie z wyraźnym obiektem na spokojnym tle. Im ostrzejsze krawędzie psa, kubka czy twarzy, tym czyściej telefon odetnie tło.
+## Jak zrobić naklejkę ze zdjęcia na Samsungu, iPhonie i innym Androidzie?
 
-### iPhone - aplikacja Zdjęcia (iOS 17 i nowszy)
+Każdy sposób zaczyna się tak samo: wybierz zdjęcie z wyraźnym obiektem na pierwszym planie i spokojnym tłem. Im ostrzejsze krawędzie psa, kubka czy twarzy, tym czyściej telefon odetnie tło. Nazwy opcji mogą się trochę różnić między modelami i wersjami systemu.
 
-1. Otwórz zdjęcie w aplikacji **Zdjęcia**.
-2. Przytrzymaj palcem obiekt, aż wokół niego pojawi się świecący kontur.
-3. Puść i wybierz **„Dodaj naklejkę”**. Możesz od razu dodać efekt, np. biały obrys.
-4. Naklejka trafia do zakładki naklejek na klawiaturze emoji - wyślesz ją w Wiadomościach, WhatsAppie i innych komunikatorach.
+### Jak zrobić naklejkę ze zdjęcia na Samsungu
 
-### Android - Galeria Samsunga i aplikacje do naklejek
+1. Otwórz zdjęcie w aplikacji **Galeria**.
+2. Przytrzymaj palcem osobę, zwierzę albo przedmiot, aż telefon oddzieli obiekt od tła.
+3. Wybierz **„Zapisz jako naklejkę”**, a jeśli telefon pokaże style (np. obrys), wskaż jeden i zatwierdź.
+4. W czacie otwórz klawiaturę Samsung, stuknij ikonę emoji i przejdź do naklejek własnych - tam czeka gotowa naklejka.
 
-Na nowszych telefonach **Samsung Galaxy** otwórz zdjęcie w Galerii i przytrzymaj obiekt - telefon wytnie go z tła, a wycinek skopiujesz, udostępnisz w czacie albo zapiszesz jako obraz. Na innych telefonach z Androidem najprościej użyć kreatora naklejek w WhatsAppie albo aplikacji do naklejek, która eksportuje paczki do komunikatorów (np. Sticker.ly).
+W tym samym menu jest **„Zapisz jako obraz”**. Ta opcja zapisuje wycinek jako PNG, czyli zwykły plik w Galerii. Wybierz ją, gdy naklejka ma trafić do innej aplikacji albo do druku.
 
-### WhatsApp - naklejka ze zdjęcia w czacie
+### Jak zrobić naklejkę ze zdjęcia na iPhonie
 
-Otwórz czat, wejdź w panel naklejek i wybierz tworzenie nowej naklejki, a potem wskaż zdjęcie z galerii. WhatsApp sam usunie tło, a przed wysłaniem dodasz napis albo emoji. Na iPhonie ta opcja działa od dawna, na Androidzie trafia do kolejnych wersji aplikacji - jeśli jej nie widzisz, zaktualizuj WhatsAppa albo użyj aplikacji do naklejek.
+1. Otwórz zdjęcie na pełnym ekranie w aplikacji **Zdjęcia**.
+2. Dotknij i przytrzymaj obiekt, a potem unieś palec.
+3. Stuknij **„Dodaj naklejkę”**. Pod **„Dodaj efekt”** ustawisz np. kontur albo styl komiksu.
+4. Naklejka pojawi się w menu naklejek na klawiaturze iPhone'a - wyślesz ją w Wiadomościach albo ozdobisz nią inne zdjęcie.
+
+### Inny telefon z Androidem - naklejka w Zdjęciach Google
+
+1. Otwórz aplikację **Zdjęcia Google** i wybierz zdjęcie.
+2. Naciśnij i przytrzymaj obiekt, który aplikacja podświetli.
+3. Wybierz **„Skopiuj”** i wklej naklejkę w rozmowie albo stuknij **„Udostępnij”** i wskaż komunikator.
+
+Ten sposób działa na większości telefonów z Androidem, np. na Motoroli czy Xiaomi, o ile telefon ma aktualny system i co najmniej 4 GB pamięci RAM.
+
+## Jak zrobić naklejkę ze zdjęcia na WhatsAppie i Messengerze?
+
+**WhatsApp** ma własne narzędzie na Androidzie i iPhonie. Otwórz czat, wejdź w panel naklejek i wybierz „Utwórz” (Android) albo plus i „Użyj zdjęcia” (iPhone). Wskaż zdjęcie z galerii, dodaj tekst, emoji lub rysunek i wyślij. Jeśli nie widzisz tej opcji, zaktualizuj WhatsAppa.
+
+**Messenger** nie każdemu pokazuje tworzenie własnych naklejek, więc pewniejsza jest droga przez galerię: przytrzymaj obiekt na zdjęciu, skopiuj wycinek i wklej go w polu wiadomości. Messenger może wysłać go jako zwykły obraz, a nie naklejkę. Całą paczkę naklejek do komunikatora złożysz w osobnej aplikacji, np. Sticker.ly.
+
+## Dlaczego nie mogę zrobić naklejki ze zdjęcia w telefonie?
+
+Najczęściej telefon nie rozpoznaje obiektu albo ma za stary system. Zapisywanie naklejek w Galerii Samsunga działa od One UI 6.0, a na iPhonie od iOS 17. Sprawdź po kolei:
+
+- **Zdjęcie** - obiekt ma być wyraźny, na pierwszym planie i odcinać się od tła. Pies na ciemnej kanapie w półmroku się nie uda, ten sam pies na trawniku już tak.
+- **Miejsce przytrzymania** - palec połóż na środku obiektu, nie na tle.
+- **Aplikacja** - na Samsungu otwórz zdjęcie w Galerii, na iPhonie w Zdjęciach. W podglądzie z komunikatora tej opcji może nie być.
+- **Aktualizacja** - zainstaluj nowszą wersję systemu, a jeśli telefon jej nie dostaje, wytnij obiekt w Zdjęciach Google albo w WhatsAppie.
 
 ## Chcesz ją mieć na laptopie albo bidonie? Wydrukuj naklejkę z telefonu
 
@@ -42,7 +73,7 @@ Naklejka w czacie zostaje na ekranie. Żeby trzymała się laptopa, bidonu czy e
 
 1. Otwórz [kreator arkusza](/) w przeglądarce telefonu i wgraj oryginalne zdjęcie (JPG, PNG albo WEBP prosto z galerii).
 2. Tło usuniesz przyciskiem **„Usuń tło”** - nie musisz wycinać obiektu wcześniej.
-3. Kreator sam wyznaczy linię cięcia po obrysie. Na jednym arkuszu A4 zmieścisz kilka różnych zdjęć - każde dostanie własną linię cięcia.
+3. Kreator sam wyznaczy linię cięcia po obrysie. Wycinek zapisany z Galerii jako PNG też możesz wgrać. Na jednym arkuszu A4 zmieścisz kilka różnych zdjęć - każde dostanie własną linię cięcia.
 4. Płacisz 59,00 zł brutto za arkusz, bez minimalnego nakładu. Produkcja trwa 4-5 dni robocze, a paczka jedzie do paczkomatu (19,99 zł).
 
 Folia winylowa jest odporna na wodę i promieniowanie UV, więc bidon z naklejką umyjesz ręcznie pod kranem (do zmywarki folia się nie nadaje).
@@ -66,14 +97,14 @@ Zero instalowania Photoshopa i zero przegrywania zdjęć kablem USB na komputer.
 | **Generatory AI (ChatGPT, Gemini, Midjourney)** | Tworzenie gotowej grafiki na podstawie opisu słownego w kilka sekund | Darmowe lub w abonamencie |
 | **Canva (wersja mobilna)** | Dodawanie tekstu, ramek i efektów do zdjęcia przed eksportem do PNG | Darmowa wersja podstawowa |
 | **Background Eraser / Remove.bg** | Błyskawiczne usuwanie tła ze zdjęcia wprost na telefonie | Darmowa z limitem, płatna bez limitu |
-| **Zdjęcia (iPhone) i Galeria (Samsung)** | Wycięcie obiektu ze zdjęcia jednym przytrzymaniem palca - naklejka do czatu bez instalowania aplikacji | Wbudowane, bezpłatne |
+| **Zdjęcia (iPhone), Galeria (Samsung) i Zdjęcia Google** | Wycięcie obiektu ze zdjęcia jednym przytrzymaniem palca - naklejka do czatu bez instalowania aplikacji | Wbudowane, bezpłatne |
 | **WhatsApp** | Naklejka ze zdjęcia tworzona w panelu naklejek czatu | Bezpłatny |
 | **Aparat i galeria telefonu** | Zrobienie ostrego zdjęcia na jednolitym tle - podstawa dobrej naklejki | Wbudowane, bezpłatne |
 | **Kreator MałeNaklejki (przeglądarka)** | Wgranie pliku, usunięcie tła przyciskiem „Usuń tło” i cięcie po obrysie na folii | Bezpłatny podgląd, płatność dopiero przy zamówieniu |
 
 ![Naklejki wycięte po obrysie stworzone w telefonie bez zdjęcia - ilustrowany portret kota, naklejka z logo kanału podróżniczego i naklejka z cytatem motywacyjnym wygenerowane w aplikacji graficznej.](/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki/naklejki-wygenerowane-w-telefonie-bez-zdjecia-ai.jpeg)
 
-## Naklejka z własnego zdjęcia w telefonie - jak przygotować zdjęcie do druku
+## Jak przygotować zdjęcie z telefonu do druku naklejek
 
 ### Krok 1 - Zrób lub wybierz zdjęcie
 
@@ -145,13 +176,17 @@ Cały proces - od zdjęcia po złożenie zamówienia - zajmuje kilka minut i odb
 
 Zrób zdjęcie obiektu na spokojnym tle, otwórz kreator arkusza MałeNaklejki w przeglądarce telefonu i wgraj zdjęcie z galerii. Tło usuniesz przyciskiem „Usuń tło”, a kreator wyznaczy linię cięcia po obrysie. Arkusz A4 kosztuje 59,00 zł brutto, bez minimalnego nakładu, a produkcja trwa 4-5 dni robocze.
 
+### Gdzie są naklejki w Samsungu?
+
+Naklejki zapisane z Galerii znajdziesz w klawiaturze Samsung: otwórz czat, stuknij pole wiadomości, potem ikonę emoji i przejdź do naklejek własnych. Jeśli używasz innej klawiatury, np. Gboard, przełącz się na klawiaturę Samsung. Wycinek zapisany opcją „Zapisz jako obraz” leży w Galerii jako plik PNG.
+
 ### Czy mogę zrobić naklejkę bez komputera, tylko telefonem?
 
 Tak. Cały proces - od zrobienia zdjęcia, przez poprawki w aplikacji mobilnej, po wgranie pliku do kreatora i złożenie zamówienia - odbywa się w przeglądarce telefonu.
 
 ### Jaka aplikacja najlepiej usuwa tło ze zdjęcia na telefonie?
 
-Na iPhonie i nowszych Samsungach tło odetniesz bez aplikacji, przytrzymując obiekt na zdjęciu. Sprawdzają się też darmowe aplikacje typu Background Eraser czy Remove.bg. Jeśli zdjęcie idzie do druku, możesz pominąć ten krok - w kreatorze MałeNaklejki tło usuniesz przyciskiem „Usuń tło”.
+Na iPhonie i nowszych Samsungach tło odetniesz bez dodatkowej aplikacji, przytrzymując obiekt na zdjęciu, a na innych telefonach z Androidem zrobisz to w Zdjęciach Google. Sprawdzają się też darmowe aplikacje typu Background Eraser czy Remove.bg. Jeśli zdjęcie idzie do druku, możesz pominąć ten krok - w kreatorze MałeNaklejki tło usuniesz przyciskiem „Usuń tło”.
 
 ### Czy zdjęcie zrobione telefonem ma wystarczającą jakość do druku?
 

@@ -24,7 +24,7 @@ To absolutna kopalnia inspiracji. Zamiast przeszukiwać płatne banki zdjęć (t
 
 Kiedy już pobierzesz grafikę, możesz być spokojny o techniczne aspekty. Nie znasz Photoshopa? Żaden problem. Wgraj pobrane zdjęcie do naszego systemu ze swojego smartfona, a inteligentny kreator Małych Naklejek sam usunie z niego zbędne, jasne tło w 3 sekundy (tak zwane automatyczne usuwanie tła), oszczędzając Twój czas i nerwy. Ścieżka cięcia po obrysie zostanie dopasowana idealnie do krawędzi wygenerowanej grafiki.
 
-Masz już gotowe zdjęcie zamiast wygenerowanego obrazu - na przykład fotografię z telefonu albo rysunek dziecka? Nie musisz nic generować. Sprawdź, jak z takiego zdjęcia zrobić [naklejkę ze zdjęcia lub własnego rysunku](/blog/naklejka-ze-zdjecia-jak-przeniesc-wspomnienia-na-naklejke), a jeśli wolisz obejrzeć cały proces krok po kroku na telefonie, zajrzyj do poradnika [jak zrobić własne naklejki w telefonie](/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki) albo [program do robienia naklejek online](/blog/jak-zrobic-wlasne-naklejki-program-do-robienia-naklejek-online).
+Masz już gotowe zdjęcie zamiast wygenerowanego obrazu - na przykład fotografię z telefonu albo rysunek dziecka? Nie musisz nic generować. Sprawdź, jak z takiego zdjęcia zrobić [naklejkę ze zdjęcia lub własnego rysunku](/blog/naklejka-ze-zdjecia-jak-przeniesc-wspomnienia-na-naklejke), a jeśli wolisz obejrzeć cały proces krok po kroku na telefonie, zajrzyj do poradnika [jak zrobić naklejki w telefonie](/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki) albo [program do robienia naklejek online](/blog/jak-zrobic-wlasne-naklejki-program-do-robienia-naklejek-online).
 
 ## Fajne pomysły na naklejki - przegląd inspiracji
 
