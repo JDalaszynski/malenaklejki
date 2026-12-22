@@ -7,6 +7,24 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-22 - /tresc naklejki-w-telefonie: Samsung na początku, fraza „jak zrobić naklejkę” do wpisu o programie
+
+**Co się zmieniło:** `/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki` (P0, `zmieniono` i `updated` = 2026-12-22). Title i H1 „Jak zrobić naklejkę ze zdjęcia w telefonie: Samsung i iPhone” (60 znaków + dopisek szablonu), nowy opis meta (142 znaki). Pierwszy akapit zaczyna od Samsunga, pod nim tabela: telefon, co zrobić, gdzie potem jest naklejka. Osobne H3 z numerowanymi krokami dla Samsunga (dotąd jeden akapit), iPhone'a i Zdjęć Google (dotąd ich nie było). Nowe H2 o WhatsAppie i Messengerze oraz „Dlaczego nie mogę zrobić naklejki ze zdjęcia w telefonie?”, nowe pytanie FAQ „Gdzie są naklejki w Samsungu?”. Poprawiona nieaktualna informacja, że tworzenie naklejek w WhatsAppie na Androidzie dopiero się pojawia. Most do kreatora zostaje; „Zapisz jako obraz” na Samsungu (PNG) wskazane jako plik do druku.
+
+**Dlaczego:** GSC 21.09-19.12.2026: 10 247 wyświetleń, 25 kliknięć, poz. 7,1, CTR 0,2%. Po zmianie z 19.11 (28 dni 22.11-19.12): 10 kliknięć na 3 859 wyświetleń wobec 5 na 2 771 wcześniej, czyli 0,26% wobec 0,18% - za mało. W tych 28 dniach największe znane zapytanie to „jak zrobic naklejke ze zdjecia samsung” (100 wyświetleń, poz. 9,5), a title nie miał Samsunga. Google na „jak zrobic naklejke na samsungu” pokazywał w naszym wyniku kroki dla iPhone'a, bo tylko one były listą (odczyt wyników 22.12.2026).
+
+**Granica CTR:** na „jak zrobić naklejkę ze zdjęcia” i wariant z Samsungiem Google pokazuje nad wynikami Przegląd od AI z gotową instrukcją (22.12.2026). Raport GSC „Generatywna AI”: 607 wyświetleń i 3 kliknięcia tej strony w 28 dni. Typowe 2,5% dla pozycji 7 może być na tych frazach nieosiągalne. [SZACUNEK]
+
+**Baza fraz:** „jak zrobić naklejkę”, „jak zrobić naklejki” i „jak robic naklejki” przeniesione do `program-do-robienia-naklejek`. Google odpowiada na „jak zrobić naklejkę” naklejkami z papieru i druku, a w Przeglądzie od AI cytuje właśnie wpis o programie (90 dni: 31 wyświetleń na nim wobec 11 na wpisie o telefonie). Dodane do wpisu o telefonie: wariant z Samsungiem jako piąta wspierająca oraz 4 nowe frazy (Samsung, iPhone, „gdzie są naklejki w samsungu”). Fraza główna bez zmian.
+
+**Sąsiedzi:** w 4 wpisach (drukowanie online, wzory, jak zamówić, program) kotwica do wpisu o telefonie „jak zrobić własne naklejki w telefonie” → „jak zrobić naklejki w telefonie”, bo zawierała frazę główną wpisu o programie. Ich `zmieniono` bez zmian.
+
+**Rozpoznanie 22.12.2026:** pomoc Apple (iOS 17-27, „Dodaj naklejkę”, „Dodaj efekt”), Zdjęcia Google (Android, 4 GB RAM), WhatsApp (Android i iPhone), Samsung US i UA („Zapisz jako naklejkę” od One UI 6.0). Do D1: Google wyświetla title wpisów bez dopisku „ - Blog MałeNaklejki”, więc dopisek szkodzi mniej, niż zakładaliśmy.
+
+**Zgłoszenia:** commit a894acc na produkcji 22.12, IndexNow 200 OK 22.12, GSC „Przesłano prośbę o zindeksowanie” 22.12.
+
+**Kiedy ocenić:** title i opis - pierwszy sygnał od 2027-01-05 (14 dni), pełny odczyt CTR od 2027-01-19 (28 dni). Jeśli CTR się nie ruszy, nie poprawiać tytułu trzeci raz: przyczyną jest wtedy Przegląd od AI, a nie treść wyniku.
+
 ## 2026-12-22 - Znicz dla psa lub kota: zadanie odrzucone (decyzja Jakuba)
 
 **Decyzja Jakuba:** sekcji „Znicz dla psa lub kota ze zdjęciem” na `/naklejki-na-znicze` nie robimy. Zadanie (kolejność 10, z 28.11.2026) zdjęte z rejestru, strona bez zmian. Zasada dopisana w agencie (decyzja 5), żeby temat nie wracał przy przeglądach.
