@@ -7,6 +7,18 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-22 - naklejki-w-telefonie: sekcja o dodawaniu naklejki na zdjęcie (polecenie Jakuba)
+
+**Co się zmieniło:** `/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki` - nowe H2 „Naklejki na zdjęcia w telefonie - jak dodać naklejkę do zdjęcia?” z H3 dla iPhone'a (Oznaczenia, „Dodaj naklejkę”) i Samsunga (Galeria, ołówek, ikona buźki) oraz przejściem do kreatora. Title, H1 i opis bez zmian.
+
+**Dlaczego:** fraza wspierająca „naklejki na zdjęcia w telefonie” (28 dni 22.11-19.12.2026: 21 wyświetleń, 1 kliknięcie, poz. 5,0) i „jak dodac naklejke do zdjecia iphone” (9 wyświetleń, poz. 10,8) pytają o ozdobienie zdjęcia, a wpis mówił tylko o wycinaniu naklejki. Źródła, odczyt 22.12.2026: pomoc Apple (Oznaczenia, iOS 27) i Samsung US. Polskich nazw przycisków edytora Samsunga nie potwierdziliśmy, dlatego kroki opisują ikony.
+
+**Baza fraz:** dodana „jak dodac naklejke do zdjecia iphone” (wariant).
+
+**Zgłoszenia:** IndexNow 22.12 (druga wysyłka tego dnia). GSC bez nowej prośby: adres zgłoszony dziś, limit to raz na 7 dni.
+
+**Kiedy ocenić:** razem z poprzednim wpisem - title od 2027-01-05 i 2027-01-19; pozycja obu fraz o dodawaniu naklejki po 60-90 dniach (od ok. 2027-02-20).
+
 ## 2026-12-22 - /tresc naklejki-w-telefonie: Samsung na początku, fraza „jak zrobić naklejkę” do wpisu o programie
 
 **Co się zmieniło:** `/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki` (P0, `zmieniono` i `updated` = 2026-12-22). Title i H1 „Jak zrobić naklejkę ze zdjęcia w telefonie: Samsung i iPhone” (60 znaków + dopisek szablonu), nowy opis meta (142 znaki). Pierwszy akapit zaczyna od Samsunga, pod nim tabela: telefon, co zrobić, gdzie potem jest naklejka. Osobne H3 z numerowanymi krokami dla Samsunga (dotąd jeden akapit), iPhone'a i Zdjęć Google (dotąd ich nie było). Nowe H2 o WhatsAppie i Messengerze oraz „Dlaczego nie mogę zrobić naklejki ze zdjęcia w telefonie?”, nowe pytanie FAQ „Gdzie są naklejki w Samsungu?”. Poprawiona nieaktualna informacja, że tworzenie naklejek w WhatsAppie na Androidzie dopiero się pojawia. Most do kreatora zostaje; „Zapisz jako obraz” na Samsungu (PNG) wskazane jako plik do druku.

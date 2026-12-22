@@ -58,6 +58,26 @@ Ten sposób działa na większości telefonów z Androidem, np. na Motoroli czy 
 
 **Messenger** nie każdemu pokazuje tworzenie własnych naklejek, więc pewniejsza jest droga przez galerię: przytrzymaj obiekt na zdjęciu, skopiuj wycinek i wklej go w polu wiadomości. Messenger może wysłać go jako zwykły obraz, a nie naklejkę. Całą paczkę naklejek do komunikatora złożysz w osobnej aplikacji, np. Sticker.ly.
 
+## Naklejki na zdjęcia w telefonie - jak dodać naklejkę do zdjęcia?
+
+Naklejki na zdjęcia w telefonie dodasz w zwykłej edycji zdjęcia, bez osobnej aplikacji. Na iPhonie służą do tego Oznaczenia w aplikacji Zdjęcia, a na Samsungu edytor w Galerii. W obu miejscach użyjesz też naklejki wyciętej wcześniej z innego zdjęcia, np. własnego psa na kadrze z wakacji.
+
+### Jak dodać naklejkę do zdjęcia na iPhonie
+
+1. Otwórz zdjęcie w aplikacji **Zdjęcia** i przejdź do edycji.
+2. Wejdź w **Oznaczenia** i stuknij przycisk dodawania (plus).
+3. Wybierz **„Dodaj naklejkę”** i przeciągnij naklejkę na zdjęcie.
+4. Obróć ją dwoma palcami, a rozmiar zmień niebieską kropką na ramce. Na koniec zapisz zdjęcie.
+
+### Jak dodać naklejkę do zdjęcia na Samsungu
+
+1. Otwórz zdjęcie w **Galerii** i stuknij ikonę ołówka.
+2. Stuknij ikonę buźki i przejdź do naklejek.
+3. Wybierz gotową naklejkę albo utwórz własną z innego zdjęcia w Galerii.
+4. Przeciągnij naklejkę na miejsce i zapisz zdjęcie.
+
+Naklejka staje się wtedy częścią zdjęcia. Taki plik wgrasz do kreatora arkusza MałeNaklejki jak każde inne zdjęcie i wydrukujesz razem z dodaną ozdobą.
+
 ## Dlaczego nie mogę zrobić naklejki ze zdjęcia w telefonie?
 
 Najczęściej telefon nie rozpoznaje obiektu albo ma za stary system. Zapisywanie naklejek w Galerii Samsunga działa od One UI 6.0, a na iPhonie od iOS 17. Sprawdź po kolei:
