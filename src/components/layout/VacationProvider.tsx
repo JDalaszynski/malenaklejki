@@ -6,12 +6,12 @@ import {
   DEFAULT_VACATION_SETTINGS,
   resolveVacation,
   warsawToday,
+  type PublicVacationSettings,
   type ResolvedVacation,
-  type VacationSettings,
 } from "@/lib/settings/vacation";
 
 type VacationContextValue = {
-  settings: VacationSettings;
+  settings: PublicVacationSettings;
   /** Dzień, według którego stan przerwy policzył serwer. */
   serverToday: string;
 };
@@ -25,7 +25,11 @@ export function VacationProvider({
   settings,
   serverToday,
   children,
-}: VacationContextValue & { children: React.ReactNode }) {
+}: VacationContextValue & {
+  /** `never` zatrzymuje kompilację, gdy ktoś poda tu pełne ustawienia z bazy. */
+  settings: { updatedBy?: never };
+  children: React.ReactNode;
+}) {
   const value = useMemo(() => ({ settings, serverToday }), [settings, serverToday]);
   return <VacationContext.Provider value={value}>{children}</VacationContext.Provider>;
 }

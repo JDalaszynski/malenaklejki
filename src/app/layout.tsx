@@ -9,7 +9,8 @@ import { VacationBanner } from "@/components/layout/VacationBanner";
 import { CatalogProvider } from "@/components/layout/CatalogProvider";
 import { ShippingEstimateProvider } from "@/components/layout/ShippingEstimateProvider";
 import { VacationProvider } from "@/components/layout/VacationProvider";
-import { warsawToday } from "@/lib/settings/vacation";
+import { toPublicShippingEstimateSettings } from "@/lib/settings/shippingEstimate";
+import { toPublicVacationSettings, warsawToday } from "@/lib/settings/vacation";
 import { getShippingEstimateSettings } from "@/lib/settings/shippingEstimateStore";
 import { getVacationSettings } from "@/lib/settings/vacationStore";
 import { isCatalogVisible } from "@/lib/sheets/public";
@@ -190,8 +191,11 @@ export default async function RootLayout({
           </>
         )}
         <InteractiveBackground />
-        <VacationProvider settings={vacation} serverToday={warsawToday()}>
-          <ShippingEstimateProvider settings={shippingEstimate}>
+        <VacationProvider
+          settings={toPublicVacationSettings(vacation)}
+          serverToday={warsawToday()}
+        >
+          <ShippingEstimateProvider settings={toPublicShippingEstimateSettings(shippingEstimate)}>
             <CatalogProvider visible={catalogVisible}>
               <VacationBanner />
               {children}

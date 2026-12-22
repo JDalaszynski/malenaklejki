@@ -19,6 +19,25 @@ export type ShippingEstimateSettings = {
   updatedBy: string | null;
 };
 
+/** Sam rachunek terminu, bez informacji, kto i kiedy go zmienił — tyle widzi przeglądarka klienta. */
+export type PublicShippingEstimateSettings = Omit<
+  ShippingEstimateSettings,
+  "updatedAt" | "updatedBy"
+>;
+
+/** Pola wymieniamy pojedynczo z tego samego powodu co w `toPublicVacationSettings`. */
+export function toPublicShippingEstimateSettings(
+  settings: ShippingEstimateSettings
+): PublicShippingEstimateSettings {
+  return {
+    cutoffHour: settings.cutoffHour,
+    beforeMin: settings.beforeMin,
+    beforeMax: settings.beforeMax,
+    afterMin: settings.afterMin,
+    afterMax: settings.afterMax,
+  };
+}
+
 /** Wartości, z którymi sklep działał, zanim termin dało się ustawić w panelu. */
 export const DEFAULT_SHIPPING_ESTIMATE_SETTINGS: ShippingEstimateSettings = {
   cutoffHour: 12,
@@ -116,7 +135,7 @@ export type ShippingEstimate = {
  * Święta nie są uwzględniane — na czas wolnych dni służy przerwa urlopowa.
  */
 export function estimateShippingAt(
-  settings: ShippingEstimateSettings,
+  settings: PublicShippingEstimateSettings,
   warsawLocal: Date
 ): ShippingEstimate {
   const isWeekend = warsawLocal.getDay() === 0 || warsawLocal.getDay() === 6;
@@ -140,7 +159,7 @@ export function estimateShippingAt(
 
 /** To samo dla chwili „teraz" (albo podanego momentu) — tak liczy koszyk. */
 export function estimateShipping(
-  settings: ShippingEstimateSettings,
+  settings: PublicShippingEstimateSettings,
   now: Date = new Date()
 ): ShippingEstimate {
   const warsawLocal = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Warsaw" }));

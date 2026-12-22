@@ -31,6 +31,32 @@ export type VacationSettings = {
   updatedBy: string | null;
 };
 
+/**
+ * Ustawienia przerwy, które wolno wysłać do przeglądarki klienta — bez adresu
+ * osoby, która je zapisała. `updatedAt` zostaje, bo jest wersją baneru: po
+ * zmianie ustawień baner wraca także tym, którzy go zamknęli.
+ */
+export type PublicVacationSettings = Omit<VacationSettings, "updatedBy">;
+
+/**
+ * Pola wymieniamy pojedynczo: cokolwiek trafi do komponentu klienckiego, ląduje
+ * w kodzie strony, więc nowe pole ustawień ma się tam znaleźć tylko świadomie.
+ */
+export function toPublicVacationSettings(settings: VacationSettings): PublicVacationSettings {
+  return {
+    enabled: settings.enabled,
+    startsAt: settings.startsAt,
+    endsAt: settings.endsAt,
+    announceDaysBefore: settings.announceDaysBefore,
+    title: settings.title,
+    message: settings.message,
+    shippingNote: settings.shippingNote,
+    pauseOrders: settings.pauseOrders,
+    tone: settings.tone,
+    updatedAt: settings.updatedAt,
+  };
+}
+
 /** Tag pamięci podręcznej — po zapisie ustawień unieważniamy go w akcji serwerowej. */
 export const VACATION_CACHE_TAG = "ustawienia-przerwy";
 
@@ -218,7 +244,7 @@ function autoShippingNote(resumesAt: string | null): string {
  * rozjazd między nimi byłby dla klienta gorszy niż brak informacji.
  */
 export function resolveVacation(
-  settings: VacationSettings,
+  settings: PublicVacationSettings,
   /** Data odniesienia albo gotowy dzień `YYYY-MM-DD` (tak przekazuje go serwer do przeglądarki). */
   now: Date | string = new Date()
 ): ResolvedVacation {

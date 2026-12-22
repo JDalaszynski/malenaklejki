@@ -4,10 +4,10 @@ import { createContext, useContext } from "react";
 
 import {
   DEFAULT_SHIPPING_ESTIMATE_SETTINGS,
-  type ShippingEstimateSettings,
+  type PublicShippingEstimateSettings,
 } from "@/lib/settings/shippingEstimate";
 
-const ShippingEstimateContext = createContext<ShippingEstimateSettings>(
+const ShippingEstimateContext = createContext<PublicShippingEstimateSettings>(
   DEFAULT_SHIPPING_ESTIMATE_SETTINGS
 );
 
@@ -16,7 +16,8 @@ export function ShippingEstimateProvider({
   settings,
   children,
 }: {
-  settings: ShippingEstimateSettings;
+  /** `never` zatrzymuje kompilację, gdy ktoś poda tu pełne ustawienia z bazy. */
+  settings: PublicShippingEstimateSettings & { updatedBy?: never };
   children: React.ReactNode;
 }) {
   return (
@@ -24,6 +25,6 @@ export function ShippingEstimateProvider({
   );
 }
 
-export function useShippingEstimateSettings(): ShippingEstimateSettings {
+export function useShippingEstimateSettings(): PublicShippingEstimateSettings {
   return useContext(ShippingEstimateContext);
 }
