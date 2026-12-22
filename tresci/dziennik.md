@@ -7,6 +7,20 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-22 - /tresc wlepki-dla-artystow: „jak zrobić własne wlepy” zamiast fraz zakupowych (polecenie Jakuba z panelu)
+
+**Co się zmieniło:** `/blog/wklepki-i-wlepy-z-wlasnym-nadrukiem-dla-artystow-i-spolecznosci` (P0, `zmieniono` i `updated` = 2026-12-22). Title i H1 „Własne wlepy i wlepki z nadrukiem: jak zrobić i ile kosztują” (60 znaków + dopisek szablonu; było „Wlepki z własnym nadrukiem dla artystów i fanów, 59 zł/A4”), nowy opis meta (154 znaki). Pierwszy akapit odpowiada na „własne wlepy”, link do landingu w drugim. Nowe H2 „Jak zrobić własne wlepki?” (grafika, rozdzielczość w pikselach, napis, tło, format). Cena w pierwszym zdaniu sekcji z cennikiem, w tabeli zastosowanie zamiast powtórzonej ceny arkusza, nowe „kiedy to się nie opłaca”. H2 o artystach, zespołach i streamerach zamiast „Dla kogo”. FAQ: nowe pytania o logo zespołu i legalność wlepek. Usunięte sformułowania spoza `facts.md`: „wytrzymuje codzienny dotyk” i „jeden z najtańszych sposobów”; wyklejanie bram koncertowych też zniknęło.
+
+**Dlaczego:** pilny sygnał, z którego panel pozwolił zlecić poprawę, zniknął po odświeżeniu danych 22.12 (28 dni: 694 wyświetlenia wobec 793; w skanie został tylko dopisek w title, sprawa D1). Zapytania pokazują co innego (GSC 22.11-19.12.2026): frazy zakupowe przejął landing `/wlepki-na-zamowienie` („wlepki na zamówienie” 328 wyświetleń, poz. 7,2, wobec 52 i poz. 22,5 na wpisie), czyli rozdział intencji z B2 działa. Wpis miał 4 kliknięcia, CTR 0,6%, poz. 10,9 i 0 kliknięć na „własne wlepy” (14, poz. 11,4), „wlepy z własnym nadrukiem” (13, poz. 14,2) i „wlepki z własnym nadrukiem” (21, poz. 15,6). Na „jak zrobić wlepki”, której jest właścicielem, nie odpowiadał.
+
+**Rozpoznanie 22.12.2026:** podpowiedzi Google: „jak zrobić własne wlepy”, „jak zrobić własne wlepki”, „stworz wlasne wlepy”. „Więcej pytań” na „co to są wlepki”: „Czy wlepki są legalne?”, „Jak się robi wlepy?”. Przegląd od AI cytuje malenaklejki.pl na „własne wlepy” (ten wpis) i na „jak zrobić (własne) wlepki/wlepy”. Art. 63a Kodeksu wykroczeń: lexlege.pl, stan prawny 22.12.2026; przepis nie wymienia naklejek wprost, dlatego „może to być wykroczenie”.
+
+**Baza fraz:** „druk wlepek”, „produkcja wlepek” i „vlepki kibicowskie na zamówienie” przeniesione do `wlepki-na-zamowienie`, „wlepki klubowe” do `vlepki-kibicowskie` (tam pokazuje je Google, liczby w CSV). „Jak zrobić wlepki” jest teraz wspierająca. Dodane warianty: „jak zrobić własne wlepy”, „jak zrobić własne wlepki”, „czy wlepki są legalne” i jedno pytanie AI. Fraza główna bez zmian.
+
+**Sąsiedzi:** nowy link z wpisu o programie do naklejek kotwicą „jak zrobić własne wlepy”; z tego wpisu do poradnika kibicowskiego kotwicą „jak zrobić vlepki kibicowskie” (Google pokazuje tu wpis dla artystów: 12 wyświetleń wobec 4). `zmieniono` sąsiadów bez zmian.
+
+**Kiedy ocenić:** title i opis - pierwszy sygnał od 2027-01-05, pełny odczyt CTR od 2027-01-19. Pozycja „własne wlepy” i „jak zrobić własne wlepy” od ok. 2027-02-20. Dalszy spadek wyświetleń na „wlepki na zamówienie” na tym wpisie jest pożądany, o ile rośnie landing.
+
 ## 2026-12-22 - naklejki-w-telefonie: sekcja o dodawaniu naklejki na zdjęcie (polecenie Jakuba)
 
 **Co się zmieniło:** `/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki` - nowe H2 „Naklejki na zdjęcia w telefonie - jak dodać naklejkę do zdjęcia?” z H3 dla iPhone'a (Oznaczenia, „Dodaj naklejkę”) i Samsunga (Galeria, ołówek, ikona buźki) oraz przejściem do kreatora. Title, H1 i opis bez zmian.

@@ -13,7 +13,7 @@ cta_text: "Zrób własne naklejki"
 
 Najprostszy sposób, żeby zrobić własne naklejki, to wgrać gotowy obraz do internetowego programu do robienia naklejek, wybrać kształt cięcia i zamówić wydruk - jeden arkusz A4 kosztuje stałe **59,00 zł**, bez minimalnego nakładu. Zanim wyślesz plik, sprawdź nasz przewodnik o [drukowaniu naklejek online](/blog/drukowanie-naklejek-online-na-co-zwrocic-uwage-przed-wysylka-projektu), żeby wydruk wyszedł ostro. A jeśli masz już grafikę pod ręką - [zrób własne naklejki](/) prosto w przeglądarce: wgraj obraz, a kreator sam usunie tło i wytnie naklejkę po jej kształcie.
 
-Ten poradnik pokazuje wszystkie drogi - od domowego druku po tworzenie naklejek w narzędziu online - żebyś wybrał metodę pasującą do Twojego sprzętu i potrzeb. Jeśli działasz wyłącznie na smartfonie, zajrzyj do osobnego artykułu o tym, [jak zrobić naklejki w telefonie](/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki).
+Ten poradnik pokazuje wszystkie drogi - od domowego druku po tworzenie naklejek w narzędziu online - żebyś wybrał metodę pasującą do Twojego sprzętu i potrzeb. Jeśli działasz wyłącznie na smartfonie, zajrzyj do osobnego artykułu o tym, [jak zrobić naklejki w telefonie](/blog/jak-zrobic-wlasne-naklejki-w-telefonie-proste-aplikacje-i-triki). A gdy chcesz naklejki do rozdawania ze swoim znakiem, sprawdź, [jak zrobić własne wlepy](/blog/wklepki-i-wlepy-z-wlasnym-nadrukiem-dla-artystow-i-spolecznosci).
 
 ## Jak zrobić własne naklejki? Trzy metody: DIY, druk lokalny i program online
 

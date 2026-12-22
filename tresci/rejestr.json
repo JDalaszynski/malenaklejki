@@ -566,17 +566,19 @@
       "typ": "wpis",
       "sciezka": "/blog/wklepki-i-wlepy-z-wlasnym-nadrukiem-dla-artystow-i-spolecznosci",
       "plik": "src/content/blog/wklepki-i-wlepy-z-wlasnym-nadrukiem-dla-artystow-i-spolecznosci.md",
-      "tytul": "Wlepki z własnym nadrukiem dla artystów i fanów, 59 zł/A4",
+      "tytul": "Własne wlepy i wlepki z nadrukiem: jak zrobić i ile kosztują",
       "nazwa": "Wlepki dla artystów",
-      "zajawka": "Wlepki z własnym nadrukiem dla artystów i fanklubów: 59,00 zł za arkusz A4, bez minimalnego nakładu, cięcie po obrysie i pojedyncze sztuki do rozdania.",
+      "zajawka": "Jak zrobić własne wlepy: grafika, rozmiar, cięcie po obrysie. 59,00 zł brutto za arkusz A4, bez minimalnego nakładu, pojedyncze sztuki do rozdania.",
       "fraza": "własne wlepy",
       "frazy": [
         "wlepy z własnym nadrukiem",
+        "jak zrobić wlepki",
         "wlepki dla artystów",
         "co to są wlepki"
       ],
       "pytania_ai": [
-        "Co to są wlepki i jak zamówić je z własną grafiką w małej ilości?"
+        "Co to są wlepki i jak zamówić je z własną grafiką w małej ilości?",
+        "Jak zrobić własne wlepy z własnej grafiki?"
       ],
       "intencja": "informacyjna",
       "potrzeba": "Chce wiedzieć, czym są wlepki, jak je wykorzystać jako artysta albo społeczność i ile kosztuje mała seria.",
@@ -593,7 +595,7 @@
       "priorytet": "P0",
       "status": "opublikowane",
       "opublikowano": "2026-07-19",
-      "zmieniono": "2026-11-19",
+      "zmieniono": "2026-12-22",
       "zgloszenia": {
         "indexnow": "2026-11-19",
         "gsc": "2026-11-20"
