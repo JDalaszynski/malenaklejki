@@ -19,6 +19,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Sąsiedzi:** nowy link z wpisu o programie do naklejek kotwicą „jak zrobić własne wlepy”; z tego wpisu do poradnika kibicowskiego kotwicą „jak zrobić vlepki kibicowskie” (Google pokazuje tu wpis dla artystów: 12 wyświetleń wobec 4). `zmieniono` sąsiadów bez zmian.
 
+**Zgłoszenia:** commit b386b85 nie wdrożył się (Vercel nie pobrał fontu Nunito z Google, ten sam przejściowy błąd co 5.10), ponowienie 8bc4958 jest na produkcji 22.12. IndexNow 200 OK 22.12 dwa razy: pierwsza wysyłka poszła jeszcze przy starej wersji, bo `tresci:zglos --czekaj` sprawdza tylko kod 200, a nie nową treść. **GSC do ponowienia od 2026-12-23:** „Przekroczono limit” przy próbie o północy; `zgloszenia.gsc` zostaje 2026-11-20.
+
 **Kiedy ocenić:** title i opis - pierwszy sygnał od 2027-01-05, pełny odczyt CTR od 2027-01-19. Pozycja „własne wlepy” i „jak zrobić własne wlepy” od ok. 2027-02-20. Dalszy spadek wyświetleń na „wlepki na zamówienie” na tym wpisie jest pożądany, o ile rośnie landing.
 
 ## 2026-12-22 - naklejki-w-telefonie: sekcja o dodawaniu naklejki na zdjęcie (polecenie Jakuba)
