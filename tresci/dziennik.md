@@ -7,6 +7,10 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-23 - tresci:zglos czeka na udane wdrożenie (polecenie Jakuba)
+
+`npm run tresci:zglos` sprawdza teraz status wdrożenia commita w Vercelu (publiczne API GitHuba) oraz tytuł i datę zmiany wpisu na produkcji. Przy nieudanym buildzie, braku pusha, zmianach bez commita albo starej wersji strony kończy się kodem 2 i nie wysyła IndexNow. Powód: 22.12 po nieudanym buildzie b386b85 skrypt zgłosił starą wersję wpisu o wlepkach. Test na tym samym commicie: odmowa po niecałej sekundzie.
+
 ## 2026-12-22 - /tresc wlepki-dla-artystow: „jak zrobić własne wlepy” zamiast fraz zakupowych (polecenie Jakuba z panelu)
 
 **Co się zmieniło:** `/blog/wklepki-i-wlepy-z-wlasnym-nadrukiem-dla-artystow-i-spolecznosci` (P0, `zmieniono` i `updated` = 2026-12-22). Title i H1 „Własne wlepy i wlepki z nadrukiem: jak zrobić i ile kosztują” (60 znaków + dopisek szablonu; było „Wlepki z własnym nadrukiem dla artystów i fanów, 59 zł/A4”), nowy opis meta (154 znaki). Pierwszy akapit odpowiada na „własne wlepy”, link do landingu w drugim. Nowe H2 „Jak zrobić własne wlepki?” (grafika, rozdzielczość w pikselach, napis, tło, format). Cena w pierwszym zdaniu sekcji z cennikiem, w tabeli zastosowanie zamiast powtórzonej ceny arkusza, nowe „kiedy to się nie opłaca”. H2 o artystach, zespołach i streamerach zamiast „Dla kogo”. FAQ: nowe pytania o logo zespołu i legalność wlepek. Usunięte sformułowania spoza `facts.md`: „wytrzymuje codzienny dotyk” i „jeden z najtańszych sposobów”; wyklejanie bram koncertowych też zniknęło.

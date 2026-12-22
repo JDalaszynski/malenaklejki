@@ -86,7 +86,7 @@ Identyfikatory w rejestrze nigdy się nie zmieniają. Po wykonaniu zadania popra
 | `npm run tresci:sprawdz` | Bramka: rejestr, pliki, daty w sitemapie i frontmatterze, baza fraz, zakazane słowa |
 | `npm run build`, potem `npm run tresci:frazy [-- --sprawdz <ścieżki>]` | Skan stron: gdzie stoi każda fraza, braki, kolizje, liczby, sygnały, kandydaci |
 | `npm run tresci:zamowienia` | Opłacone zamówienia według strony wejścia (odczyt Firestore, plik poza gitem) |
-| `npm run tresci:zglos -- [--czekaj] [--nowa] [--gsc] <ścieżki>` | Kontrola produkcji, IndexNow, data w rejestrze, adresy do GSC |
+| `npm run tresci:zglos -- [--czekaj] [--nowa] [--gsc] <ścieżki>` | Udane wdrożenie commita, kontrola produkcji, IndexNow, data w rejestrze, adresy do GSC |
 | `node scripts/generuj-llms-txt.mjs` | `public/llms.txt` i `llms-full.txt` po każdej publikacji |
 | W `~/Desktop/jdalaszynski`: `npm run panel:dane-tresci -- --project malenaklejki` | GSC i GA4 według strony i zapytania do `tresci/dane-google.json` (tylko odczyt Google) |
 | W `~/Desktop/jdalaszynski`: `npm run panel:tresci -- --project malenaklejki`, `npm run panel:frazy -- --project malenaklejki [--zmiany\|--check]` | Publikacja rejestru i bazy do panelu, odczyt zmian fraz od Jakuba |

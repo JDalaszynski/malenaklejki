@@ -7,15 +7,23 @@
 //   npm run tresci:zglos -- --sprawdz /blog/x                       tylko kontrola, bez IndexNow i zapisu
 //   ... --gsc                                                       wypisuje adresy do „Sprawdź dowolny URL” w GSC
 //
-// Kontrola: 200, brak `noindex`, canonical na siebie, <title>, adres w sitemapie.
-// Bez pętli po produkcji: z `--czekaj` pierwsze wejście po 2 min, potem najwyżej
-// 3 kolejne co 90 s. Po zgłoszeniu zapisuje datę w `zgloszenia.indexnow` pozycji rejestru.
+//   ... --commit <sha>                                              czeka na ten commit zamiast HEAD
+//
+// Najpierw wdrożenie: status commita HEAD (albo nowszego na origin/main) z publicznego API
+// GitHuba, do którego Vercel wpisuje wynik buildu. Sam kod 200 nie wystarcza, bo po nieudanym
+// buildzie produkcja dalej podaje poprzednią wersję (tak było 22.12.2026). Bez udanego
+// wdrożenia nie ma IndexNow. Z `--czekaj` pyta co 30 s, najwyżej 10 min.
+// Potem kontrola strony: 200, brak `noindex`, canonical na siebie, <title>, adres w sitemapie,
+// a przy wpisie także tytuł i data zmiany z pliku. Po zgłoszeniu zapisuje datę
+// w `zgloszenia.indexnow` pozycji rejestru. Kody wyjścia: 1 - złe wywołanie albo IndexNow, 2 - nie zgłoszono.
 // Klucz IndexNow to plik public/ping-sitemap.txt (jawny z założenia).
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("../..", import.meta.url).pathname;
 const ADRES = "https://www.malenaklejki.pl";
+const REPO = "JDalaszynski/malenaklejki";
 const REJESTR = join(root, "tresci/rejestr.json");
 const KLUCZ = readFileSync(join(root, "public/ping-sitemap.txt"), "utf8").trim();
 
@@ -24,6 +32,7 @@ const czekaj = arg.includes("--czekaj");
 const nowa = arg.includes("--nowa");
 const tylkoSprawdz = arg.includes("--sprawdz");
 const gsc = arg.includes("--gsc");
+const commitArg = arg.includes("--commit") ? arg[arg.indexOf("--commit") + 1] : "HEAD";
 const podane = arg.filter((a) => a.startsWith("/"));
 if (!podane.length) {
   console.error("Podaj ścieżki, np. npm run tresci:zglos -- --nowa /blog/naklejki-walentynkowe");
@@ -34,6 +43,98 @@ const sciezki = [...new Set([...podane, ...(nowa && podane.some((s) => s.startsW
 
 const pauza = (s) => new Promise((r) => setTimeout(r, s * 1000));
 const dzis = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
+
+// ---------------------------------------------------------------------------
+// Wdrożenie commita
+// ---------------------------------------------------------------------------
+
+const git = (...a) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+
+function odmowa(powod) {
+  console.error(`✗ ${powod}\n\nNie zgłaszam: IndexNow i GSC dopiero, gdy nowa wersja jest na produkcji.`);
+  process.exit(2);
+}
+
+/** Commit, który ma być na produkcji, i nowszy czubek origin/main, jeśli go zawiera. */
+function commityDoSprawdzenia() {
+  let sha;
+  try {
+    sha = git("rev-parse", "--verify", `${commitArg}^{commit}`);
+  } catch {
+    console.error(`Nie ma commita „${commitArg}”.`);
+    process.exit(1);
+  }
+  try {
+    git("fetch", "--quiet", "origin", "main");
+  } catch {
+    console.log("Nie udało się pobrać origin/main - korzystam z ostatniego znanego stanu.");
+  }
+  try {
+    git("merge-base", "--is-ancestor", sha, "origin/main");
+  } catch {
+    odmowa(`commit ${sha.slice(0, 7)} nie jest na origin/main - najpierw push`);
+  }
+  return [...new Set([git("rev-parse", "origin/main"), sha])];
+}
+
+/** `success`, `pending`, `failure` albo `error` z Vercela; `nieznany`, gdy API nie odpowiada. */
+async function stanWdrozenia(sha) {
+  try {
+    const odp = await fetch(`https://api.github.com/repos/${REPO}/commits/${sha}/status`, { headers: { Accept: "application/vnd.github+json", "User-Agent": "malenaklejki-zglos/1.0" } });
+    if (!odp.ok) return { stan: "nieznany", opis: `API GitHuba: ${odp.status}` };
+    const vercel = (await odp.json()).statuses.find((x) => x.context.startsWith("Vercel"));
+    return vercel ? { stan: vercel.state, opis: vercel.description ?? "" } : { stan: "pending", opis: "Vercel jeszcze nie zaczął" };
+  } catch (e) {
+    return { stan: "nieznany", opis: e.message };
+  }
+}
+
+async function czekajNaWdrozenie() {
+  const niezapisane = git("status", "--porcelain", "--", ...pliki());
+  if (niezapisane) odmowa(`strona ma zmiany bez commita:\n${niezapisane}`);
+  const commity = commityDoSprawdzenia();
+  const proby = czekaj ? 21 : 1;
+  let stany = [];
+  for (let i = 0; i < proby; i++) {
+    if (i) await pauza(30);
+    stany = [];
+    for (const sha of commity) stany.push({ sha: sha.slice(0, 7), ...(await stanWdrozenia(sha)) });
+    const udany = stany.find((x) => x.stan === "success");
+    if (udany) return console.log(`✓ wdrożenie ${udany.sha}`);
+    if (stany.every((x) => x.stan === "failure" || x.stan === "error")) {
+      odmowa(`wdrożenie ${stany[0].sha} nie powiodło się, na produkcji jest poprzednia wersja: ${stany[0].opis}\n  Przy błędzie next/font/google ponów push, przy innym popraw build.`);
+    }
+    if (czekaj && i % 4 === 0) console.log(`Czekam na wdrożenie ${stany[0].sha}: ${stany[0].stan} (${stany[0].opis})…`);
+  }
+  odmowa(`wdrożenie ${stany[0].sha} niepotwierdzone: ${stany[0].stan} (${stany[0].opis}). ${czekaj ? "Sprawdź Vercel." : "Dodaj --czekaj albo ponów później."}`);
+}
+
+// ---------------------------------------------------------------------------
+// Strona na produkcji
+// ---------------------------------------------------------------------------
+
+const plikStrony = (s) => (s.startsWith("/blog/") ? `src/content/blog/${s.slice(6)}.md` : `src/app${s === "/" ? "" : s}/page.tsx`);
+function pliki() {
+  const istniejace = sciezki.map(plikStrony).filter((p) => existsSync(join(root, p)));
+  return istniejace.length ? istniejace : ["src"];
+}
+
+const bezEncji = (t) => t.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+/** Czy produkcja podaje tytuł i datę zmiany wpisu z pliku. */
+function staraWersja(sciezka, html) {
+  const plik = join(root, plikStrony(sciezka));
+  if (!sciezka.startsWith("/blog/") || !existsSync(plik)) return [];
+  const fm = readFileSync(plik, "utf8").match(/^---([\s\S]*?)---/)?.[1] ?? "";
+  const pole = (n) => fm.match(new RegExp(`^${n}:\\s*(["']?)(.*?)\\1\\s*$`, "m"))?.[2].replace(/\\"/g, '"');
+  const tytul = pole("title");
+  const data = pole("updated") || pole("date");
+  const bledy = [];
+  const naStronie = bezEncji(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+  if (tytul && !naStronie.startsWith(tytul)) bledy.push(`stara wersja: title „${naStronie}” zamiast „${tytul}”`);
+  if (data && !html.includes(`"dateModified":"${data}`)) bledy.push(`stara wersja: brak dateModified ${data}`);
+  return bledy;
+}
 
 async function kontrola(sciezka, mapa) {
   const url = `${ADRES}${sciezka}`;
@@ -47,6 +148,7 @@ async function kontrola(sciezka, mapa) {
   if (html && /<meta name="robots" content="[^"]*noindex/i.test(html)) bledy.push("meta robots noindex");
   if (html && (!canonical || new URL(canonical, ADRES).href.replace(/\/$/, "") !== url.replace(/\/$/, ""))) bledy.push(`canonical ${canonical ?? "brak"} zamiast ${url}`);
   if (html && !/<title>[^<]+<\/title>/.test(html)) bledy.push("brak <title>");
+  if (html) bledy.push(...staraWersja(sciezka, html));
   const bezUkosnika = url.replace(/\/$/, "");
   if (!mapa.includes(`<loc>${bezUkosnika}</loc>`) && !mapa.includes(`<loc>${bezUkosnika}/</loc>`)) bledy.push("brak w sitemap.xml");
   return bledy;
@@ -59,14 +161,13 @@ async function sprawdzWszystkie() {
   return wynik;
 }
 
+await czekajNaWdrozenie();
+
+// Po udanym buildzie domena przełącza się w kilka sekund, stąd najwyżej 3 wejścia co 20 s.
 let wynik;
-const proby = czekaj ? 4 : 1;
+const proby = czekaj ? 3 : 1;
 for (let i = 0; i < proby; i++) {
-  if (czekaj) {
-    const s = i === 0 ? 120 : 90;
-    console.log(`Czekam ${s} s na wdrożenie (próba ${i + 1} z ${proby})…`);
-    await pauza(s);
-  }
+  if (i) await pauza(20);
   wynik = await sprawdzWszystkie();
   if (Object.values(wynik).every((b) => !b.length)) break;
   if (Object.values(wynik).some((b) => b.some((x) => x.startsWith("403")))) break;
