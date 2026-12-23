@@ -58,6 +58,32 @@ Rytm Fazy 4 zostaje: **1-2 nowe strony i 3-4 realne aktualizacje miesięcznie**.
 
 Nowe strony do lutego: `/prezent-dla-kociary` (opublikowany 28.11 na polecenie Jakuba, mimo harmonogramu bez nowych stron 29.11-24.12), `prezent-z-psem-lub-kotem` jako landing `/prezent-dla-psiary` (od 28.12) i `naklejki-walentynkowe` (okno 5-20.01.2027), a z segmentu K7 hub `/etykiety-na-butelki` i poradnik `/blog/jak-zrobic-etykiete-na-butelke` (opublikowane 14.12.2026 na polecenie Jakuba „przejdź do realizacji”, bez obietnic czekających na D6), wpis o świadku (od 1.02) i `/etykieta-na-whisky` (od 15.02) - rytm 1-2 nowe strony miesięcznie zostaje: styczeń walentynki i hub, luty świadek i whisky. Etykiety na kosmetyki i świece (B6) czekają, aż `/etykiety-na-sloiki` wyjdzie z pozycji 20+, żeby nie rozpraszać klastra. Pomysły bez danych (landing na laptopa, Z3 dla zniczy, gotowy zestaw dla graczy) wracają przy przeglądzie, gdy GSC pokaże popyt.
 
+### Seria wiosenna 2027 (plan z 23.12.2026, zlecenie Jakuba)
+
+Dwa nowe wpisy, oba w marcu. Styczeń (`/prezent-dla-psiary`, walentynki) i luty (świadek, whisky) mają już po dwie nowe strony, a rytm to 1-2 miesięcznie (decyzja 7). Jeśli luty się przesunie, pierwszeństwo ma wpis komunijny, bo ma sztywny sezon, a whisky może przejść na kwiecień.
+
+| Miejsce | Wpis | Fraza główna | Filar | Okno | Popyt (Planer 23.12.2026, PL, gru 2025 - lis 2026) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 20 | `/blog/naklejki-komunijne` | naklejki komunijne | `/fotonaklejki` | 1-20.03.2027 | „naklejki komunijne” i „naklejki na ciasto komunia” po 100-1 tys., „podziękowania dla gości komunia” 1-10 tys. |
+| 21 | `/blog/etykiety-na-miod` | etykiety na miód | `/etykiety-na-sloiki` | 15.03-30.04.2027 | „etykiety na miód”, „…personalizowane” i „naklejki na miód” po 100-1 tys., „etykieta na miód wymagania” 10-100 |
+
+Dlaczego te dwa: komunia i chrzest nie mają strony, sezon to maj, a wpis daje landingowi `/fotonaklejki` (poz. 6,3) nową okazję. Miód ma wyraźną intencję zakupową i pytanie „co musi być na etykiecie”, na które odpowiadamy z urzędowego źródła, a jego filar `/etykiety-na-sloiki` wyszedł z poz. 23,7 na 14,7 i potrzebuje wsparcia, żeby wejść na pierwszą stronę. Oba tematy pokazują to samo, w czym arkusz jest mocny: kilka różnych wzorów w krótkiej serii. Wpisy linkują do siebie przez słoiczek z miodem jako podziękowanie dla gości.
+
+Trzy tematy załatwia poprawa istniejącej strony, bo nowy wpis podzieliłby intencję: „naklejki na ciasto weselne” i „naklejki na koperty” na wpisie ślubnym (miejsce 16, od 1.02), „naklejki na wymiar” na `/naklejki-die-cut` (13, od 27.01), „naklejki na laptopa” na istniejącym wpisie (12).
+
+Odrzucone 23.12.2026:
+
+- **Naklejki na kask** (1-10 tys.): `facts.md` nie mówi nic o wypukłej skorupie ani o kleju i kasku, a producenci kasków ostrzegają przed naklejaniem. Czeka na D7.
+- **Kubek, bidon, termos** (po 100-1 tys.): powierzchnia walcowa i mycie bez faktów w `facts.md`; bidon dziecięcy zostaje pomysłem na lipiec 2027.
+- **Wieczór panieński** (10-100): wyniki i podpowiedzi to głównie etykiety na butelki, a segment K7 ma już świadka i whisky.
+- **Urodziny dziecka** (100-1 tys., wersje personalizowane brak danych): tanie gotowe paczki, na Allegro 23.12 zero kupujących naklejki z imieniem. Roczek jest częścią wpisu komunijnego.
+- **Walizka** (1-10 tys.): gotowe paczki wzorów i ścieranie, którego nie obiecujemy.
+- **Naklejki patriotyczne** (100-1 tys.): gotowe wzory i symbole chronione.
+- **Naklejki na sprzedaż**: brak danych w Planerze, 16 wyświetleń w GSC.
+- **Drugi wpis o kodach QR i wpis do `/prezent-dla-kociary`**: powieliłyby intencję landingów.
+
+Kwiecień ma jedno wolne miejsce. Kandydaci: kask (jeśli D7 = tak) albo etykiety na kosmetyki i świece (B6). Warunek B6 jest spełniony (`/etykiety-na-sloiki` poz. 14,7, a miało wyjść z 20+), popyt też: „etykiety na świece” i „etykiety na kosmetyki” po 100-1 tys. Decyzja o wznowieniu przy najbliższym `/przeglad-tresci`.
+
 ## 4. Decyzje Jakuba
 
 | # | Decyzja | Rekomendacja | Co da |
@@ -68,6 +94,7 @@ Nowe strony do lutego: `/prezent-dla-kociary` (opublikowany 28.11 na polecenie J
 | D4 | Warunki zapytania o etykietę na butelkę (segment K7) | **Przyjęte 11.12.2026.** Biały obrys, ułożenie na arkuszu i prosty napis (imię, wiek, data, pytanie) na grafice albo zdjęciu klienta bez dopłaty do arkusza 59 zł; projekt od zera dalej przez `/zamow-projekt`. Odpowiedź w ciągu 1 dnia roboczego. Po 10 pierwszych zapytaniach policzyć czas pracy i wrócić do decyzji | Hub i `/etykieta-na-whisky` mogą obiecać przygotowanie pliku; pojedyncza etykieta nie przegrywa ceną z Allegro przez dopłatę |
 | D5 | Formularz zapytania na stronach segmentu K7 (nowy komponent i rodzaj wiadomości w `src/app/actions/contact.ts`) | **Przyjęte i zbudowane 11.12.2026:** komponent `LabelInquiryForm` (`src/components/contact/`), akcja `sendLabelInquiry`, rodzaj „Etykieta na butelkę” w `/admin/formularz`. Pola: e-mail, okazja, butelka i pojemność, tekst na etykiecie, czy jest grafika albo zdjęcie, uwagi; zapis w `formMessages` jako „etykieta” z adresem strony, widoczny w `/admin/formularz`; kotwica `#zapytanie` | Główne CTA segmentu i pomiar zapytań według strony. Bez niego zostaje `/zamow-projekt` (projekt od 100 zł - inna oferta) |
 | D6 | Fakty o etykietach na butelki (`facts.md`) | Potwierdzić: (a) walcowa część butelki tak, szyjka i bark nie; (b) zamrażarka, kubełek z lodem, skroplona woda; (c) maksymalny wymiar naklejki 19 cm | FAQ i sekcja „jak zmierzyć butelkę” w hubie bez zgadywania |
+| D7 | Naklejki na kask: czy i jak o nich pisać (`facts.md`), zadane 23.12.2026 | Najpierw próba na własnym kasku: mała naklejka i większa na wypukłej skorupie, po tygodniu sprawdzić brzegi. Jeśli trzyma: piszemy tylko o małych naklejkach, z zastrzeżeniem „sprawdź instrukcję kasku, producent może zabronić naklejania”, bez słowa o bezpieczeństwie. Jeśli nie: tematu nie ma, a zdanie o kasku znika z wpisu o motocyklach | „naklejki na kask” i „naklejki na kask motocyklowy” po 1-10 tys. (Planer 23.12.2026): wpis `/blog/naklejki-na-kask` w kwietniu. Do poprawy niezależnie od decyzji: FAQ wpisu o motocyklach obiecuje, że naklejki na kasku „pozostaną całkowicie bezpieczne” |
 
 Zmiany na stronie głównej i w szablonach agent robi tylko po wyraźnym „tak” (`tresci/system.md`, sekcja 7).
 

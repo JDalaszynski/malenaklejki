@@ -1,6 +1,6 @@
 {
   "projekt": "malenaklejki",
-  "zaktualizowano": "2026-12-22",
+  "zaktualizowano": "2026-12-23",
   "opis": "Rejestr treści MałeNaklejki: landingi i wpisy opublikowane, kolejka nowych stron i zadania poprawy opublikowanych. Jedno źródło dla agenta treści (/tresc, /frazy, /przeglad-tresci) i panelu (Treści, Frazy). Pola opisuje tresci/system.md, sekcja 2.",
   "segmenty": {
     "wszyscy": "Wszyscy klienci",
@@ -226,6 +226,17 @@
       "zgloszenia": {
         "indexnow": "2026-11-28",
         "gsc": "2026-11-29"
+      },
+      "zadanie": {
+        "rodzaj": "frazy",
+        "tytul": "Przejąć „naklejki na wymiar” i „naklejki z własnym kształtem”",
+        "powod": "GSC 22.09-20.12.2026: „naklejki na wymiar” 60 wyświetleń, poz. 30,4, „naklejki z własnym kształtem” 10, poz. 22,5 - Google pokazuje stronę główną, bo żadna strona nie odpowiada na te frazy. Planer 23.12.2026: „naklejki na wymiar” 100-1 tys. Intencja jest zakupowa (wyniki to drukarnie i kreatory), więc właścicielem ma być landing, a nie nowy wpis. Landing: 734 wyświetlenia, poz. 15,6.",
+        "teza": "Nowe H2 „Naklejki na wymiar i we własnym kształcie”: rozmiar każdej naklejki ustawiasz w kreatorze, kształt wyznacza obrys grafiki albo wybrana figura, na arkuszu mieszczą się różne wymiary. Tabela lub krótka lista „mam kształt - mam wymiar - mam jedno i drugie” i pytanie w FAQ o maksymalny wymiar (19 cm czeka na D6c: do odpowiedzi bez nowej liczby). Fraza w opisie meta, jeśli się zmieści. Linki z wpisu o rozmiarze naklejki i z die-cut i kiss-cut kotwicą „naklejki na wymiar”. Nie wcześniej niż 60 dni po pogłębieniu z 28.11.",
+        "priorytet": "P1",
+        "kolejnosc": 13,
+        "od": "2027-01-27",
+        "zrodlo": "zlecenie Jakuba z panelu 2026-12-23 (seria wpisów)",
+        "dodano": "2026-12-23"
       }
     },
     {
@@ -1471,7 +1482,18 @@
       "status": "opublikowane",
       "opublikowano": "2026-07-28",
       "zmieniono": "2026-08-30",
-      "zgloszenia": {}
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "frazy",
+        "tytul": "Dodać naklejki na ciasto weselne i poprawić zdania spoza faktów przed sezonem ślubnym",
+        "powod": "GSC 22.09-20.12.2026: 547 wyświetleń, 2 kliknięcia, CTR 0,4%, poz. 8,8; ostatnie 28 dni 403 wobec 135. „Naklejki na koperty” 42 wyświetlenia, poz. 11,2. Planer 23.12.2026: „naklejki na ciasto weselne”, „naklejki ślubne” i „naklejki na koperty” po 100-1 tys., a słowa „ciasto” na stronie nie ma. Osobny wpis o cieście weselnym konkurowałby z tą stroną.",
+        "teza": "Nowe H2 „Naklejki na ciasto weselne”: naklejka na pudełko dla gości (nigdy na jedzenie), imiona i data, rozmiar pod wieczko, bez obietnic odporności na tłuszcz. „Naklejki na koperty” i „naklejki ślubne” w pierwszym akapicie i jednym H2, title i opis pod kliknięcie. Uczciwie: przy setkach identycznych sztuk paczka bywa tańsza, arkusz wygrywa przy kilku wzorach naraz. Poprawić zdania, których nie ma w facts.md: etykieta „nie odklei się w lodówce ani nie rozmoknie od pary” i podobne o chłodzie. Usunąć wrażenie, że wszystkie wzory trzeba zebrać w jednym pliku: do kreatora wgrywa się je po kolei. Link do wpisu o naklejkach komunijnych po jego publikacji.",
+        "priorytet": "P1",
+        "kolejnosc": 16,
+        "od": "2027-02-01",
+        "zrodlo": "zlecenie Jakuba z panelu 2026-12-23 (seria wpisów)",
+        "dodano": "2026-12-23"
+      }
     },
     {
       "id": "naklejki-gamingowe",
@@ -1631,7 +1653,17 @@
       "status": "opublikowane",
       "opublikowano": "2026-07-06",
       "zmieniono": "2026-07-06",
-      "zgloszenia": {}
+      "zgloszenia": {},
+      "zadanie": {
+        "rodzaj": "poglebienie",
+        "tytul": "Naklejki na laptopa: własny nadruk i kilka wzorów na arkuszu zamiast ogólnego „wyraź siebie”",
+        "powod": "GSC 22.09-20.12.2026: 9 wyświetleń, poz. 6,8, 0 kliknięć, choć „naklejki na laptopa” ma w Planerze 1-10 tys. wyszukiwań miesięcznie (odczyt 23.12.2026, przedział). Wpis bez zmian od 6.07. Nowy wpis na tę frazę powieliłby intencję, a wyniki Google na nią to głównie okleiny na całą pokrywę i gotowe paczki, których nie sprzedajemy.",
+        "teza": "Celować w „z własnym nadrukiem” i „własny projekt”, nie w samą frazę ogólną. Title i pierwszy akapit: małe naklejki z własną grafiką, logo albo cytatem, kilka wzorów na jednym arkuszu A4. Dodać tabelę „gdzie na laptopie - rozmiar - kształt”, zdanie, czego nie robimy (okleina na całą pokrywę, gotowe paczki wzorów), i link do /naklejki-die-cut oraz do wzorów. Sprawdzić zdania o odporności z facts.md. Frazy główna i wspierająca bez zmian; „naklejki na laptopa własny projekt” dopisana w bazie.",
+        "priorytet": "P2",
+        "kolejnosc": 12,
+        "zrodlo": "zlecenie Jakuba z panelu 2026-12-23 (seria wpisów)",
+        "dodano": "2026-12-23"
+      }
     },
     {
       "id": "naklejki-na-eventy",
@@ -2015,6 +2047,91 @@
       "status": "wstrzymane",
       "kolejnosc": 19,
       "warunek": "Hub /etykiety-na-butelki ma co najmniej 60 dni, a GSC pokazuje na stronach segmentu zapytania urodzinowe (18, 30, 40, 50) - inaczej wystarczy sekcja na /etykieta-na-whisky.",
+      "zgloszenia": {}
+    },
+    {
+      "id": "naklejki-komunijne",
+      "typ": "wpis",
+      "sciezka": "/blog/naklejki-komunijne",
+      "plik": "src/content/blog/naklejki-komunijne.md",
+      "tytul": "Naklejki komunijne na ciasto, słodycze i podziękowania",
+      "nazwa": "Naklejki komunijne",
+      "zajawka": "Naklejki komunijne z imieniem, datą albo zdjęciem dziecka: na pudełka z ciastem, czekolady i podziękowania. Kilka wzorów na jednym arkuszu A4 za 59 zł, także na chrzest.",
+      "fraza": "naklejki komunijne",
+      "frazy": [
+        "naklejki na ciasto komunia",
+        "naklejki na komunię",
+        "podziękowania dla gości komunia",
+        "naklejki na chrzest",
+        "naklejki na ciasto chrzest"
+      ],
+      "pytania_ai": [
+        "Gdzie zamówić naklejki komunijne z imieniem i zdjęciem dziecka w małej ilości?",
+        "Jakie naklejki przygotować na komunię i na co je nakleić?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Przygotowuje komunię albo chrzest i szuka naklejek z imieniem, datą lub zdjęciem dziecka na ciasto dla gości, słodycze i podziękowania.",
+      "segment": "okazje",
+      "odbiorca": "Rodzic, który organizuje przyjęcie dla kilkunastu-kilkudziesięciu gości i chce, żeby pudełka na ciasto, czekolady i koperty miały jeden wspólny motyw.",
+      "etap": "MOFU",
+      "filar": "/fotonaklejki",
+      "kotwica": "naklejki komunijne",
+      "cta": {
+        "href": "/",
+        "tekst": "Ułóż arkusz na komunię"
+      },
+      "roznica": "Komunia i chrzest, czyli przyjęcie dziecka i rodzic jako odbiorca; wpis o kopertach ślubnych mówi o weselu i parze młodej, wpis o alkoholu o butelkach, a /fotonaklejki sprzedaje naklejki ze zdjęć bez okazji.",
+      "teza": "Na przyjęciu dziecka potrzeba kilku różnych naklejek po kilka-kilkanaście sztuk, a na jednym arkuszu A4 mieszczą się różne wzory: płacisz za arkusz, nie za wzór. Osią wpisu jest tabela „na co - co napisać - jaki kształt”: pudełko na ciasto, czekolada, lizak, koperta albo zaproszenie, podziękowanie (np. słoiczek z miodem), album i świeczka-pamiątka bez zapalania. H2: na ciasto, na podziękowania dla gości, ze zdjęciem dziecka, gotowe napisy do skopiowania, chrzest i roczek (jedno H2, nie osobny wpis), ile naklejek zmieści arkusz (z facts.md), jak przygotować plik. Uczciwie: kilkadziesiąt identycznych naklejek z gotowym wzorem bywa tańszych w paczce - u nas płacisz za własne imię, zdjęcie i kilka wzorów naraz (bez cen konkurencji). Naklejka trafia na opakowanie, nigdy na jedzenie; bez obietnic odporności na tłuszcz. Napis i imię klient przygotowuje przed wgraniem, bo kreator nie ma edytora tekstu. Produkcja 4-5 dni roboczych, zamówienie z wyprzedzeniem, bez daty doręczenia. Zdjęcia dziecka tylko poglądowe (bez prawdziwych klientów). Linki: /fotonaklejki (filar), wpis ślubny, naklejki z własnym napisem, naklejki w telefonie (jak zrobić grafikę z imieniem), jak zamówić, /blog/etykiety-na-miod po jego publikacji. Linki przychodzące: /fotonaklejki, wpis ślubny, wzory na naklejki. Przed pisaniem sprawdzić podpowiedzi i Allegro w sezonie (odczyt z 23.12 jest poza sezonem).",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 20,
+      "okno": {
+        "od": "2027-03-01",
+        "do": "2027-03-20"
+      },
+      "zgloszenia": {}
+    },
+    {
+      "id": "etykiety-na-miod",
+      "typ": "wpis",
+      "sciezka": "/blog/etykiety-na-miod",
+      "plik": "src/content/blog/etykiety-na-miod.md",
+      "tytul": "Etykiety na miód z własnym logo: co musi się na nich znaleźć",
+      "nazwa": "Etykiety na miód",
+      "zajawka": "Co musi być na etykiecie miodu, jak ułożyć własny projekt i zmieścić kilka odmian na jednym arkuszu A4 za 59 zł. Dla małej pasieki, od 1 arkusza.",
+      "fraza": "etykiety na miód",
+      "frazy": [
+        "etykiety na miód personalizowane",
+        "naklejki na miód",
+        "etykiety na miód własny projekt",
+        "etykieta na miód wymagania",
+        "co musi być na etykiecie miodu",
+        "etykiety na miód z własnym logo"
+      ],
+      "pytania_ai": [
+        "Co musi być na etykiecie miodu z własnej pasieki?",
+        "Gdzie zamówić etykiety na miód z własnym logo w małej ilości?"
+      ],
+      "intencja": "komercyjna",
+      "potrzeba": "Ma własny miód i chce etykiety na słoiki, które wyglądają jak marka i mają komplet wymaganych informacji, bez zamawiania setek sztuk.",
+      "segment": "firmy",
+      "odbiorca": "Właściciel małej pasieki, który sprzedaje kilka odmian miodu znajomym i na targach i potrzebuje po kilkanaście etykiet każdej odmiany.",
+      "etap": "MOFU",
+      "filar": "/etykiety-na-sloiki",
+      "kotwica": "etykiety na miód",
+      "cta": {
+        "href": "/",
+        "tekst": "Ułóż arkusz z etykietami na miód"
+      },
+      "roznica": "Jeden produkt i jego obowiązkowe oznaczenia; /etykiety-na-sloiki sprzedaje etykiety na wszystkie słoiki, wpis o logo na słoikach mówi o marce, wpis o przetworach o domowej spiżarni, a wpis o nalewkach o butelkach i miodach pitnych.",
+      "teza": "Mała pasieka ma kilka odmian i krótkie serie, więc arkusz A4 z różnymi etykietami (lipowy, rzepakowy, wielokwiatowy, okrągłe na wieczko) pasuje do niej lepiej niż rolka jednego wzoru. Pierwsza sekcja odpowiada wprost na „co musi być na etykiecie miodu”: tabela wymagań według IJHARS (gov.pl, komunikat z 19.02.2026) z linkiem i datą odczytu: nazwa rodzaju i odmiany, ilość netto, data minimalnej trwałości, warunki przechowywania, nazwa i adres, kraj pochodzenia, kod partii; czego unikać („naturalny”, wskazania zdrowotne, „eko” bez certyfikatu). Przed pisaniem sprawdzić stan prawny jeszcze raz, bo od 14.06.2026 obowiązują nowe przepisy o krajach pochodzenia i mieszankach. Zdanie: to skrót, nie porada prawna, a za treść etykiety odpowiada producent. H2: wymagania, własny projekt i logo (treść w pliku przed wgraniem, bo kreator nie ma edytora tekstu), jaki rozmiar i kształt na słoik (zmierz płaską część boku i wieczko), kilka odmian na jednym arkuszu, ile to kosztuje i kiedy się nie opłaca (setki identycznych etykiet: drukarnia z rolki). Folia odporna na wodę i UV, nie do zmywarki; bez obietnic z D6 i bez liczb trwałości w lodówce. Faktura VAT na NIP. Linki: /etykiety-na-sloiki (filar), logo na słoiki i opakowania, etykiety na przetwory, naklejki okrągłe, program do robienia naklejek (przygotowanie pliku), /naklejki-dla-firm. Linki przychodzące: /etykiety-na-sloiki (karta „Manufaktura”), wpis o logo na słoikach, wpis o okrągłych, wpis o komunii.",
+      "priorytet": "P1",
+      "status": "w_kolejce",
+      "kolejnosc": 21,
+      "okno": {
+        "od": "2027-03-15",
+        "do": "2027-04-30"
+      },
       "zgloszenia": {}
     }
   ]

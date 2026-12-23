@@ -7,6 +7,30 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-23 - Seria wiosenna w kolejce: naklejki komunijne i etykiety na miód (zlecenie Jakuba z panelu)
+
+**Co się zmieniło:** dwa nowe wpisy w kolejce i trzy zadania poprawy. Żadna strona nie została zmieniona ani napisana, więc nie ma zgłoszeń do IndexNow i GSC. Plan, powody i odrzucone tematy: `tresci/strategia.md`, „Seria wiosenna 2027”.
+
+| Miejsce | Pozycja | Rodzaj | Termin |
+| ---: | :--- | :--- | :--- |
+| 12 | `naklejki-na-laptopa` | pogłębienie wpisu | bez daty |
+| 13 | `naklejki-die-cut` | frazy „naklejki na wymiar”, „z własnym kształtem” | od 2027-01-27 |
+| 16 | `naklejki-na-koperty-slubne` | „naklejki na ciasto weselne”, „naklejki na koperty”, zdania spoza `facts.md` | od 2027-02-01 |
+| 20 | `/blog/naklejki-komunijne` | nowy wpis | 1-20.03.2027 |
+| 21 | `/blog/etykiety-na-miod` | nowy wpis | 15.03-30.04.2027 |
+
+**Dane:** GSC 22.09-20.12.2026 (odczyt 23.12): `/etykiety-na-sloiki` 1045 wyświetleń, poz. 14,7 (w listopadzie 23,7); `/fotonaklejki` 1821, 24 kliknięcia, poz. 6,3; `/naklejki-die-cut` 734, poz. 15,6; wpis ślubny 547, 2 kliknięcia, poz. 8,8, 28 dni 403 wobec 135. Bez właściciela: „naklejki na wymiar” 60, poz. 30,4 (strona główna), „naklejki na koperty” 42, poz. 11,2 (wpis ślubny). Planer 23.12 (PL, Google, gru 2025 - lis 2026, same przedziały): wolumeny w bazie fraz. Allegro 23.12 („kupiło ostatnio”, suma widocznych ofert): etykiety na miód personalizowane 165, z własnym projektem 109, naklejki komunijne personalizowane 31 (poza sezonem), ciasto na komunię, chrzest i urodziny z imieniem 0. IJHARS: [znakowanie miodu, komunikat z 19.02.2026](https://www.gov.pl/web/ijhars/znakowanie-miodu-pod-lupa-ijhars-co-powinno-znalezc-sie-na-etykiecie-na-co-warto-zwrocic-uwage-i-co-wykazaly-kontrole), odczyt 23.12.
+
+**Baza fraz:** nowe wiersze obu wpisów, trzech zadań i zmierzonych tematów bez strony; „naklejki na laptopa własny projekt” ma teraz właściciela (wpis o laptopach); wolumeny z Planera przy „naklejki na laptopa”, „naklejki na kask”, „naklejki ślubne”, „etykiety na świece” i kilku innych zamiast „brak danych”.
+
+**Do decyzji Jakuba:** D7 (naklejki na kask) w `tresci/strategia.md`, sekcja 4. D6 bez odpowiedzi, seria się na niej nie opiera.
+
+**Zauważone przy sprawdzaniu, do poprawy osobno:** FAQ wpisu o motocyklach obiecuje, że bak, błotnik i kask „pozostaną całkowicie bezpieczne” (poza `facts.md`, część D7). Wpis o rozmiarze naklejki mówi o 19 cm na krótszym boku, a `/naklejki-die-cut` o 19 cm w najdłuższym wymiarze (sprzeczność, zależy od D6c).
+
+**Nie sprawdzono:** Allegro dla wieczoru panieńskiego (błąd odczytu), rozkład miesięczny w Planerze (komunia i miód są sezonowe, a przedziały to średnia z roku), Allegro dla komunii w sezonie.
+
+**Kiedy ocenić:** wpis komunijny pod koniec kwietnia i po sezonie w czerwcu 2027, wpis o miodzie 60 dni po publikacji razem z pozycją `/etykiety-na-sloiki`.
+
 ## 2026-12-23 - tresci:zglos czeka na udane wdrożenie (polecenie Jakuba)
 
 `npm run tresci:zglos` sprawdza teraz status wdrożenia commita w Vercelu (publiczne API GitHuba) oraz tytuł i datę zmiany wpisu na produkcji. Przy nieudanym buildzie, braku pusha, zmianach bez commita albo starej wersji strony kończy się kodem 2 i nie wysyła IndexNow. Powód: 22.12 po nieudanym buildzie b386b85 skrypt zgłosił starą wersję wpisu o wlepkach. Test na tym samym commicie: odmowa po niecałej sekundzie.
