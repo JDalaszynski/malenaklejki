@@ -23,6 +23,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Baza fraz:** 5 nowych wariantów z podpowiedzi Google. Fraza główna i wspierająca bez zmian. **Sąsiedzi:** link z tabeli wpisu o rozmiarach (`zmieniono` bez zmian).
 
+**Zgłoszenia:** commit 4961c55 na produkcji 23.12 (nowy title i data sprawdzone), IndexNow 200 OK 23.12. **GSC do ponowienia od 2026-12-24:** „Przekroczono limit” przy próbie 23.12; w kolejce też wpis o wlepkach z 22.12 (P0, najpierw on).
+
 **Kiedy ocenić:** title i opis - pierwszy sygnał od 2027-01-06, pełny odczyt od 2027-01-20. Pozycja „naklejki na laptopa” i „naklejki na laptopa własny projekt” od ok. 2027-02-21 do 2027-03-23. Przy tak małej liczbie wyświetleń najpierw patrzeć na ich przyrost, potem na CTR.
 
 ## 2026-12-23 - Seria wiosenna w kolejce: naklejki komunijne i etykiety na miód (zlecenie Jakuba z panelu)
