@@ -7,6 +7,24 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 
 
+## 2026-12-23 - /tresc naklejki-na-laptopa: własny projekt i kilka wzorów na arkuszu (zlecenie Jakuba z panelu)
+
+**Co się zmieniło:** `/blog/male-naklejki-na-laptopa-jak-wyrazic-siebie-i-stworzyc-wlasny-styl` (P2, `zmieniono` i `updated` = 2026-12-23), wpis napisany od nowa pod ten sam adres. Title i H1 „Małe naklejki na laptopa: własny projekt, kilka wzorów na A4” (60 znaków + dopisek szablonu), nowy opis meta (152 znaki). Pierwszy akapit: rysunek, zdjęcie, logo albo cytat, kilka wzorów na arkuszu za 59 zł. Nowe: tabela „miejsce - rozmiar - kształt - co pasuje”, trzy miejsca do pominięcia (touchpad, kratki, kamera), pięć kroków z przykładowymi opisami dla generatora obrazów, przykładowy zestaw 13 naklejek (2 x 8 cm, 6 x 5 cm, 5 x 3 cm, ok. 4,54 zł za sztukę), „kiedy to się nie opłaca”, jak naklejać i odklejać, FAQ 6 pytań.
+
+**Uwaga Jakuba:** wpis nie ma mówić o dużych naklejkach zakrywających laptopa, tylko o różnych wzorach własnych naklejek. O okleinie zostało jedno zdanie w drugim akapicie („osobne naklejki, a nie okleina na cały laptop”), bez nagłówka i pytania FAQ.
+
+**Odstępstwo od briefu:** brief kazał napisać, że nie sprzedajemy gotowych paczek wzorów. To nieprawda od 4.10.2026: `/gotowe-zestawy` to zestawy z gotowymi wzorami (`facts.md`). Zamiast zakazu jest link do katalogu z dopiskiem „głównie sezonowe”.
+
+**Zdjęte sformułowania spoza `facts.md`:** „w 3 sekundy automatycznie usunie tło” (jest przycisk „Usuń tło”; zaległość z 19.11), „odejdą w jednym kawałku”, „odporna na wilgoć”, „mem z telefonu” jako źródło grafiki (prawa do obrazu, regulamin §3).
+
+**Dlaczego:** GSC 22.09-20.12.2026 (pobrane 22.12): 9 wyświetleń, 0 kliknięć, poz. 6,8, a „naklejki na laptopa” ma w Planerze 1-10 tys. (23.12). Podpowiedzi Google 23.12: „naklejki na laptopa własny projekt”, „z logo”, „na zamówienie”, „14 cali”, Lenovo, Dell, HP, „jak naklejać naklejki na laptopa”, „czy naklejki na laptopa można odkleić”, „czy można naklejać naklejki na laptopa”. Na te pytania wpis teraz odpowiada. Rozpoznanie wyników 23.12 (wyszukiwarka z USA): zagraniczne serwisy z naklejkami i kreatory grafiki, na „jakie rozmiary, gdzie przykleić” głównie okleiny i naklejki na klawiaturę.
+
+**Sprawdzone:** przykładowy zestaw 13 naklejek (kwadraty) mieści się na arkuszu według `findFreePosition` z kreatora dla cięcia „Kontur”, „Prostokąt” i „Koło”.
+
+**Baza fraz:** 5 nowych wariantów z podpowiedzi Google. Fraza główna i wspierająca bez zmian. **Sąsiedzi:** link z tabeli wpisu o rozmiarach (`zmieniono` bez zmian).
+
+**Kiedy ocenić:** title i opis - pierwszy sygnał od 2027-01-06, pełny odczyt od 2027-01-20. Pozycja „naklejki na laptopa” i „naklejki na laptopa własny projekt” od ok. 2027-02-21 do 2027-03-23. Przy tak małej liczbie wyświetleń najpierw patrzeć na ich przyrost, potem na CTR.
+
 ## 2026-12-23 - Seria wiosenna w kolejce: naklejki komunijne i etykiety na miód (zlecenie Jakuba z panelu)
 
 **Co się zmieniło:** dwa nowe wpisy w kolejce i trzy zadania poprawy. Żadna strona nie została zmieniona ani napisana, więc nie ma zgłoszeń do IndexNow i GSC. Plan, powody i odrzucone tematy: `tresci/strategia.md`, „Seria wiosenna 2027”.

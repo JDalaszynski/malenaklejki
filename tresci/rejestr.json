@@ -1629,9 +1629,9 @@
       "typ": "wpis",
       "sciezka": "/blog/male-naklejki-na-laptopa-jak-wyrazic-siebie-i-stworzyc-wlasny-styl",
       "plik": "src/content/blog/male-naklejki-na-laptopa-jak-wyrazic-siebie-i-stworzyc-wlasny-styl.md",
-      "tytul": "Małe naklejki na laptopa - jak wyrazić siebie i stworzyć własny styl",
+      "tytul": "Małe naklejki na laptopa: własny projekt, kilka wzorów na A4",
       "nazwa": "Naklejki na laptopa",
-      "zajawka": "Małe naklejki na laptopa i wlepki z własnym logo - spersonalizuj sprzęt po swojemu. Zamów wytrzymałe naklejki od 1 sztuki, bez minimalnego nakładu.",
+      "zajawka": "Małe naklejki na laptopa z własnej grafiki, logo albo cytatu: gdzie nakleić, jaki rozmiar i kształt oraz przykładowy zestaw 13 wzorów na jednym arkuszu A4.",
       "fraza": "naklejki na laptopa",
       "frazy": [
         "małe naklejki na laptopa"
@@ -1652,18 +1652,8 @@
       "priorytet": "P2",
       "status": "opublikowane",
       "opublikowano": "2026-07-06",
-      "zmieniono": "2026-07-06",
-      "zgloszenia": {},
-      "zadanie": {
-        "rodzaj": "poglebienie",
-        "tytul": "Naklejki na laptopa: własny nadruk i kilka wzorów na arkuszu zamiast ogólnego „wyraź siebie”",
-        "powod": "GSC 22.09-20.12.2026: 9 wyświetleń, poz. 6,8, 0 kliknięć, choć „naklejki na laptopa” ma w Planerze 1-10 tys. wyszukiwań miesięcznie (odczyt 23.12.2026, przedział). Wpis bez zmian od 6.07. Nowy wpis na tę frazę powieliłby intencję, a wyniki Google na nią to głównie okleiny na całą pokrywę i gotowe paczki, których nie sprzedajemy.",
-        "teza": "Celować w „z własnym nadrukiem” i „własny projekt”, nie w samą frazę ogólną. Title i pierwszy akapit: małe naklejki z własną grafiką, logo albo cytatem, kilka wzorów na jednym arkuszu A4. Dodać tabelę „gdzie na laptopie - rozmiar - kształt”, zdanie, czego nie robimy (okleina na całą pokrywę, gotowe paczki wzorów), i link do /naklejki-die-cut oraz do wzorów. Sprawdzić zdania o odporności z facts.md. Frazy główna i wspierająca bez zmian; „naklejki na laptopa własny projekt” dopisana w bazie.",
-        "priorytet": "P2",
-        "kolejnosc": 12,
-        "zrodlo": "zlecenie Jakuba z panelu 2026-12-23 (seria wpisów)",
-        "dodano": "2026-12-23"
-      }
+      "zmieniono": "2026-12-23",
+      "zgloszenia": {}
     },
     {
       "id": "naklejki-na-eventy",

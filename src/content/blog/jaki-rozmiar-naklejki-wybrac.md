@@ -23,7 +23,7 @@ Zastanawiasz się, gdzie najczęściej sprawdzają się określone rozmiary? Pon
 
 | Zastosowanie naklejki | Zalecany rozmiar | Orientacyjnie szt./A4 |
 |---|---|---|
-| Naklejka na laptopa | 7-10 cm | 6-12 szt. |
+| [Naklejka na laptopa](/blog/male-naklejki-na-laptopa-jak-wyrazic-siebie-i-stworzyc-wlasny-styl) | 7-10 cm | 6-12 szt. |
 | Naklejka na bidon / butelkę | 5-8 cm | 10-15 szt. |
 | [Naklejka na znicz](/naklejki-na-znicze) (zdjęcie, dedykacja) | 5-8 cm | 6-12 szt. |
 | Naklejki na słoiki (np. konfitury) | 4-6 cm | 15-24 szt. |
