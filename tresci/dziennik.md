@@ -29,6 +29,8 @@ Prowadzi agent `redaktor-tresci`. Najnowsze wpisy na górze. Każdy wpis: data, 
 
 **Nie sprawdzono:** Allegro dla wieczoru panieńskiego (błąd odczytu), rozkład miesięczny w Planerze (komunia i miód są sezonowe, a przedziały to średnia z roku), Allegro dla komunii w sezonie.
 
+**Wdrożenie:** commit 329f7fa nie wdrożył się w Vercelu (build lokalny przeszedł; pierwszy lokalny padł tego dnia na pobieraniu fontu Fredoka z Google). Strony bez zmian, ponowienie kolejnym pushem.
+
 **Kiedy ocenić:** wpis komunijny pod koniec kwietnia i po sezonie w czerwcu 2027, wpis o miodzie 60 dni po publikacji razem z pozycją `/etykiety-na-sloiki`.
 
 ## 2026-12-23 - tresci:zglos czeka na udane wdrożenie (polecenie Jakuba)
