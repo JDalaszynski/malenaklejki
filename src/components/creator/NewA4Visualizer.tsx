@@ -12,6 +12,15 @@ interface NewA4VisualizerProps {
   selectedStickerId: string | null;
   onSelectSticker: (id: string | null) => void;
   onUpdateStickers: React.Dispatch<React.SetStateAction<PlacedSticker[]>>;
+  /**
+   * Dokładny obrys po zakończonej zmianie rozmiaru. `source` to naklejka,
+   * dla której go policzono — kreator z historią zmian sprawdza, czy wynik nie
+   * przyszedł po cofnięciu. Bez tego obrys trafia do `onUpdateStickers`.
+   */
+  onContourReady?: (
+    source: PlacedSticker,
+    contourPolygons: PlacedSticker["contourPolygons"],
+  ) => void;
   onError?: (msg: string | null) => void;
   onEditSticker?: () => void;
   onDuplicateSticker?: () => void;
@@ -31,6 +40,7 @@ export function NewA4Visualizer({
   selectedStickerId,
   onSelectSticker,
   onUpdateStickers,
+  onContourReady,
   onError,
   onEditSticker,
   onDuplicateSticker,
@@ -102,7 +112,8 @@ export function NewA4Visualizer({
     initHeightCm: number; // sticker initial height in cm
     aspectRatio: number;
   } | null>(null);
-
+  // Naklejka, której rozmiar właśnie się zmienia — dla obrysów liczonych w tle.
+  const resizingIdRef = useRef<string | null>(null);
 
   // Constants
   const SHEET_WIDTH_MM = 210;
@@ -194,6 +205,7 @@ export function NewA4Visualizer({
     onSelectSticker(sticker.id);
     onError?.(null);
 
+    resizingIdRef.current = sticker.id;
     setActiveResize({
       id: sticker.id,
       startX: e.clientX,
@@ -584,12 +596,14 @@ export function NewA4Visualizer({
               import("@/lib/utils/contour").then(({ getContourPoints }) => {
                 getContourPoints(resizeSticker.imageUrl, resizeSticker.cutLineType as "contour" | "contour_inside", fitWidthCm * 10, fitHeightCm * 10)
                   .then(polys => {
+                    resizeContourTimerRef.current = null;
+                    // Obrys pośredni po puszczeniu uchwytu jest już nieaktualny.
+                    if (resizingIdRef.current !== resizeSticker.id) return;
                     onUpdateStickers(prev => 
                       prev.map(s => 
                         s.id === resizeSticker.id ? { ...s, contourPolygons: polys } : s
                       )
                     );
-                    resizeContourTimerRef.current = null;
                   });
               });
             }, 100);
@@ -609,6 +623,7 @@ export function NewA4Visualizer({
     if (activeResize) {
       const resizeSticker = stickers.find(s => s.id === activeResize.id);
       
+      resizingIdRef.current = null;
       setActiveResize(null);
       (e.target as HTMLElement).releasePointerCapture(e.pointerId);
       
@@ -622,6 +637,10 @@ export function NewA4Visualizer({
         import("@/lib/utils/contour").then(({ getContourPoints }) => {
           getContourPoints(resizeSticker.imageUrl, resizeSticker.cutLineType as "contour" | "contour_inside", resizeSticker.widthCm * 10, resizeSticker.heightCm * 10)
             .then(polys => {
+              if (onContourReady) {
+                onContourReady(resizeSticker, polys);
+                return;
+              }
               onUpdateStickers(prev => 
                 prev.map(s => 
                   s.id === resizeSticker.id ? { ...s, contourPolygons: polys } : s

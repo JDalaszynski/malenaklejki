@@ -6,7 +6,7 @@ import {
   MAX_LAYOUT_BYTES,
   serializeLayout,
 } from "@/lib/orders/layoutFormat";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
 import dynamic from "next/dynamic";
@@ -15,6 +15,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MiniHero } from "@/components/home/MiniHero";
 import { LatestBlogPosts } from "@/components/blog/LatestBlogPosts";
 import { NewA4Visualizer } from "@/components/creator/NewA4Visualizer";
+import { HistoryButtons } from "@/components/creator/HistoryButtons";
 import { SheetFinishInfo } from "@/components/creator/SheetFinishInfo";
 import {
   ReadySheetsEntry,
@@ -128,6 +129,9 @@ import {
   getIndividualStickersLabel,
 } from "@/lib/utils/polish";
 import { useEstimatedShipping } from "@/hooks/useEstimatedShipping";
+import { useSheetHistory, useUndoShortcuts } from "@/hooks/useSheetHistory";
+import { isSameLayout } from "@/lib/creator/sheetHistory";
+import { fitReplacedImage } from "@/lib/creator/sheetOps";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase/client";
 import { sheetCanvasToPng, uploadSheetPng } from "@/lib/creator/sheetFile";
@@ -185,23 +189,15 @@ const StickerIcon = ({ className }: { className?: string }) => (
 const STICKER_FILE_ACCEPT =
   "image/png, image/jpeg, image/jpg, image/webp, application/pdf, .png, .jpg, .jpeg, .webp, .pdf";
 
-/**
- * Odcisk układu do sprawdzenia, czy gotowy zestaw został zmieniony — bez
- * wielokątów obrysu, które przeliczają się same przy zmianie rozmiaru.
- */
-const layoutSignature = (list: PlacedSticker[]) =>
-  JSON.stringify(
-    list.map((s) => [
-      s.id,
-      s.imageUrl,
-      Math.round(s.x * 100),
-      Math.round(s.y * 100),
-      s.widthCm,
-      s.heightCm,
-      s.rotation || 0,
-      s.cutLineType,
-    ]),
-  );
+/** Obrys, gdy grafiki nie da się policzyć: prostokąt całego obrazka. */
+const FALLBACK_CONTOUR = [
+  [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 1, y: 1 },
+    { x: 0, y: 1 },
+  ],
+];
 
 export function HomePageClient({
   children,
@@ -217,16 +213,30 @@ export function HomePageClient({
 
   // Creator state
   const shippingText = useEstimatedShipping();
-  const [stickers, setStickers] = useState<PlacedSticker[]>([]);
+  // Arkusz zmieniamy tylko tędy — dzięki temu każdą akcję da się cofnąć.
+  // `readySheet` to wczytany gotowy zestaw w pierwotnym układzie, żeby dało się
+  // do niego wrócić po zmianach.
+  const {
+    stickers,
+    readySheet,
+    selectedStickerId,
+    setStickers,
+    setSelectedStickerId,
+    replaceSheet,
+    startSheet,
+    patchStickers,
+    changeStickersPermanently,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+  } = useSheetHistory();
   // Bieżący arkusz dla kodu z nieświeżych domknięć: nasłuch wklejania jest
   // rejestrowany raz przy montowaniu, a grafiki dokładamy asynchronicznie.
   const stickersRef = useRef(stickers);
   useEffect(() => {
     stickersRef.current = stickers;
   }, [stickers]);
-  const [selectedStickerId, setSelectedStickerId] = useState<string | null>(
-    null,
-  );
   const [sheetQuantity, setSheetQuantity] = useState<number>(1);
   const [deliveryForm, setDeliveryForm] = useState<"sheet" | "individual">(
     "sheet",
@@ -247,15 +257,10 @@ export function HomePageClient({
 
   // Gotowe zestawy (panel → „Gotowe zestawy"). Przy kreatorze stoi tylko
   // skromne wejście; galerię i układy pobieramy dopiero na życzenie klienta.
-  // Wczytany zestaw trzymamy w pierwotnym układzie, żeby dało się do niego
-  // wrócić po zmianach.
   const readySheetsTeaser = useReadySheetsTeaser(readySheets);
   const [isReadySheetsOpen, setIsReadySheetsOpen] = useState(false);
-  const [readySheet, setReadySheet] = useState<PublicSheetLayout | null>(null);
   const isReadySheetModified = useMemo(
-    () =>
-      !!readySheet &&
-      layoutSignature(stickers) !== layoutSignature(readySheet.stickers),
+    () => !!readySheet && !isSameLayout(stickers, readySheet.stickers),
     [readySheet, stickers],
   );
   // Naklejki, które zniknęłyby po wczytaniu wzoru. Nietknięty gotowy zestaw
@@ -294,7 +299,7 @@ export function HomePageClient({
       };
 
       if (item.stickers && item.stickers.length > 0) {
-        setStickers(item.stickers);
+        startSheet({ stickers: item.stickers, readySheet: null });
         setSheetQuantity(item.sheetQuantity);
         setDeliveryForm(item.deliveryForm || "sheet");
         clearEditParam();
@@ -307,7 +312,7 @@ export function HomePageClient({
         clearEditParam();
       }
     }
-  }, [mounted, editCartItemId, cartItems]);
+  }, [mounted, editCartItemId, cartItems, startSheet]);
 
   const summaryRef = useRef<HTMLDivElement>(null);
   const [isSummaryVisible, setIsSummaryVisible] = useState(false);
@@ -484,6 +489,55 @@ export function HomePageClient({
   const [isDraggingOverSheet, setIsDraggingOverSheet] = useState(false);
   const [isPageUploading, setIsPageUploading] = useState(false);
 
+  // Cofnij i przywróć. Na czas operacji, które zaraz same zmienią arkusz,
+  // strzałki gasną. Skróty działają, gdy arkusz jest na ekranie i nie zasłania
+  // go żadne okno — inaczej zmiana zaszłaby poza wzrokiem klienta.
+  const isSheetBusy =
+    isAddingToCart ||
+    isFillingSheet ||
+    isPlacingSticker ||
+    isPageUploading ||
+    isCalculatingContour !== null;
+  const isAnyDialogOpen =
+    showEditModal ||
+    isAIGeneratorOpen ||
+    isReadySheetsOpen ||
+    showPasteModal ||
+    showSingleStickerWarning ||
+    !!pdfToImport;
+  const [historyStatus, setHistoryStatus] = useState("");
+
+  const handleUndo = useCallback(() => {
+    if (!canUndo) return;
+    setError(null);
+    undo();
+    setHistoryStatus("Cofnięto zmianę na arkuszu.");
+  }, [canUndo, undo]);
+
+  const handleRedo = useCallback(() => {
+    if (!canRedo) return;
+    setError(null);
+    redo();
+    setHistoryStatus("Przywrócono zmianę na arkuszu.");
+  }, [canRedo, redo]);
+
+  useUndoShortcuts({
+    enabled:
+      isVisualizerVisible &&
+      !isAnyDialogOpen &&
+      !isSheetBusy &&
+      (canUndo || canRedo),
+    onUndo: handleUndo,
+    onRedo: handleRedo,
+  });
+
+  const historyButtonsProps = {
+    canUndo: canUndo && !isSheetBusy,
+    canRedo: canRedo && !isSheetBusy,
+    onUndo: handleUndo,
+    onRedo: handleRedo,
+  };
+
   // Drag & drop handlers for the A4 visualizer sheet preview column
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -508,81 +562,64 @@ export function HomePageClient({
     if (file) handleMobileFileUpload(file);
   };
 
-  // Automatically calculate contours for stickers that don't have them yet
+  // Obrysy naklejek, które jeszcze ich nie mają. Wynik wpisujemy tylko do tej
+  // jednej naklejki i tylko wtedy, gdy grafika i rozmiar są nadal te same —
+  // w międzyczasie klient mógł ją przesunąć, usunąć albo cofnąć jej dodanie.
+  const contourJobsRef = useRef(new Set<string>());
   useEffect(() => {
-    if (!mounted || stickers.length === 0) return;
+    if (!mounted) return;
 
-    const stickersToCalculate = stickers.filter((st) => !st.contourPolygons);
-    if (stickersToCalculate.length === 0) return;
+    for (const st of stickers) {
+      if (st.contourPolygons) continue;
+      const job = `${st.id}|${st.imageUrl}|${st.widthCm}`;
+      if (contourJobsRef.current.has(job)) continue;
+      contourJobsRef.current.add(job);
 
-    let hasUpdates = false;
-    const updatedStickers = [...stickers];
-
-    const promises = stickersToCalculate.map(async (st) => {
-      try {
-        const idx = updatedStickers.findIndex((s) => s.id === st.id);
-        if (idx !== -1) {
-          const currentSt = updatedStickers[idx];
-          const wMm = currentSt.widthCm * 10;
-          const hMm = currentSt.heightCm * 10;
-
-          const polys = await getContourPoints(
-            st.imageUrl,
-            "contour",
-            wMm,
-            hMm,
-          );
-
-          // Clamp using the new contour if the sticker uses custom contour cut line
-          const margins = getOuterMargins(currentSt, {
-            contourPolygons: polys,
+      getContourPoints(st.imageUrl, "contour", st.widthCm * 10, st.heightCm * 10)
+        .catch((err) => {
+          console.error("Failed to compute contour for sticker:", st.id, err);
+          return null;
+        })
+        .then((polys) => {
+          contourJobsRef.current.delete(job);
+          const contourPolygons = polys || FALLBACK_CONTOUR;
+          patchStickers((s) => {
+            if (
+              s.contourPolygons ||
+              s.id !== st.id ||
+              s.imageUrl !== st.imageUrl ||
+              s.widthCm !== st.widthCm
+            ) {
+              return s;
+            }
+            // Clamp using the new contour if the sticker uses custom contour cut line
+            const { x, y } = clampToUsableArea(
+              s.x,
+              s.y,
+              getOuterMargins(s, { contourPolygons }),
+            );
+            return { ...s, contourPolygons, x, y };
           });
+        });
+    }
+  }, [stickers, mounted, patchStickers]);
 
-          const clamped = clampToUsableArea(currentSt.x, currentSt.y, margins);
-          let targetX = clamped.x;
-          let targetY = clamped.y;
-
-          updatedStickers[idx] = {
-            ...currentSt,
-            contourPolygons: polys || [
-              [
-                { x: 0, y: 0 },
-                { x: 1, y: 0 },
-                { x: 1, y: 1 },
-                { x: 0, y: 1 },
-              ],
-            ],
-            x: targetX,
-            y: targetY,
-          };
-          hasUpdates = true;
-        }
-      } catch (err) {
-        console.error("Failed to compute contour for sticker:", st.id, err);
-        const idx = updatedStickers.findIndex((s) => s.id === st.id);
-        if (idx !== -1) {
-          updatedStickers[idx] = {
-            ...updatedStickers[idx],
-            contourPolygons: [
-              [
-                { x: 0, y: 0 },
-                { x: 1, y: 0 },
-                { x: 1, y: 1 },
-                { x: 0, y: 1 },
-              ],
-            ],
-          };
-          hasUpdates = true;
-        }
-      }
-    });
-
-    Promise.all(promises).then(() => {
-      if (hasUpdates) {
-        setStickers(updatedStickers);
-      }
-    });
-  }, [stickers, mounted]);
+  // Obrys przeliczony po zmianie rozmiaru. Liczy się chwilę, więc trafia tylko
+  // do kroków historii z tą samą grafiką, rozmiarem i linią cięcia.
+  const applyContour = (
+    source: PlacedSticker,
+    contourPolygons: PlacedSticker["contourPolygons"],
+  ) => {
+    if (!contourPolygons || contourPolygons.length === 0) return;
+    patchStickers((s) =>
+      s.id === source.id &&
+      s.imageUrl === source.imageUrl &&
+      s.widthCm === source.widthCm &&
+      s.cutLineType === source.cutLineType
+        ? { ...s, contourPolygons }
+        : s,
+    );
+  };
 
   // Live detection of overlapping stickers and safety margin violations on the sheet
   useEffect(() => {
@@ -642,7 +679,11 @@ export function HomePageClient({
     if (!isNaN(num)) {
       const clamped = Math.max(1, Math.min(selectedStickerMaxWidthCm, num));
       const rounded = Math.round(clamped * 10) / 10;
-      handleWidthChange(rounded);
+      // Samo kliknięcie w pole i wyjście z niego niczego nie zmienia — nowa
+      // naklejka ma 5,25 cm i zaokrąglenie nie może udawać kroku klienta.
+      if (selectedSticker && num !== getDisplayedWidthCm(selectedSticker)) {
+        handleWidthChange(rounded);
+      }
       // Force sync widthInputValue in case handleWidthChange did not update the value
       if (selectedSticker) {
         setWidthInputValue(
@@ -865,7 +906,12 @@ export function HomePageClient({
     }
   };
 
-  const handleSaveEdit = (newUrl: string) => {
+  // Nowa grafika po kadrowaniu jest zwykłym krokiem historii. Usunięcia tła
+  // cofnąć się nie da — ponowne kosztowałoby sklep kolejne zapytanie do AI.
+  const handleSaveEdit = (
+    newUrl: string,
+    { backgroundRemoved }: { backgroundRemoved: boolean },
+  ) => {
     if (!activeEditSticker) return;
     setVisualizerMode("2d");
 
@@ -873,114 +919,26 @@ export function HomePageClient({
     const img = new Image();
     img.onload = () => {
       const aspect = img.width / img.height;
-      const newHeightCm = activeEditSticker.widthCm / aspect;
+      const replaceImage = (s: PlacedSticker, all: PlacedSticker[]) =>
+        s.id === activeEditSticker.id
+          ? {
+            ...s,
+            ...fitReplacedImage(
+              s,
+              aspect,
+              all.filter((other) => other.id !== s.id),
+            ),
+            imageUrl: newUrl,
+            aspectRatio: aspect,
+            contourPolygons: undefined,
+          }
+          : s;
 
-      // Validate bounds and collisions
-      let finalWidthCm = activeEditSticker.widthCm;
-      let finalHeightCm = newHeightCm;
-      let finalX = activeEditSticker.x;
-      let finalY = activeEditSticker.y;
-
-      const otherStickers = stickers.filter(
-        (s) => s.id !== activeEditSticker.id,
-      );
-
-      const testFits = (w: number) => {
-        const h = w / aspect;
-        const margins = getOuterMargins(activeEditSticker, {
-          widthCm: w,
-          heightCm: h,
-        });
-
-        let tx = activeEditSticker.x;
-        let ty = activeEditSticker.y;
-
-        const clamped = clampToUsableArea(tx, ty, margins);
-        tx = clamped.x;
-        ty = clamped.y;
-
-        const leftBound = tx - margins.left;
-        const rightBound = tx + margins.right;
-        const topBound = ty - margins.top;
-        const bottomBound = ty + margins.bottom;
-
-        const CORNER_LIMIT = 17;
-        const RIGHT_CORNER_LIMIT = 193;
-        const BOTTOM_CORNER_LIMIT = 280;
-
-        const overlapsCorner =
-          (leftBound < CORNER_LIMIT && topBound < CORNER_LIMIT) ||
-          (rightBound > RIGHT_CORNER_LIMIT && topBound < CORNER_LIMIT) ||
-          (leftBound < CORNER_LIMIT && bottomBound > BOTTOM_CORNER_LIMIT) ||
-          (rightBound > RIGHT_CORNER_LIMIT &&
-            bottomBound > BOTTOM_CORNER_LIMIT);
-
-        const fitsIn =
-          tx >= 11 + margins.left &&
-          tx <= 199 - margins.right &&
-          ty >= 11 + margins.top &&
-          ty <= 286 - margins.bottom &&
-          !overlapsCorner;
-
-        if (!fitsIn) return null;
-
-        return { x: tx, y: ty, w, h };
-      };
-
-      const fitResult = testFits(finalWidthCm);
-      if (fitResult) {
-        finalX = fitResult.x;
-        finalY = fitResult.y;
+      if (backgroundRemoved) {
+        changeStickersPermanently(replaceImage);
       } else {
-        // Try to scale down to find a fit without collisions
-        let found = false;
-        for (let w = finalWidthCm; w >= 1.5; w -= 0.1) {
-          const res = testFits(w);
-          if (res) {
-            finalWidthCm = res.w;
-            finalHeightCm = res.h;
-            finalX = res.x;
-            finalY = res.y;
-            found = true;
-            break;
-          }
-        }
-
-        if (!found) {
-          // If scaling down in place doesn't work, try finding a free position on the sheet
-          let freePos = findFreePosition(
-            15,
-            15 / aspect,
-            activeEditSticker.rotation || 0,
-            otherStickers,
-          );
-          if (!freePos) {
-            freePos = { x: activeEditSticker.x, y: activeEditSticker.y };
-          }
-          finalWidthCm = 1.5;
-          finalHeightCm = 1.5 / aspect;
-          finalX = freePos.x;
-          finalY = freePos.y;
-        }
+        setStickers((current) => current.map((s) => replaceImage(s, current)));
       }
-
-      // Update sticker URL and dimensions
-      setStickers(
-        stickers.map((s) =>
-          s.id === activeEditSticker.id
-            ? {
-              ...s,
-              imageUrl: newUrl,
-              widthCm: Math.round(finalWidthCm * 10) / 10,
-              heightCm: Math.round(finalHeightCm * 10) / 10,
-              aspectRatio: aspect,
-              x: finalX,
-              y: finalY,
-              contourPolygons: undefined,
-            }
-            : s,
-        ),
-      );
       setShowEditModal(false);
       setActiveEditSticker(null);
     };
@@ -1044,6 +1002,7 @@ export function HomePageClient({
             ? { ...s, rotation: degrees, x: targetX, y: targetY }
             : s,
         ),
+        "rotation",
       );
     } else {
       setError(
@@ -1170,6 +1129,7 @@ export function HomePageClient({
             }
             : s,
         ),
+        "width",
       );
 
       if (selectedSticker.cutLineType === "contour" || selectedSticker.cutLineType === "contour_inside") {
@@ -1179,15 +1139,7 @@ export function HomePageClient({
           roundedW * 10,
           roundedH * 10,
         ).then((polys) => {
-          if (polys && polys.length > 0) {
-            setStickers((curr) =>
-              curr.map((s) =>
-                s.id === selectedSticker.id
-                  ? { ...s, contourPolygons: polys }
-                  : s,
-              ),
-            );
-          }
+          applyContour({ ...selectedSticker, widthCm: roundedW }, polys);
         }).catch(console.error);
       }
     } else {
@@ -1219,19 +1171,19 @@ export function HomePageClient({
       }
     }
 
-    const wMm = selectedSticker.widthCm * 10;
-    const hMm = selectedSticker.heightCm * 10;
+    // Obrys liczył się chwilę — w tym czasie klient mógł naklejkę przesunąć.
+    const latest = stickersRef.current.find((s) => s.id === selectedSticker.id);
+    if (!latest) {
+      setIsCalculatingContour(null);
+      return;
+    }
 
-    const margins = getOuterMargins(selectedSticker, {
+    const margins = getOuterMargins(latest, {
       cutLineType: type,
       contourPolygons: polys,
     });
 
-    const clamped = clampToUsableArea(
-      selectedSticker.x,
-      selectedSticker.y,
-      margins,
-    );
+    const clamped = clampToUsableArea(latest.x, latest.y, margins);
     let targetX = clamped.x;
     let targetY = clamped.y;
 
@@ -1265,9 +1217,9 @@ export function HomePageClient({
       return;
     }
 
-    setStickers(
-      stickers.map((s) =>
-        s.id === selectedSticker.id
+    setStickers((current) =>
+      current.map((s) =>
+        s.id === latest.id
           ? {
             ...s,
             cutLineType: type,
@@ -1390,12 +1342,17 @@ export function HomePageClient({
 
   // Gotowy zestaw trafia do kreatora jak każdy inny układ — dalej klient
   // edytuje go tymi samymi narzędziami, a koszyk nie widzi różnicy.
-  const applyReadySheet = (layout: PublicSheetLayout) => {
+  // Wzór z linku to punkt wyjścia (`asStart`), a wybrany w galerii — zmiana,
+  // którą można cofnąć razem z powrotem do własnych naklejek.
+  const applyReadySheet = (layout: PublicSheetLayout, { asStart = false } = {}) => {
     // Lekkie wersje grafik muszą być znane, zanim arkusz się narysuje.
     registerDisplaySources(layout.display ?? {});
-    setReadySheet(layout);
-    setStickers(layout.stickers.map((s) => ({ ...s })));
-    setSelectedStickerId(null);
+    const sheet = {
+      stickers: layout.stickers.map((s) => ({ ...s })),
+      readySheet: layout,
+    };
+    if (asStart) startSheet(sheet);
+    else replaceSheet(sheet);
     setVisualizerMode("2d");
     setError(null);
   };
@@ -1438,13 +1395,15 @@ export function HomePageClient({
     if (
       isReadySheetModified &&
       !window.confirm(
-        "Przywrócić pierwotny układ gotowego zestawu? Twoje zmiany przepadną.",
+        "Przywrócić pierwotny układ gotowego zestawu? Twoje zmiany znikną, ale możesz je odzyskać strzałką „Cofnij”.",
       )
     ) {
       return;
     }
-    setStickers(readySheet.stickers.map((s) => ({ ...s })));
-    setSelectedStickerId(null);
+    replaceSheet({
+      stickers: readySheet.stickers.map((s) => ({ ...s })),
+      readySheet,
+    });
     setError(null);
   };
 
@@ -1474,7 +1433,7 @@ export function HomePageClient({
         .then((layout) => {
           // Klient zdążył już coś ułożyć — jego pracy nie nadpisujemy z linku.
           if (stickersRef.current.length > 0) return;
-          applyReadySheet(layout);
+          applyReadySheet(layout, { asStart: true });
           setTimeout(scrollToAndHighlightSheet, 250);
         })
         .catch(() => {});
@@ -3222,51 +3181,57 @@ export function HomePageClient({
                   (Podgląd ułożenia)
                 </p>
 
-                <div className="flex bg-[#004749]/5 dark:bg-[#002224] p-1 rounded-2xl border border-[#004749]/10 dark:border-white/10 relative shadow-[inset_0_1.5px_3px_rgba(0,44,46,0.06)] gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setVisualizerMode("2d")}
-                    className={`relative px-4 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${visualizerMode === "2d"
-                      ? "text-[#004749] dark:text-white"
-                      : "text-muted-foreground/80 hover:text-foreground"
-                      }`}
-                  >
-                    {visualizerMode === "2d" && (
-                      <motion.div
-                        layoutId="activeVisualizerMode"
-                        className="absolute inset-0 bg-white dark:bg-[#004749] rounded-xl shadow-[0_3px_10px_rgba(0,71,73,0.12),_0_1px_3px_rgba(0,71,73,0.04)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-[#004749]/5 dark:border-white/10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    <Edit3 className="w-3.5 h-3.5 relative z-10" />
-                    <span className="relative z-10">Edycja</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVisualizerMode("3d")}
-                    className={`relative px-4 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${visualizerMode === "3d"
-                      ? "text-[#004749] dark:text-white"
-                      : "text-muted-foreground/80 hover:text-foreground"
-                      }`}
-                  >
-                    {visualizerMode === "3d" && (
-                      <motion.div
-                        layoutId="activeVisualizerMode"
-                        className="absolute inset-0 bg-white dark:bg-[#004749] rounded-xl shadow-[0_3px_10px_rgba(0,71,73,0.12),_0_1px_3px_rgba(0,71,73,0.04)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-[#004749]/5 dark:border-white/10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    <Eye className="w-3.5 h-3.5 relative z-10" />
-                    <span className="relative z-10">Wizualizacja</span>
-                  </button>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <HistoryButtons {...historyButtonsProps} />
+                  <span role="status" className="sr-only">
+                    {historyStatus}
+                  </span>
+                  <div className="flex bg-[#004749]/5 dark:bg-[#002224] p-1 rounded-2xl border border-[#004749]/10 dark:border-white/10 relative shadow-[inset_0_1.5px_3px_rgba(0,44,46,0.06)] gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setVisualizerMode("2d")}
+                      className={`relative px-4 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${visualizerMode === "2d"
+                        ? "text-[#004749] dark:text-white"
+                        : "text-muted-foreground/80 hover:text-foreground"
+                        }`}
+                    >
+                      {visualizerMode === "2d" && (
+                        <motion.div
+                          layoutId="activeVisualizerMode"
+                          className="absolute inset-0 bg-white dark:bg-[#004749] rounded-xl shadow-[0_3px_10px_rgba(0,71,73,0.12),_0_1px_3px_rgba(0,71,73,0.04)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-[#004749]/5 dark:border-white/10"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                      <Edit3 className="w-3.5 h-3.5 relative z-10" />
+                      <span className="relative z-10">Edycja</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisualizerMode("3d")}
+                      className={`relative px-4 py-2 text-xs font-black rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${visualizerMode === "3d"
+                        ? "text-[#004749] dark:text-white"
+                        : "text-muted-foreground/80 hover:text-foreground"
+                        }`}
+                    >
+                      {visualizerMode === "3d" && (
+                        <motion.div
+                          layoutId="activeVisualizerMode"
+                          className="absolute inset-0 bg-white dark:bg-[#004749] rounded-xl shadow-[0_3px_10px_rgba(0,71,73,0.12),_0_1px_3px_rgba(0,71,73,0.04)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-[#004749]/5 dark:border-white/10"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                      <Eye className="w-3.5 h-3.5 relative z-10" />
+                      <span className="relative z-10">Wizualizacja</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -3321,7 +3286,8 @@ export function HomePageClient({
                     stickers={stickers}
                     selectedStickerId={selectedStickerId}
                     onSelectSticker={setSelectedStickerId}
-                    onUpdateStickers={setStickers}
+                    onUpdateStickers={(update) => setStickers(update, "canvas")}
+                    onContourReady={applyContour}
                     onError={setError}
                     onEditSticker={handleOpenEdit}
                     onDuplicateSticker={handleDuplicateSticker}
@@ -3453,9 +3419,7 @@ export function HomePageClient({
                           "Czy na pewno chcesz usunąć wszystkie naklejki z arkusza?",
                         )
                       ) {
-                        setStickers([]);
-                        setSelectedStickerId(null);
-                        setReadySheet(null);
+                        replaceSheet({ stickers: [], readySheet: null });
                       }
                     }}
                     className="text-xs font-semibold text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1.5 cursor-pointer px-2 py-1"
@@ -3709,12 +3673,16 @@ export function HomePageClient({
                           </div>
                         )}
                       </div>
-                      <button
-                        onClick={() => setSelectedStickerId(null)}
-                        className="p-1.5 rounded-full bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-all active:scale-95"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <HistoryButtons {...historyButtonsProps} variant="panel" />
+                        <button
+                          onClick={() => setSelectedStickerId(null)}
+                          aria-label="Zamknij panel naklejki"
+                          className="ml-1.5 p-1.5 rounded-full bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-all active:scale-95"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
 
                     {/* Tabs */}
@@ -4120,7 +4088,7 @@ export function HomePageClient({
         {showEditModal && activeEditSticker && (
           <StickerEditModal
             imageSrc={activeEditSticker.imageUrl}
-            onSave={(url) => {
+            onSave={(url, info) => {
               if (
                 activeEditSticker.id === "new-upload" ||
                 activeEditSticker.id === "new-ai"
@@ -4130,7 +4098,7 @@ export function HomePageClient({
                 setActiveEditSticker(null);
                 setPendingImageUrl(null);
               } else {
-                handleSaveEdit(url);
+                handleSaveEdit(url, info);
               }
             }}
             onCancel={() => {

@@ -11,7 +11,8 @@ import { storage } from "@/lib/firebase/client";
 
 interface StickerEditModalProps {
   imageSrc: string;
-  onSave: (newUrl: string) => void;
+  /** `backgroundRemoved`: w tym oknie klient usunął tło (płatne zapytanie do AI). */
+  onSave: (newUrl: string, info: { backgroundRemoved: boolean }) => void;
   onCancel: () => void;
 }
 
@@ -35,6 +36,7 @@ export function StickerEditModal({ imageSrc, onSave, onCancel }: StickerEditModa
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingMessage, setProcessingMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [backgroundRemoved, setBackgroundRemoved] = useState(false);
 
   // Crop State
   const [zoom] = useState(1);
@@ -311,7 +313,7 @@ export function StickerEditModal({ imageSrc, onSave, onCancel }: StickerEditModa
               const storageRef = ref(storage, `uploads/${dateFolder}/${fileName}`);
               const snapshot = await uploadBytes(storageRef, blob);
               const downloadUrl = await getDownloadURL(snapshot.ref);
-              onSave(downloadUrl);
+              onSave(downloadUrl, { backgroundRemoved });
             } catch (err: any) {
               setError("Nie udało się zapisać wykadrowanego obrazu.");
               setIsProcessing(false);
@@ -355,6 +357,7 @@ export function StickerEditModal({ imageSrc, onSave, onCancel }: StickerEditModa
       if (result.success && result.url) {
         setCurrentUrl(result.url);
         setBlobUrl(result.url);
+        setBackgroundRemoved(true);
       } else {
         setError(result.error || "Wystąpił błąd podczas usuwania tła.");
       }
